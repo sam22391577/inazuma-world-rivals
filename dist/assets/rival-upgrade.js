@@ -187,7 +187,7 @@
 
   Object.assign(team,{
     focus:'多核心・指令型',
-    ratio:'合體技：原作 2 招／原創 30 招',
+    ratio:'合體技：原作 2 招／原創 31 招',
     identity:'世界級球星、雙門將與歐米伽指令系統',
     intro:'世界聯合選拔能讓球星自由創造機會，也能突然切換成精確的指令配合；兩種節奏交替，使真正的進攻起點難以判斷。圓堂晴與菲迪歐能獨立攻門，阿爾法、貝塔和伽馬執行高速配合；不動製造變數，崔昌秀重組路線。特雷斯與天城守住正面，狩屋、黃名子及綱海負責補位。',
     roster,formations,combos,tactics,playerProfiles,expandedDescriptions:true
