@@ -8,9 +8,9 @@ const {world,rival}=app.sandbox.TEAM_DATA;
 const roster=world.roster.map(row=>row[0]);
 
 assert.deepEqual(plain(world.combos),plain(api.worldPlayable(roster).concat(api.worldPlanACombos)),'The world team combines approved assignments with the curated original set');
-assert.equal(world.combos.length,64);
+assert.equal(world.combos.length,66);
 assert.ok(world.combos.some(move=>move.simulation),'Missing original partners use assigned teammates');
-assert.equal(world.combos.filter(move=>move.origin==='原創').length,25,'Twenty-five original combinations are included');
+assert.equal(world.combos.filter(move=>move.origin==='原創').length,27,'Twenty-seven original combinations are included');
 
 const inazuma=world.combos.find(move=>move.id==='inazuma-break');
 const zero=world.combos.find(move=>move.id==='zero-magnum');
@@ -30,4 +30,4 @@ const impact=app.sandbox.SwapDrawer.impact({combos:[{id:'first',name:'同名技'
 assert.deepEqual(plain(impact.combos.gained.map(move=>move.id)),['second']);
 assert.deepEqual(plain(impact.combos.lost.map(move=>move.id)),['first']);
 
-console.log(JSON.stringify({worldEntries:world.combos.length,approvedAssignments:'passed',originalEntries:25,randomWorldSubstitutionsRemoved:true,rivalExactOriginalCasts:true},null,2));
+console.log(JSON.stringify({worldEntries:world.combos.length,approvedAssignments:'passed',originalEntries:27,randomWorldSubstitutionsRemoved:true,rivalExactOriginalCasts:true},null,2));
