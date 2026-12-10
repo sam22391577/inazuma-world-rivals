@@ -20,7 +20,7 @@ const casts={
   'penguin-2-world-kidou':['鬼道','灰崎','豪炎寺'],
   'fire-tornado-dd':['豪炎寺','劍城'],
   'triple-blizzard':['吹雪','敦也','白龍'],
-  'polar-bear-2':['阿芙洛蒂','天馬','西蔭'],
+  'polar-bear-2':['阿芙洛蒂','天馬','敦也'],
   'zero-magnum':['白龍','劍城'],
   'chaos-break':['阿芙洛蒂','豪炎寺','吹雪']
 };
@@ -28,6 +28,8 @@ for(const [id,members] of Object.entries(casts)){
   const move=world.combos.find(item=>item.id===id);
   assert.ok(move,id);assert.deepEqual(plain(move.members),members,id+' cast');
 }
+const polarBear=world.combos.find(item=>item.id==='polar-bear-2');
+assert.equal(world.roster.find(([name])=>name===polarBear.members.at(-1))[1],'FW','Polar Bear 2 ends with a forward');
 const kidouPenguin=world.combos.find(item=>item.id==='penguin-2-world-kidou');
 assert.ok(kidouPenguin.desc.includes('灰崎')&&!kidouPenguin.desc.includes('吹雪'),'Kidou Penguin 2 description follows the updated cast');
 
