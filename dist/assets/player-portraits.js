@@ -220,11 +220,11 @@
     "officialId": "k/l/h/lhrjdsednmc"
   },
   {
-    "label": "馬克",
-    "officialName": "マーク・クルーガー",
-    "file": "assets/portraits/mark-kruger.png",
-    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPzM_MzsvGz92igg%3D%3D",
-    "officialId": "k/7/e/7ezneqiabcm"
+    "label": "弗洛伊",
+    "officialName": "フロイ・ギリカナン",
+    "file": "assets/portraits/froy-girikanan.webp",
+    "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Hz8bPz87P3aKC",
+    "officialId": "k/u/c/ucrwn3pl3vk"
   },
   {
     "label": "雨宮太陽",
