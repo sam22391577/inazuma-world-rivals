@@ -227,6 +227,13 @@
     "officialId": "k/u/c/ucrwn3pl3vk"
   },
   {
+    "label": "中田",
+    "officialName": "ヒデ・ナカタ／中田 英寿",
+    "file": "assets/portraits/hide-nakata.jpg",
+    "source": "https://www.inazuma.jp/inazuma3/info01.html",
+    "officialId": "inazuma3/hide-nakata"
+  },
+  {
     "label": "雨宮太陽",
     "officialName": "雨宮 太陽",
     "file": "assets/portraits/amemiya-taiyou.png",
@@ -326,7 +333,7 @@
     const teamKeys = path.endsWith('/opponent.html') ? ['rival'] : path.endsWith('/match.html') ? ['world','rival'] : ['world'];
     const rosterNames = new Set(teamKeys.flatMap(key => (window.TEAM_DATA?.[key]?.roster || []).map(row => row[0])));
     const pageRecords = records.filter(record => rosterNames.has(record.label));
-    app.insertAdjacentHTML('beforeend', '<details class="portrait-credits"><summary>角色頭像來源與姓名核對</summary><p>非官方同人戰術工具。角色圖像來源：LEVEL5 官方選手圖鑑 Inagle；角色與圖像著作權歸原權利人所有。圖片依完整姓名與角色ID一對一配對，不使用生成替代頭像。</p><div class="portrait-source-links">' + pageRecords.map(record => '<a href="' + escapeHtml(record.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(record.label + '｜' + record.officialName) + '</a>').join('') + '</div></details>');
+    app.insertAdjacentHTML('beforeend', '<details class="portrait-credits"><summary>角色頭像來源與姓名核對</summary><p>非官方同人戰術工具。角色圖像來源：LEVEL5 官方選手圖鑑 Inagle 與官方角色素材；角色與圖像著作權歸原權利人所有。圖片依完整姓名與角色ID一對一配對，不使用生成替代頭像。</p><div class="portrait-source-links">' + pageRecords.map(record => '<a href="' + escapeHtml(record.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(record.label + '｜' + record.officialName) + '</a>').join('') + '</div></details>');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSources, {once:true});
   else addSources();
