@@ -681,19 +681,6 @@ window.TEAM_DATA = {
         "origin": "原創"
       },
       {
-        "name": "神的指揮棒FI",
-        "jp": "神のタクトＦＩ",
-        "leader": "神童",
-        "work": "動畫《GO 時空之石／銀河》及劇場版",
-        "source": "https://inazuma-eleven.fandom.com/wiki/Kami_no_Takt_FI",
-        "desc": "神童以帶有火焰意象的指揮線串連傳球，將原本的配合提升為更具攻擊性的連續推進。能依對手站位調整接應方向，仍仰賴隊友理解路線。",
-        "type": "進攻",
-        "members": [
-          "神童"
-        ],
-        "origin": "原作"
-      },
-      {
         "name": "翼之協奏曲",
         "type": "進攻",
         "desc": "神童揮動雙臂，讓兩條音符光帶分別延伸到左右邊路。一翼持球、內側球員前插，另一翼延後起跑；當防守向球側集中，神童便以回敲加長傳把攻勢轉到等待中的另一翼，兩側隨後交換任務。",
@@ -1671,11 +1658,6 @@ window.TEAM_DATA.world.tactics=[
     name:'天使長袍',jp:'エンジェルローブ',type:'防守',leader:'鬼道',members:['鬼道'],origin:'原作',
     work:'動畫《獵戶座》第3話',source:'https://hissatuwaza.kill.jp/setume/inairea.htm',
     desc:'鬼道發動後，全隊從四周包圍持球者並交叉雙臂，讓黃色光幕如長袍般展開。包圍圈同步向內收縮，封閉盤球與傳球空間後奪回足球。'
-  },
-  {
-    name:'神之指揮棒',jp:'神のタクト',type:'進攻',leader:'神童',members:['神童'],origin:'原作',
-    work:'動畫《GO》',source:'https://inazuma-eleven.fandom.com/wiki/Kami_no_Takt',
-    desc:'神童觀察全場後，以指揮棒般的手勢畫出一條條發光路線。隊友沿路線提前移動並連續一腳出球，讓足球準確傳向下一個空出的接應點。'
   },
   {
     name:'神之指揮棒・火焰幻象',jp:'神のタクトＦＩ',type:'進攻',leader:'神童',members:['神童'],origin:'原作',
