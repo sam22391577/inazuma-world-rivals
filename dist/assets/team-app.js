@@ -221,11 +221,16 @@
     document.querySelectorAll('[data-panel]').forEach(panel=>panel.hidden=panel.dataset.panel!==state.view);
     document.querySelectorAll('[data-move-view]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.moveView===state.moveView)));
     document.querySelectorAll('[data-move-panel]').forEach(panel=>panel.hidden=panel.dataset.movePanel!==state.moveView);
-    $('#mForm').textContent=formation.name+' '+formation.shape;
+    $('#mForm').textContent=(formation.category?formation.category+'｜':'')+formation.name+' '+formation.shape;
     $('#mCombo').textContent=available.length+' 招';
     $('#formName').textContent=formation.name+'陣型';$('#shape').textContent=formation.shape;
-    $('#formationNote').textContent=formation.note||'';$('#formationNote').hidden=!formation.note;
-    $('#forms').innerHTML=forms.map((item,index)=>`<button type="button" class="pill ${index===state.fi?'active':''}" data-form="${index}" aria-pressed="${index===state.fi}">${esc(item.name)}</button>`).join('');
+    const formationFacts=[['打法',formation.style||formation.note],['優點',formation.strengths],['弱點',formation.weaknesses]].filter(([,value])=>value);
+    const formationNote=$('#formationNote');
+    if(formationFacts.length){
+      formationNote.innerHTML=`<span class="formation-note-grid">${formationFacts.map(([label,value])=>`<span class="formation-note-item"><strong>${esc(label)}</strong><span>${esc(value)}</span></span>`).join('')}</span>`;
+      formationNote.hidden=false;
+    }else{formationNote.textContent='';formationNote.hidden=true}
+    $('#forms').innerHTML=forms.map((item,index)=>`<button type="button" class="pill ${index===state.fi?'active':''}" data-form="${index}" aria-pressed="${index===state.fi}">${item.category?`<span class="pill-category">${esc(item.category.replace('型',''))}</span>`:''}${esc(item.name)}</button>`).join('');
     $('#formationTacticSelect').innerHTML='<option value="">選擇必殺戰術</option>'+tactics.map(item=>`<option value="${esc(item.name)}">${esc(item.name)} · ${esc(item.type)}</option>`).join('');
     $('#formationTacticSelect').value=selectedTactic?.name||'';
     $('#tacticBoardSummary').innerHTML=selectedTactic?`<span><strong>${esc(selectedTactic.name)}｜${esc(selectedTactic.type)}</strong><br>${esc(selectedTactic.desc||'尚無戰術說明')}</span>`:'選擇後會保留目前陣型；只有必要球員不在場時，才會自動換入。';
