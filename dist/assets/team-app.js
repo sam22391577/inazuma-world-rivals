@@ -231,7 +231,7 @@
     $('#mForm').textContent=(formation.category?formation.category+'｜':'')+formation.name+' '+formation.shape;
     $('#mCombo').textContent=available.length+' 招';
     $('#formName').textContent=formation.name+'陣型';$('#shape').textContent=formation.shape;
-    const formationFacts=[['打法',formation.style||formation.note],['優點',formation.strengths],['弱點',formation.weaknesses]].filter(([,value])=>value);
+    const formationFacts=[['打法',formation.style||formation.note],['強項',formation.strengths],['弱點',formation.weaknesses]].filter(([,value])=>value);
     const formationNote=$('#formationNote');
     if(formationFacts.length){
       formationNote.innerHTML=`<span class="formation-note-grid">${formationFacts.map(([label,value])=>`<span class="formation-note-item"><strong>${esc(label)}</strong><span>${esc(value)}</span></span>`).join('')}</span>`;
