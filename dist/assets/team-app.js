@@ -98,6 +98,12 @@
     document.title=teamLabel()+'｜隊伍戰術模擬器';
     $('#teamProfile').innerHTML=[data.focus,data.ratio].filter(Boolean).map(value=>`<span>${esc(value)}</span>`).join('');
     $('#teamIntro').textContent=data.intro||'查看此隊的完整名單、陣型、必殺技與必殺戰術。';
+    const strength=data.strength||'',weakness=data.weakness||'';
+    $('#teamStrength').textContent=strength;
+    $('#teamWeakness').textContent=weakness;
+    $('#teamStrengthBlock').hidden=!strength;
+    $('#teamWeaknessBlock').hidden=!weakness;
+    $('#teamTraits').hidden=!(strength||weakness);
     const root=$('#playersPanelRoot');
     PlayerDirectory.mount(root,data,{heading:teamLabel()+'球員',description:`共 ${data.playerProfiles?.length||0} 名，依位置篩選後點擊查看能力與必殺技。`,countLabel:`${data.playerProfiles?.length||0} 人`,headingId:'teamPlayerDirectoryHeading',scope:'team-directory',open:true,embedded:true});
   }
