@@ -34,7 +34,7 @@
   }
 
   function save(){
-    write(stateKey(),JSON.stringify(state));
+    write(stateKey(),JSON.stringify({...state,formationName:forms[state.fi]?.name||null}));
     write('inazuma-selected-team-v1',teamKey);
     if(teamKey!=='world')write('inazuma-opponent-team-v1',teamKey);
   }
@@ -47,7 +47,8 @@
       if(legacy)saved={...legacy,fi:legacy.formation,chosen:legacy.chosenCombo,st:legacy.skillTab};
     }
     const formation=saved&&forms[saved.fi];
-    const lines=formation&&LineupTools.reconcile(saved.lines,roster,formation);
+    const compatibleSave=formation&&saved.formationName===formation.name;
+    const lines=compatibleSave&&LineupTools.reconcile(saved.lines,roster,formation);
     if(lines){
       const selected=LineupTools.currentName(saved.selected,roster);
       const filter=saved.filter==='原作'?'original':saved.filter;
