@@ -170,7 +170,7 @@
   }
 
   const playerAt=target=>target?.closest?.('[data-lineup-team][data-player]');
-  let drag=null,dropTarget=null,ghost=null,scrollFrame=0,suppressUntil=0,touch=null;
+  let drag=null,dropTarget=null,ghost=null,suppressUntil=0,touch=null;
   function markTarget(node) {
     dropTarget?.classList.remove('lineup-drop-target');dropTarget=null;
     if(node&&drag&&node.dataset.lineupTeam===drag.team&&node.dataset.player!==drag.name){dropTarget=node;node.classList.add('lineup-drop-target')}
@@ -178,8 +178,8 @@
   function cleanup() {
     markTarget(null);drag?.element?.classList.remove('lineup-drag-source');
     if(ghost)ghost.remove();ghost=null;drag=null;touch=null;
-    if(scrollFrame)cancelAnimationFrame(scrollFrame);scrollFrame=0;
     document.body.classList.remove('lineup-touch-drag');
+    document.documentElement.classList.remove('lineup-touch-drag');
   }
   function finish(node) {
     if(drag&&node){
@@ -225,9 +225,8 @@
     event.preventDefault();
     if(!drag){
       const node=touch.element;drag={team:node.dataset.lineupTeam,name:node.dataset.player,element:node};node.classList.add('lineup-drag-source');
-      ghost=node.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('lineup-drag-ghost');ghost.setAttribute('aria-hidden','true');document.body.append(ghost);document.body.classList.add('lineup-touch-drag');
-      const autoScroll=()=>{if(!drag||!touch)return;const y=touch.y;const speed=y<75?-12:y>window.innerHeight-75?12:0;if(speed)window.scrollBy(0,speed);scrollFrame=requestAnimationFrame(autoScroll)};
-      scrollFrame=requestAnimationFrame(autoScroll);
+      ghost=node.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('lineup-drag-ghost');ghost.setAttribute('aria-hidden','true');document.body.append(ghost);
+      document.body.classList.add('lineup-touch-drag');document.documentElement.classList.add('lineup-touch-drag');
     }
     touch.x=event.clientX;touch.y=event.clientY;ghost.style.left=event.clientX+'px';ghost.style.top=event.clientY+'px';
     markTarget(playerAt(document.elementFromPoint(event.clientX,event.clientY)));

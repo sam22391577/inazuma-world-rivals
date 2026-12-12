@@ -9,7 +9,7 @@
 .lineup-drag-source{opacity:.4}
 .lineup-drop-target{outline:3px solid #ffd27a!important;outline-offset:4px;filter:brightness(1.15)}
 .lineup-drag-ghost{position:fixed!important;z-index:10000!important;pointer-events:none!important;left:0;top:0;transform:translate(-50%,-65%)!important;width:86px!important;max-width:none!important;opacity:.93;box-shadow:0 12px 30px #0008!important}
-.lineup-touch-drag{overscroll-behavior:none}
+html.lineup-touch-drag,body.lineup-touch-drag{overflow:hidden;overscroll-behavior:none;touch-action:none}
 .exchange-dialog{color:#f3f8f6;background:#111f20;border:1px solid #47605b;border-radius:20px;width:min(850px,96vw);max-height:90dvh;padding:0;box-shadow:0 30px 100px #000b}
 .exchange-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 .exchange-dialog button{font:inherit;cursor:pointer;color:inherit;border:1px solid #46615a;background:#1d322e;border-radius:9px;padding:10px 13px;font-size:12px;min-height:42px}
