@@ -231,11 +231,11 @@
     $('#mForm').textContent=(formation.category?formation.category+'｜':'')+formation.name+' '+formation.shape;
     $('#formName').textContent=formation.name+'陣型';$('#shape').textContent=formation.shape;
     const formationFacts=[['打法',formation.style||formation.note],['強項',formation.strengths],['弱點',formation.weaknesses]].filter(([,value])=>value);
-    const formationNote=$('#formationNote');
+    const formationNotes=[$('#formationNote'),$('#formationNoteMobile')];
     if(formationFacts.length){
-      formationNote.innerHTML=`<span class="formation-note-grid">${formationFacts.map(([label,value])=>`<span class="formation-note-item"><strong>${esc(label)}</strong><span>${esc(value)}</span></span>`).join('')}</span>`;
-      formationNote.hidden=false;
-    }else{formationNote.textContent='';formationNote.hidden=true}
+      const markup=`<span class="formation-note-grid">${formationFacts.map(([label,value])=>`<span class="formation-note-item"><strong>${esc(label)}</strong><span>${esc(value)}</span></span>`).join('')}</span>`;
+      formationNotes.forEach(note=>{note.innerHTML=markup;note.hidden=false});
+    }else formationNotes.forEach(note=>{note.textContent='';note.hidden=true});
     $('#forms').innerHTML=forms.map((item,index)=>`<button type="button" class="pill ${index===state.fi?'active':''}" data-form="${index}" aria-pressed="${index===state.fi}">${item.category?`<span class="pill-category">${esc(item.category.replace('型',''))}</span>`:''}${esc(item.name)}</button>`).join('');
     $('#formationTacticSelect').innerHTML='<option value="">選擇必殺戰術</option>'+tactics.map(item=>`<option value="${esc(item.name)}">${esc(item.name)} · ${esc(item.type)}</option>`).join('');
     $('#formationTacticSelect').value=selectedTactic?.name||'';
