@@ -21,7 +21,7 @@ const document={body,documentElement:html,activeElement:null,
   addEventListener(type,fn){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(fn)},
   querySelectorAll(selector){if(selector==='[data-lineup-team][data-player]')return [first,second];if(selector==='[data-lineup-drag-toggle]')return [toggle];return []},
   elementFromPoint(){return point},createElement(){throw Error('Unexpected dialog creation')}};
-const context={document,PlayerPortraits:{},console,Date,Math,Object,Array,Map,Set,String,JSON};
+const context={document,PlayerPortraits:{},console,Date,Math,Object,Array,Map,Set,String,JSON,scrollX:0,scrollY:80,scrollTo(x,y){context.scrollX=x;context.scrollY=y}};
 context.window=context;
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(new URL('../dist/assets/lineup-tools.js',import.meta.url),'utf8'),context);
@@ -32,11 +32,17 @@ const dispatch=(type,target,extra={})=>{const event={target,prevented:false,prev
 
 dispatch('click',toggle);
 assert.equal(first.dataset.lineupDragMode,'true','Direct-card drag mode is enabled');
+const start=dispatch('touchstart',first);
+assert.equal(start.prevented,true,'Safari touch scrolling is blocked before movement starts');
 const down=dispatch('pointerdown',first,{pointerType:'touch',pointerId:1,clientX:10,clientY:10});
 assert.equal(down.prevented,true,'The initial card press blocks browser scrolling immediately');
 assert.equal(first.getAttribute('draggable'),'false','Native card dragging is disabled for touch');
 assert.equal(body.classList.contains('lineup-touch-drag'),true);
 assert.equal(html.classList.contains('lineup-touch-drag'),true);
+context.scrollY=130;
+const touchMove=dispatch('touchmove',first);
+assert.equal(touchMove.prevented,true,'Safari touchmove is explicitly cancelled');
+assert.equal(context.scrollY,80,'Any viewport drift is restored to the drag-start position');
 dispatch('pointerup',first,{pointerType:'touch',pointerId:1,clientX:10,clientY:10});
 assert.equal(first.getAttribute('draggable'),'true');
 assert.equal(body.classList.contains('lineup-touch-drag'),false);
@@ -52,10 +58,10 @@ assert.equal(html.classList.contains('lineup-touch-drag'),false);
 
 const transfer={setData(){}};
 dispatch('dragstart',first,{dataTransfer:transfer});
-assert.equal(body.classList.contains('lineup-touch-drag'),true,'Native card dragging also locks the page');
-assert.equal(html.classList.contains('lineup-touch-drag'),true);
+assert.equal(body.classList.contains('lineup-native-drag'),true,'Native card dragging also locks the page');
+assert.equal(html.classList.contains('lineup-native-drag'),true);
 dispatch('dragend',first,{dataTransfer:transfer});
-assert.equal(body.classList.contains('lineup-touch-drag'),false);
-assert.equal(html.classList.contains('lineup-touch-drag'),false);
+assert.equal(body.classList.contains('lineup-native-drag'),false);
+assert.equal(html.classList.contains('lineup-native-drag'),false);
 
 console.log('Direct-card touch drag locks and restores page scrolling.');

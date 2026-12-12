@@ -175,8 +175,14 @@
     dropTarget?.classList.remove('lineup-drop-target');dropTarget=null;
     if(node&&drag&&node.dataset.lineupTeam===drag.team&&node.dataset.player!==drag.name){dropTarget=node;node.classList.add('lineup-drop-target')}
   }
-  function lockPage() {
-    document.body.classList.add('lineup-touch-drag');document.documentElement.classList.add('lineup-touch-drag');
+  function lockPage(mode='touch') {
+    const className=mode==='native'?'lineup-native-drag':'lineup-touch-drag';
+    document.body.classList.add(className);document.documentElement.classList.add(className);
+  }
+  function holdTouchScroll() {
+    if(!touch)return;
+    const x=Number(window.scrollX)||0,y=Number(window.scrollY)||0;
+    if(x!==touch.scrollX||y!==touch.scrollY)window.scrollTo?.(touch.scrollX,touch.scrollY);
   }
   function cleanup() {
     markTarget(null);drag?.element?.classList.remove('lineup-drag-source');
@@ -186,6 +192,8 @@
     if(ghost)ghost.remove();ghost=null;drag=null;touch=null;
     document.body.classList.remove('lineup-touch-drag');
     document.documentElement.classList.remove('lineup-touch-drag');
+    document.body.classList.remove('lineup-native-drag');
+    document.documentElement.classList.remove('lineup-native-drag');
   }
   function finish(node) {
     if(drag&&node){
@@ -197,7 +205,7 @@
   document.addEventListener('dragstart',event=>{
     const node=playerAt(event.target);if(!node||!teams.has(node.dataset.lineupTeam))return;
     if(touch?.element===node){event.preventDefault();return}
-    cleanup();lockPage();drag={team:node.dataset.lineupTeam,name:node.dataset.player,element:node};node.classList.add('lineup-drag-source');
+    cleanup();lockPage('native');drag={team:node.dataset.lineupTeam,name:node.dataset.player,element:node};node.classList.add('lineup-drag-source');
     event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',drag.team+':'+drag.name);
   });
   document.addEventListener('dragover',event=>{
@@ -219,17 +227,26 @@
     const button=event.target.closest('[data-lineup-open]');if(button)open(button.dataset.lineupOpen);
   });
   document.addEventListener('contextmenu',event=>{if(playerAt(event.target))event.preventDefault()});
+  document.addEventListener('touchstart',event=>{
+    const node=playerAt(event.target);if(!node||!teams.has(node.dataset.lineupTeam))return;
+    if(!event.target.closest('[data-lineup-handle]')&&!dragModes.has(node.dataset.lineupTeam))return;
+    event.preventDefault();
+  },{passive:false,capture:true});
+  document.addEventListener('touchmove',event=>{
+    if(!touch)return;event.preventDefault();holdTouchScroll();
+  },{passive:false,capture:true});
   document.addEventListener('pointerdown',event=>{
     if(event.pointerType!=='touch'&&event.pointerType!=='pen')return;
     const node=playerAt(event.target);if(!node||!teams.has(node.dataset.lineupTeam))return;
     if(!event.target.closest('[data-lineup-handle]')&&!dragModes.has(node.dataset.lineupTeam))return;
     event.preventDefault();
-    touch={id:event.pointerId,x:event.clientX,y:event.clientY,element:node,draggable:node.getAttribute('draggable')};
+    touch={id:event.pointerId,x:event.clientX,y:event.clientY,scrollX:Number(window.scrollX)||0,scrollY:Number(window.scrollY)||0,element:node,draggable:node.getAttribute('draggable')};
     node.setAttribute('draggable','false');lockPage();
     node.setPointerCapture?.(event.pointerId);
   },{passive:false});
   document.addEventListener('pointermove',event=>{
     if(!touch||touch.id!==event.pointerId)return;
+    holdTouchScroll();
     if(!drag&&Math.hypot(event.clientX-touch.x,event.clientY-touch.y)<8)return;
     event.preventDefault();
     if(!drag){
@@ -239,7 +256,7 @@
     touch.x=event.clientX;touch.y=event.clientY;ghost.style.left=event.clientX+'px';ghost.style.top=event.clientY+'px';
     markTarget(playerAt(document.elementFromPoint(event.clientX,event.clientY)));
   },{passive:false});
-  document.addEventListener('pointerup',event=>{if(!touch||touch.id!==event.pointerId)return;event.preventDefault();if(drag)finish(playerAt(document.elementFromPoint(event.clientX,event.clientY)));else cleanup()},{passive:false});
+  document.addEventListener('pointerup',event=>{if(!touch||touch.id!==event.pointerId)return;event.preventDefault();holdTouchScroll();if(drag)finish(playerAt(document.elementFromPoint(event.clientX,event.clientY)));else cleanup()},{passive:false});
   document.addEventListener('pointercancel',cleanup);
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&drag)cleanup()});
   window.LineupTools=Object.freeze({validLines,currentName,reconcile,swapLines,positions,attrs,handle,register,exchange,autoExchange,open});
