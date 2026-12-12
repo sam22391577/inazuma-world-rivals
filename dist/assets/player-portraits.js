@@ -222,7 +222,7 @@
   {
     "label": "弗洛伊",
     "officialName": "フロイ・ギリカナン",
-    "file": "assets/portraits/froy-girikanan.webp",
+    "file": "assets/portraits/froy-girikanan.png",
     "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Hz8bPz87P3aKC",
     "officialId": "k/u/c/ucrwn3pl3vk"
   },
