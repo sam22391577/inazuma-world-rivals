@@ -229,9 +229,9 @@
   {
     "label": "中田",
     "officialName": "ヒデ・ナカタ／中田 英寿",
-    "file": "assets/portraits/hide-nakata.jpg",
-    "source": "https://www.inazuma.jp/inazuma3/info01.html",
-    "officialId": "inazuma3/hide-nakata"
+    "file": "assets/portraits/hide-nakata.png",
+    "source": "https://www.inside-games.jp/article/2010/04/27/41811.html",
+    "officialId": "inside-games/hide-nakata"
   },
   {
     "label": "雨宮太陽",
