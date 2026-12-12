@@ -284,7 +284,6 @@
   $('#cancelSwap').onclick=()=>{state.swap=null;render()};
   $('#clear').onclick=()=>{clearSelection();save();render()};
   $('#formationTacticSelect').addEventListener('change',event=>chooseTactic(event.target.value));
-  $('#reset').onclick=()=>{remember();state.lines=clone(forms[state.fi].lines);state.selected=state.lines[0][0];clearSelection();save();render();toast('已恢復預設先發')};
   $('#undo').onclick=undo;
   $('#teamSelect').addEventListener('change',event=>switchTeam(event.target.value));
   $('#comboSearch').addEventListener('input',event=>{comboSearch=event.target.value;if(comboSearch.trim())state.filter='all';render()});

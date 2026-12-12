@@ -80,7 +80,6 @@
   });
   for(const side of ['a','b']){
     $('#'+side+'Swap').addEventListener('click',()=>LineupTools.open('match-'+side,state[side].selected));
-    $('#'+side+'Reset').addEventListener('click',()=>{push();state[side]=initial(state[side].teamKey,state[side].fi);render();toast(teamName(side)+'已恢復預設先發')});
   }
   $('#matchUndo').addEventListener('click',()=>{if(history.length){state=history.pop();render();toast('已復原上一步')}});
   $('#flipEnds').addEventListener('click',()=>{push();state.flipped=!state.flipped;render();toast('兩隊已交換場地與進攻方向')});

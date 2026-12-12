@@ -19,7 +19,7 @@
 <body>
   <main class="app">
     <nav class="site-nav" aria-label="網站頁面"><a href="./index.html">隊伍資料</a><a class="active" href="./match.html">對戰模擬</a></nav>
-    <header class="match-header"><div><div class="eyebrow">Match Lineup</div><h1>對戰模擬</h1><p>選擇雙方隊伍，調整陣型與先發名單</p></div><div class="header-actions"><button class="btn" id="matchUndo" hidden disabled>復原</button><button class="btn" id="flipEnds">交換場地</button><details class="global-help"><summary aria-label="操作說明">?</summary><p>點球員查看資料；「調整陣容」可一次交換多人。桌機可直接拖曳，手機需先開啟「拖曳調整」。</p></details></div></header>
+    <header class="match-header"><div><div class="eyebrow">Match Lineup</div><h1>對戰模擬</h1><p>選擇雙方隊伍，調整陣型與先發名單</p></div><div class="header-actions"><button class="btn" id="matchUndo" hidden disabled>復原</button><button class="btn" id="flipEnds">交換場地</button><details class="global-help"><summary aria-label="操作說明">?</summary><p>點球員查看資料；「調整陣容」可一次交換多人，也能從球員資料中快速換人。</p></details></div></header>
     <section class="match-setup" aria-label="選擇對戰隊伍與隊伍分析">
       <article class="setup-card team-a-setup">
         <div class="setup-heading"><div><span>左側隊伍</span><h2 id="aSetupTitle">閃電日本</h2></div><label class="team-select" for="aTeamSelect"><span>選擇隊伍</span><select id="aTeamSelect"></select></label></div>
@@ -48,7 +48,7 @@
           <div class="team-card-head"><div><h2 id="aTeamTitle">世界代表隊</h2><span id="aName"></span></div><strong id="aShape"></strong></div>
           <div class="formation-tabs" id="aTabs" aria-label="世界代表隊陣型"></div>
           <p class="formation-note" id="aFormationNote" hidden></p>
-          <div class="team-actions"><button class="btn primary" id="aSwap">調整陣容</button><button class="btn" data-lineup-drag-toggle="match-a" aria-pressed="false">拖曳調整</button><button class="btn" id="aReset">恢復預設</button></div>
+          <div class="team-actions"><button class="btn primary" id="aSwap">調整陣容</button></div>
           <p class="selection-info" id="aSelected"></p>
           <div class="bench-heading"><strong>替補席</strong><span id="aCount"></span></div><div class="match-bench" id="aBench"></div>
           <div class="ready-tactics" id="aReadyTactics"></div>
@@ -57,7 +57,7 @@
           <div class="team-card-head"><div><h2 id="bTeamTitle">世界聯合選拔隊</h2><span id="bName"></span></div><strong id="bShape"></strong></div>
           <div class="formation-tabs" id="bTabs" aria-label="世界聯合選拔隊陣型"></div>
           <p class="formation-note" id="bFormationNote" hidden></p>
-          <div class="team-actions"><button class="btn primary" id="bSwap">調整陣容</button><button class="btn" data-lineup-drag-toggle="match-b" aria-pressed="false">拖曳調整</button><button class="btn" id="bReset">恢復預設</button></div>
+          <div class="team-actions"><button class="btn primary" id="bSwap">調整陣容</button></div>
           <p class="selection-info" id="bSelected"></p>
           <div class="bench-heading"><strong>替補席</strong><span id="bCount"></span></div><div class="match-bench" id="bBench"></div>
           <div class="ready-tactics" id="bReadyTactics"></div>
@@ -81,6 +81,6 @@
   <script src="./assets/player-directory.js?v=12"></script>
   <script src="./assets/opponent-motion-descriptions.js?v=2"></script>
   <script src="./assets/team-identity.js?v=1"></script>
-  <script src="./assets/match-app.js?v=25"></script>
+  <script src="./assets/match-app.js?v=26"></script>
 </body>
 </html>
