@@ -7,7 +7,7 @@ const world=app.sandbox.TEAM_DATA.world;
 const endouSkills=world.roster.find(row=>row[0]==='圓堂')[2].split(',').map(item=>item.split(':')[0]);
 const forbidden=['神之手','熱血拳','爆裂拳','魔神之手'];
 
-assert.deepEqual(plain(endouSkills),['正義的鐵拳','憤怒的鐵鎚','異次元之手','神之捕捉']);
+assert.deepEqual(plain(endouSkills),['正義的鐵拳','憤怒的鐵鎚','異次元之手','神之捕捉','偉大之手']);
 assert.ok(!endouSkills.some(name=>forbidden.includes(name)),'Pre-Zeus Endou moves stay removed');
 const endouOriginal=world.combos.filter(move=>move.members.includes('圓堂')&&move.origin==='原創');
 assert.equal(endouOriginal.length,3,'Endou has the approved three defensive combinations');
