@@ -1,0 +1,26 @@
+:root{
+  --content-max:1280px;
+  --surface-strong:rgba(24,18,33,.94);
+  --surface-soft:rgba(255,255,255,.035);
+  --line-soft:color-mix(in srgb,var(--line) 72%,transparent);
+}
+
+.app{max-width:var(--content-max)}
+.topbar{margin-bottom:16px}.topbar h1{max-width:760px}.subtitle{font-size:13px}
+.team-overview{margin-bottom:16px}.team-summary{display:grid;grid-template-columns:minmax(240px,.78fr) minmax(0,1.8fr);column-gap:28px;row-gap:10px;padding:22px;background:linear-gradient(145deg,rgba(34,24,47,.96),rgba(20,15,28,.9))}.team-picker{grid-column:1;grid-row:1}.active-team-name{grid-column:1;grid-row:2;margin-top:4px}.team-profile{grid-column:1;grid-row:3}.team-summary>section{grid-column:2;grid-row:1/3;align-self:start}.team-traits{grid-column:2;grid-row:3;align-self:end}.team-intro{max-width:none}.team-copy-title{letter-spacing:.08em;text-transform:none}
+.workspace-switcher{margin:12px 0 16px;border-color:var(--line-soft)}
+.formation-summary{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--muted);font-size:12px}.formation-summary:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 5px rgba(195,154,255,.1)}.formation-summary strong{color:var(--text);font-size:13px}
+.formation-card{overflow:hidden}.formation-toolbar{background:rgba(255,255,255,.018)}.formation-toolbar .field-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.formation-toolbar .btn{min-height:42px}.formation-insights{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.8fr);border-top:1px solid var(--line)}
+.formation-insights .formation-tactic{display:block;border:0;border-right:1px solid var(--line);background:rgba(13,9,19,.35)}.formation-insights .tactic-board-summary{min-height:0;margin-top:10px}.formation-insights .formation-note{border:0;background:transparent}.formation-insights .formation-note-grid{height:100%}.formation-note-item{border-color:var(--line-soft);background:var(--surface-soft)}
+.pitch-wrap{padding:18px}.pitch{box-shadow:inset 0 0 70px rgba(3,13,10,.23)}.bench-wrap{padding-bottom:20px}.bench{gap:8px}
+.moves-panel{overflow:hidden}.move-switcher{border-color:var(--line-soft)}.moves-heading{padding-bottom:2px}.moves-heading p{line-height:1.65}.combo-tools{align-items:center}.filter{scroll-snap-type:x proximity}.mini{scroll-snap-align:start}.combo{display:flex;flex-direction:column;min-height:190px;border-color:var(--line-soft);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.015))}.combo-main{min-height:48px}.combo-status{display:flex;align-items:flex-start}.combo-details{flex:1}.combo-details summary{min-height:34px;display:flex;align-items:center}.combo-apply{margin-top:14px}.status{display:none}
+#playersPanel .player-directory{border-color:var(--line-soft);background:var(--surface-strong)}.player-directory-card{min-height:145px}.player-directory-card>small{line-height:1.45}.player-directory-open{display:none}
+.portrait-credits{max-width:var(--content-max);margin:24px auto 0;padding:16px 0 0}
+
+@media(max-width:800px){
+  .team-summary{grid-template-columns:1fr}.team-picker,.active-team-name,.team-profile,.team-summary>section,.team-traits{grid-column:1;grid-row:auto}.team-summary>section{margin-top:4px}.formation-insights{grid-template-columns:1fr}.formation-insights .formation-tactic{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:640px){
+  .topbar{margin-bottom:14px}.topbar h1{font-size:28px}.team-summary{padding:16px;row-gap:9px}.team-intro{font-size:12px;line-height:1.75}.team-traits{grid-template-columns:1fr}.workspace-switcher{top:4px}.formation-summary{padding-inline:4px}.formation-toolbar{gap:12px}.formation-toolbar .field-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.formation-toolbar .field-tools .btn{width:100%}.formation-toolbar .shape{display:flex;align-items:center;justify-content:center;min-height:42px}.pitch-wrap{padding:9px}.bench{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 7px;scroll-snap-type:x proximity}.bench .player{flex:0 0 auto;min-height:44px;scroll-snap-align:start}.formation-insights .formation-tactic,.formation-insights .formation-note{padding:14px 12px}.combo{min-height:0}.player-directory-card{min-height:128px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}

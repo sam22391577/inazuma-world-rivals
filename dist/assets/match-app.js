@@ -13,7 +13,7 @@
   const shortName=side=>definition(side).shortLabel||teamName(side);
   const roster=side=>definition(side).roster.map(r=>r[0]);
   const initial=(teamKey,fi=0)=>({teamKey,fi,lines:clone(TEAM_DATA[teamKey].formations[fi].lines),selected:null});
-  let state={a:initial(defaultTeams.a,0),b:initial(defaultTeams.b,1),flipped:false},history=[],timer;
+  let state={a:initial(defaultTeams.a,0),b:initial(defaultTeams.b,1),flipped:false},history=[],timer,activeControl='a';
   const registered={a:null,b:null};
   const push=()=>{history.push(clone(state));if(history.length>30)history.shift()};
   function save(){try{localStorage.setItem('inazuma-match-lineups-v3',JSON.stringify(state))}catch(_){}}
@@ -40,9 +40,7 @@
   }
   function renderBrief(side,data){
     $('#'+side+'SetupTitle').textContent=teamName(side);
-    $('#'+side+'SetupProfile').innerHTML=data.focus?'<strong>'+esc(data.focus)+'</strong><span>'+esc(data.ratio||'')+'</span><small>'+esc(data.identity||'')+'</small>':'';
-    const intro=data.intro||'依目前陣型與球員特性進行即時攻守調整。';
-    $('#'+side+'TeamIntro').textContent=intro;
+    $('#'+side+'SetupProfile').innerHTML=data.focus?'<strong>'+esc(data.focus)+'</strong><span>'+esc(data.ratio||data.identity||'')+'</span>':'';
   }
   function renderTeam(side){
     const team=state[side],data=definition(side),form=data.formations[team.fi],field=new Set(team.lines.flat()),bench=roster(side).filter(n=>!field.has(n));
@@ -55,26 +53,14 @@
     $('#'+side+'Tabs').innerHTML=data.formations.map((f,i)=>'<button type="button" class="pill '+(i===team.fi?'active':'')+'" data-'+side+'="'+i+'">'+esc(f.name)+'</button>').join('');
     $('#'+side+'Bench').innerHTML=bench.map(n=>player(n,side)).join('');$('#'+side+'Count').textContent=bench.length+' 人';
     $('#'+side+'Selected').textContent=team.selected?'已選取：'+team.selected+(field.has(team.selected)?'（場上）':'（替補）'):'點選球員或開啟多選交換';
-    const combos=data.combos.filter(c=>c.members.every(n=>field.has(n))).length;
-    $('#'+side+'Ready').textContent='目前可用合體技 '+combos+' / '+data.combos.length;
     TechniqueInfo.readyTactics(side+'ReadyTactics',data.tactics,team.lines);
   }
-  function byRole(side,roles){
-    const roleMap=Object.fromEntries(definition(side).roster.map(([name,pos])=>[name,pos]));
-    const field=state[side].lines.flat();
-    for(const role of roles){const name=field.find(player=>roleMap[player]===role);if(name)return name}
-    return field[0];
-  }
-  function renderDuels(){
-    const pairs=[
-      [byRole('a',['FW','MF']),byRole('b',['FW','MF']),'前線終結','比較兩隊第一得分點的射門速度、力量與第二波接應。'],
-      [byRole('a',['MF','DF']),byRole('b',['MF','DF']),'中場節奏','司令角色爭奪推進路線，決定比賽落入快攻或陣地戰。'],
-      [byRole('a',['DF','GK']),byRole('b',['DF','GK']),'禁區防線','最後一道防守比拚封角、補位與處理反彈球的穩定度。']
-    ];
-    $('#duels').innerHTML=pairs.map(([a,b,title,desc])=>'<article class="duel"><div class="pair"><span class="chip">'+esc(a)+'</span><span>VS</span><span class="chip rival">'+esc(b)+'</span></div><strong>'+title+'</strong><p>'+desc+'</p></article>').join('');
+  function renderControlTabs(){
+    document.querySelectorAll('[data-control-side]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.controlSide===activeControl)));
+    $('#aControlPanel').hidden=activeControl!=='a';$('#bControlPanel').hidden=activeControl!=='b';
   }
   function render(){
-    ensureAdapter('a');ensureAdapter('b');renderTeam('a');renderTeam('b');renderDuels();
+    ensureAdapter('a');ensureAdapter('b');renderTeam('a');renderTeam('b');renderControlTabs();
     $('#aAttack').textContent=shortName('a')+(state.flipped?' ↓':' ↑');$('#bAttack').textContent=shortName('b')+(state.flipped?' ↑':' ↓');
     $('#topTeam').textContent=state.flipped?shortName('a')+' ↓':shortName('b')+' ↓';$('#bottomTeam').textContent=state.flipped?shortName('b')+' ↑':shortName('a')+' ↑';
     $('#matchUndo').hidden=!history.length;$('#matchUndo').disabled=!history.length;save();
@@ -82,14 +68,15 @@
   function setFormation(side,index){if(!definition(side).formations[index])return;push();state[side]=initial(state[side].teamKey,index);render();toast(teamName(side)+'已切換陣型')}
   function setTeam(side,key){
     if(!TEAM_DATA[key]||key===state[side].teamKey)return;
-    push();PlayerSkills.close();state[side]=initial(key,0);registered[side]=null;render();toast(teamName(side)+'已加入對戰');
+    push();PlayerSkills.close();state[side]=initial(key,0);registered[side]=null;activeControl=side;render();toast(teamName(side)+'已加入對戰');
   }
   function optionMarkup(){return teamGroups.map(([group,keys])=>'<optgroup label="'+esc(group)+'">'+keys.map(key=>'<option value="'+esc(key)+'">'+esc(TEAM_DATA[key].label||labels[key]||key)+'</option>').join('')+'</optgroup>').join('')}
   $('#aTeamSelect').innerHTML=optionMarkup();$('#bTeamSelect').innerHTML=optionMarkup();
   $('#aTeamSelect').addEventListener('change',event=>setTeam('a',event.target.value));$('#bTeamSelect').addEventListener('change',event=>setTeam('b',event.target.value));
   document.addEventListener('click',event=>{
+    const control=event.target.closest('[data-control-side]');if(control){activeControl=control.dataset.controlSide;renderControlTabs();return}
     for(const side of ['a','b']){const f=event.target.closest('[data-'+side+']');if(f){setFormation(side,Number(f.dataset[side]));return}}
-    const node=event.target.closest('[data-lineup-team][data-player]');if(node){const side=node.dataset.lineupTeam==='match-a'?'a':node.dataset.lineupTeam==='match-b'?'b':null;if(side){state[side].selected=node.dataset.player;render()}}
+    const node=event.target.closest('[data-lineup-team][data-player]');if(node){const side=node.dataset.lineupTeam==='match-a'?'a':node.dataset.lineupTeam==='match-b'?'b':null;if(side){activeControl=side;state[side].selected=node.dataset.player;render()}}
   });
   for(const side of ['a','b']){
     $('#'+side+'Swap').addEventListener('click',()=>LineupTools.open('match-'+side,state[side].selected));

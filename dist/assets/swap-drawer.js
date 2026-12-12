@@ -13,7 +13,7 @@
   function ensure(){
     if(drawer)return;
     drawer=document.createElement('dialog');drawer.className='swap-drawer';drawer.setAttribute('aria-labelledby','swapDrawerTitle');
-    drawer.innerHTML='<header class="swap-heading"><div><p id="swapDrawerTeam"></p><h2 id="swapDrawerTitle">交換球員</h2></div><button type="button" data-swap-close aria-label="關閉換人抽屜">✕</button></header><div class="swap-body"><div id="swapSource" class="swap-source"></div><p class="swap-instruction">選擇交換對象，可自由跨位置調整。</p><label class="swap-search"><span>搜尋球員</span><input id="swapSearch" type="search" placeholder="輸入球員姓名" autocomplete="off"></label><div class="swap-filters" aria-label="候選球員篩選"><button type="button" data-swap-filter="all">全部</button><button type="button" data-swap-filter="bench">替補</button><button type="button" data-swap-filter="field">場上</button></div><p id="swapCandidateCount" class="swap-muted"></p><section id="swapPreview" class="swap-preview" aria-live="polite"></section><div id="swapCandidates" class="swap-candidates"></div></div><footer class="swap-footer"><p id="swapHelp" role="status">選定候選人後可預覽交換影響。</p><div><button type="button" data-swap-close>取消</button><button type="button" class="swap-apply" data-swap-apply disabled>套用交換</button></div></footer>';
+    drawer.innerHTML='<header class="swap-heading"><div><p id="swapDrawerTeam"></p><h2 id="swapDrawerTitle">交換球員</h2></div><button type="button" data-swap-close aria-label="關閉換人抽屜">✕</button></header><div class="swap-body"><div id="swapSource" class="swap-source"></div><p class="swap-instruction">選擇交換對象，可自由跨位置調整。</p><label class="swap-search"><span>搜尋球員</span><input id="swapSearch" type="search" placeholder="輸入球員姓名" autocomplete="off"></label><div class="swap-filters" aria-label="候選球員篩選"><button type="button" data-swap-filter="all">全部</button><button type="button" data-swap-filter="bench">替補</button><button type="button" data-swap-filter="field">場上</button></div><p id="swapCandidateCount" class="swap-muted"></p><section id="swapPreview" class="swap-preview" aria-live="polite"></section><div id="swapCandidates" class="swap-candidates"></div></div><footer class="swap-footer"><p id="swapHelp" role="status">選定球員後可確認交換。</p><div><button type="button" data-swap-close>取消</button><button type="button" class="swap-apply" data-swap-apply disabled>套用交換</button></div></footer>';
     document.body.append(drawer);
     drawer.addEventListener('input',event=>{if(event.target.id==='swapSearch'){query=event.target.value;renderCandidates()}});
     drawer.addEventListener('click',event=>{
@@ -40,12 +40,11 @@
   function renderPreview(){
     const team=teams.get(editing);if(!team)return;
     const preview=drawer.querySelector('#swapPreview'),apply=drawer.querySelector('[data-swap-apply]');
-    if(!target){preview.innerHTML='';preview.hidden=true;apply.disabled=true;drawer.querySelector('#swapHelp').textContent='選定候選人後可預覽交換影響。';return}
+    if(!target){preview.innerHTML='';preview.hidden=true;apply.disabled=true;drawer.querySelector('#swapHelp').textContent='選定球員後可確認交換。';return}
     try{
-      const before=team.getLines(),next=LineupTools.swapLines(before,[[source,target]],team.roster),change=impact(team,before,next);
-      const list=(title,items,kind)=>'<div class="swap-impact '+kind+'"><h4>'+title+' <span>'+items.length+'</span></h4>'+(items.length?'<ul>'+items.map(item=>'<li>'+esc(item.name)+'</li>').join('')+'</ul>':'<p>無變化</p>')+'</div>';
+      const before=team.getLines(),next=LineupTools.swapLines(before,[[source,target]],team.roster);
       preview.hidden=false;
-      preview.innerHTML='<h3>交換預覽</h3><div class="swap-pair"><span>'+PlayerPortraits.html(source)+esc(source)+'</span><b>↔</b><span>'+PlayerPortraits.html(target)+esc(target)+'</span></div><p class="swap-counts">可用合體技 '+change.combos.before+' → '+change.combos.after+' · 必殺戰術 '+change.tactics.before+' → '+change.tactics.after+'</p>'+list('新增合體技',change.combos.gained,'gain')+list('失效合體技',change.combos.lost,'loss')+list('新增必殺戰術',change.tactics.gained,'gain')+list('失效必殺戰術',change.tactics.lost,'loss')+(team.players[next.at(-1)[0]].pos!=='GK'?'<p class="swap-muted">交換後門將位置由 '+esc(next.at(-1)[0])+' 擔任。</p>':'');
+      preview.innerHTML='<h3>確認交換</h3><div class="swap-pair"><span>'+PlayerPortraits.html(source)+esc(source)+'</span><b>↔</b><span>'+PlayerPortraits.html(target)+esc(target)+'</span></div>'+(team.players[next.at(-1)[0]].pos!=='GK'?'<p class="swap-muted">注意：交換後由 '+esc(next.at(-1)[0])+' 擔任門將。</p>':'');
       const both=before.flat().includes(source)&&before.flat().includes(target);apply.textContent=both?'套用站位交換':'套用換人';apply.disabled=false;
       drawer.querySelector('#swapHelp').textContent='已選 '+source+' ↔ '+target+'，套用後可復原。';
     }catch(error){target=null;preview.hidden=false;preview.innerHTML='<p>'+esc(error.message)+'</p>';apply.disabled=true}

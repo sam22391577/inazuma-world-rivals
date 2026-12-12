@@ -40,7 +40,7 @@
   }
 
   function restoreState(){
-    state={fi:0,lines:clone(forms[0].lines),selected:forms[0].lines[0][0],swap:null,highlight:[],chosen:null,tactic:null,st:'solo',filter:'ready',view:'formation',moveView:'combo'};
+    state={fi:0,lines:clone(forms[0].lines),selected:forms[0].lines[0][0],swap:null,highlight:[],chosen:null,tactic:null,st:'solo',filter:'all',view:'formation',moveView:'combo'};
     let saved=readJSON(stateKey());
     if(!saved&&teamKey==='world'){
       const legacy=readJSON('inazuma-tactics-v1');
@@ -51,11 +51,11 @@
     const lines=compatibleSave&&LineupTools.reconcile(saved.lines,roster,formation);
     if(lines){
       const selected=LineupTools.currentName(saved.selected,roster);
-      const filter=saved.filter==='原作'?'original':saved.filter;
+      const filter=saved.filter==='原作'?'original':saved.filter==='ready'?'all':saved.filter;
       state={...state,fi:Number(saved.fi),lines,selected:players[selected]?selected:lines[0][0],
         highlight:Array.isArray(saved.highlight)?saved.highlight.map(name=>LineupTools.currentName(name,roster)).filter(name=>players[name]):[],
         chosen:saved.chosen||null,tactic:tactics.some(item=>item.name===saved.tactic)?saved.tactic:null,st:saved.st==='combo'?'combo':'solo',
-        filter:['all','ready','original','custom','射門','進攻','防守'].includes(filter)?filter:'ready',
+        filter:['all','original','custom','射門','進攻','防守'].includes(filter)?filter:'all',
         view:['formation','players','moves'].includes(saved.view)?saved.view:'formation',
         moveView:['combo','tactic'].includes(saved.moveView)?saved.moveView:'combo'};
     }
@@ -222,14 +222,13 @@
   const original=move=>move.origin==='原作'||move.origin==='原作改編'||move.group==='原作';
   const tag=type=>`<span class="tag ${esc(type)}">${esc(type)}</span>`;
   function render(){
-    const formation=forms[state.fi],field=active(),fieldSet=new Set(field),available=ready(combos),availableIds=new Set(available.map(move=>move.id||move.name));
+    const formation=forms[state.fi],field=active(),fieldSet=new Set(field);
     const selectedTactic=tactics.find(item=>item.name===state.tactic)||null;
     document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.view===state.view)));
     document.querySelectorAll('[data-panel]').forEach(panel=>panel.hidden=panel.dataset.panel!==state.view);
     document.querySelectorAll('[data-move-view]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.moveView===state.moveView)));
     document.querySelectorAll('[data-move-panel]').forEach(panel=>panel.hidden=panel.dataset.movePanel!==state.moveView);
     $('#mForm').textContent=(formation.category?formation.category+'｜':'')+formation.name+' '+formation.shape;
-    $('#mCombo').textContent=available.length+' 招';
     $('#formName').textContent=formation.name+'陣型';$('#shape').textContent=formation.shape;
     const formationFacts=[['打法',formation.style||formation.note],['強項',formation.strengths],['弱點',formation.weaknesses]].filter(([,value])=>value);
     const formationNote=$('#formationNote');
@@ -240,7 +239,7 @@
     $('#forms').innerHTML=forms.map((item,index)=>`<button type="button" class="pill ${index===state.fi?'active':''}" data-form="${index}" aria-pressed="${index===state.fi}">${item.category?`<span class="pill-category">${esc(item.category.replace('型',''))}</span>`:''}${esc(item.name)}</button>`).join('');
     $('#formationTacticSelect').innerHTML='<option value="">選擇必殺戰術</option>'+tactics.map(item=>`<option value="${esc(item.name)}">${esc(item.name)} · ${esc(item.type)}</option>`).join('');
     $('#formationTacticSelect').value=selectedTactic?.name||'';
-    $('#tacticBoardSummary').innerHTML=selectedTactic?`<span><strong>${esc(selectedTactic.name)}｜${esc(selectedTactic.type)}</strong><br>${esc(selectedTactic.desc||'尚無戰術說明')}</span>`:'選擇後會保留目前陣型；只有必要球員不在場時，才會自動換入。';
+    $('#tacticBoardSummary').innerHTML=selectedTactic?`<span><strong>${esc(selectedTactic.name)}｜${esc(selectedTactic.type)}</strong><br>${esc(selectedTactic.desc||'尚無戰術說明')}</span>`:'選擇戰術後，系統會在需要時自動換入必要球員。';
     const slots=formation.slots?.length===field.length?formation.slots:null;let slotIndex=0;
     $('#lines').classList.toggle('custom-layout',!!slots);
     $('#lines').classList.toggle('quick-exchange',!!state.swap);
@@ -251,7 +250,7 @@
     $('#bench').classList.toggle('quick-exchange',!!state.swap);
     $('#swapbar').classList.toggle('show',!!state.swap);$('#swaptext').innerHTML=state.swap?`<strong>已選擇 ${esc(state.swap)}</strong><span>同位置球員已排在前面；點選場上或替補球員立即交換。</span>`:'';
     $('#undo').hidden=!undoHistory.length;$('#undo').disabled=!undoHistory.length;$('#clear').hidden=!state.highlight.length;$('#clear').disabled=!state.highlight.length;
-    $('#comboCount').textContent=`可用 ${available.length}／全部 ${combos.length}`;
+    $('#comboCount').textContent=`共 ${combos.length} 招`;
     $('#tacticCount').textContent=`共 ${tactics.length} 組`;
     $('#tactics').innerHTML=TechniqueInfo.tactics(tactics,state.lines);
     TechniqueInfo.readyTactics('rivalReadyTactics',tactics,state.lines,{teamId:'team',selectedName:state.tactic,onSelect:activateTactic});
@@ -260,11 +259,10 @@
       const selected=button.dataset.filter===state.filter;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));
     });
     const query=comboSearch.trim().toLocaleLowerCase('zh-Hant');
-    const shown=combos.map((move,index)=>({move,index})).filter(({move})=>(state.filter==='all'||state.filter==='ready'&&availableIds.has(move.id||move.name)||state.filter==='original'&&original(move)||state.filter==='custom'&&!original(move)||move.type===state.filter)&&(!query||[move.name,move.jp,move.work,...move.members].filter(Boolean).join(' ').toLocaleLowerCase('zh-Hant').includes(query)));
+    const shown=combos.map((move,index)=>({move,index})).filter(({move})=>(state.filter==='all'||state.filter==='original'&&original(move)||state.filter==='custom'&&!original(move)||move.type===state.filter)&&(!query||[move.name,move.jp,move.work,...move.members].filter(Boolean).join(' ').toLocaleLowerCase('zh-Hant').includes(query)));
     $('#combos').innerHTML=shown.length?shown.map(({move,index})=>{
-      const missing=move.members.filter(name=>!fieldSet.has(name));
       const origin=move.origin==='原作改編'?'替代搭配':original(move)?'動畫原作':'原創';
-      return `<article class="combo ${state.chosen===(move.id||move.name)?'chosen':''}"><div class="combo-main"><div><span class="move-name">${esc(move.name)}</span><span class="sub">${origin} · ${move.members.length} 人 · ${esc(move.members.join('＋'))}</span></div><div class="combo-status">${tag(move.type)}<span class="status">${missing.length?`需換上 ${missing.length} 人`:'目前可施展'}</span></div></div><details class="combo-details"><summary>查看招式說明</summary><p class="combo-description">${esc(move.desc)}</p>${move.jp?`<span class="sub" lang="ja">${esc(move.jp)}${move.work?' · '+esc(move.work):''}</span>`:''}${CanonCombos.note(move)}</details><button type="button" class="combo-apply" data-combo="${index}">${missing.length?`自動換上 ${missing.length} 人並套用`:'標示施放成員'}</button></article>`;
+      return `<article class="combo ${state.chosen===(move.id||move.name)?'chosen':''}"><div class="combo-main"><div><span class="move-name">${esc(move.name)}</span><span class="sub">${origin} · ${move.members.length} 人 · ${esc(move.members.join('＋'))}</span></div><div class="combo-status">${tag(move.type)}</div></div><details class="combo-details"><summary>招式說明</summary><p class="combo-description">${esc(move.desc)}</p>${move.jp?`<span class="sub" lang="ja">${esc(move.jp)}${move.work?' · '+esc(move.work):''}</span>`:''}${CanonCombos.note(move)}</details><button type="button" class="combo-apply" data-combo="${index}">套用至陣型</button></article>`;
     }).join(''):'<div class="empty">沒有符合條件的合體必殺技</div>';
   }
 

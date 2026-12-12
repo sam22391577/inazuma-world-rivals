@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="./assets/opponent-teams.css?v=5">
   <link rel="stylesheet" href="./assets/team-identity.css?v=1">
   <link rel="stylesheet" href="./assets/player-directory.css?v=11">
+  <link rel="stylesheet" href="./assets/interface-refresh.css?v=1">
 </head>
 <body>
   <main class="app">
@@ -37,22 +38,28 @@
       <button class="workspace-tab" type="button" role="tab" data-view="moves" aria-selected="false" aria-controls="movesPanel">招式</button>
     </nav>
     <section class="workspace-panel" id="formationPanel" data-panel="formation" role="tabpanel">
-      <section class="metrics"><div class="metric"><span>目前陣型</span><strong id="mForm">通用 4-3-3</strong></div><div class="metric"><span>目前可用合體技</span><strong id="mCombo">0</strong></div></section>
+      <section class="formation-summary" aria-label="目前陣型"><span>目前陣型</span><strong id="mForm">通用 4-3-3</strong></section>
       <div class="workspace">
-        <section class="card"><div class="head"><div><div class="title" id="formName">通用陣型</div><div class="note">點球員查看資料；點 ↔ 可快速交換</div></div><div class="field-tools"><button class="btn primary" data-lineup-open="team">批次調整</button><button class="btn" data-lineup-drag-toggle="team" aria-pressed="false">拖曳調整</button><button class="btn" id="undo" hidden>復原</button><button class="btn" id="reset">恢復預設</button><button class="btn" id="clear" hidden>清除標示</button><span class="shape" id="shape">4-3-3</span></div></div><div class="tabs" id="forms"></div><p class="formation-note" id="formationNote" hidden></p><div class="formation-tactic"><label for="formationTacticSelect"><span>選擇必殺戰術</span><select id="formationTacticSelect"><option value="">選擇戰術</option></select></label><div class="tactic-board-summary" id="tacticBoardSummary">選擇後會保留目前陣型；只有必要球員不在場時，才會自動換入。</div></div><div class="pitch-wrap"><div class="pitch"><div class="direction">↑ 進攻方向</div><div class="lines" id="lines"></div></div></div><div class="bench-wrap"><div class="section-label"><span>替補席</span><span id="benchCount"></span></div><div class="swapbar" id="swapbar"><span id="swaptext"></span><button class="btn" id="cancelSwap">取消交換</button></div><div class="bench" id="bench"></div></div></section>
+        <section class="card formation-card">
+          <div class="head formation-toolbar"><div><div class="title" id="formName">通用陣型</div><div class="note">點球員查看資料，點 ↔ 快速交換</div></div><div class="field-tools"><button class="btn primary" data-lineup-open="team">調整陣容</button><button class="btn" data-lineup-drag-toggle="team" aria-pressed="false">拖曳調整</button><button class="btn" id="undo" hidden>復原</button><button class="btn" id="reset">恢復預設</button><button class="btn" id="clear" hidden>清除標示</button><span class="shape" id="shape">4-3-3</span></div></div>
+          <div class="tabs" id="forms"></div>
+          <div class="pitch-wrap"><div class="pitch"><div class="direction">↑ 進攻方向</div><div class="lines" id="lines"></div></div></div>
+          <div class="bench-wrap"><div class="section-label"><span>替補席</span><span id="benchCount"></span></div><div class="swapbar" id="swapbar"><span id="swaptext"></span><button class="btn" id="cancelSwap">取消交換</button></div><div class="bench" id="bench"></div></div>
+          <div class="formation-insights"><div class="formation-tactic"><label for="formationTacticSelect"><span>必殺戰術</span><select id="formationTacticSelect"><option value="">選擇戰術</option></select></label><div class="tactic-board-summary" id="tacticBoardSummary">選擇戰術後，系統會在需要時自動換入必要球員。</div></div><div class="formation-note" id="formationNote" hidden></div></div>
+        </section>
       </div>
     </section>
     <section class="workspace-panel" id="playersPanel" data-panel="players" role="tabpanel" hidden><div id="playersPanelRoot"></div></section>
     <section class="workspace-panel card moves-panel" id="movesPanel" data-panel="moves" role="tabpanel" hidden>
       <div class="move-switcher" role="tablist" aria-label="招式分類"><button class="move-tab" type="button" role="tab" data-move-view="combo" aria-selected="true">合體必殺</button><button class="move-tab" type="button" role="tab" data-move-view="tactic" aria-selected="false">必殺戰術</button></div>
-      <section data-move-panel="combo"><div class="moves-heading"><div><h2>合體必殺</h2><p>預設顯示目前可用招式，需要其他成員時可自動換人。</p></div><span class="moves-count" id="comboCount"></span></div><div class="combo-tools"><label><span class="visually-hidden">搜尋合體必殺</span><input class="combo-search" id="comboSearch" type="search" placeholder="搜尋招式或球員"></label><div class="filter"><button class="mini active" data-filter="ready">目前可用</button><button class="mini" data-filter="all">全部</button><button class="mini" data-filter="original">動畫原作</button><button class="mini" data-filter="custom">原創</button><button class="mini" data-filter="射門">射門</button><button class="mini" data-filter="進攻">進攻</button><button class="mini" data-filter="防守">防守</button></div></div><div id="combos"></div></section>
-      <section data-move-panel="tactic" hidden><div class="moves-heading"><div><h2>必殺戰術</h2><p>選取後只回到陣型圖中央；必要球員不在場時才會自動換入。</p></div><span class="moves-count" id="tacticCount"></span></div><div class="tactic-picker ready-tactics" id="rivalReadyTactics"></div><details class="tactic-details"><summary>查看全部戰術說明</summary><div class="list" id="tactics"></div></details></section>
+      <section data-move-panel="combo"><div class="moves-heading"><div><h2>合體必殺</h2><p>搜尋或依類型瀏覽，套用後會在陣型中標示施放成員。</p></div><span class="moves-count" id="comboCount"></span></div><div class="combo-tools"><label><span class="visually-hidden">搜尋合體必殺</span><input class="combo-search" id="comboSearch" type="search" placeholder="搜尋招式或球員"></label><div class="filter"><button class="mini active" data-filter="all">全部</button><button class="mini" data-filter="original">動畫原作</button><button class="mini" data-filter="custom">原創</button><button class="mini" data-filter="射門">射門</button><button class="mini" data-filter="進攻">進攻</button><button class="mini" data-filter="防守">防守</button></div></div><div id="combos"></div></section>
+      <section data-move-panel="tactic" hidden><div class="moves-heading"><div><h2>必殺戰術</h2><p>選擇戰術後回到陣型查看；缺少必要球員時會自動換入。</p></div><span class="moves-count" id="tacticCount"></span></div><div class="tactic-picker ready-tactics" id="rivalReadyTactics"></div><details class="tactic-details"><summary>戰術完整說明</summary><div class="list" id="tactics"></div></details></section>
     </section>
   </main><div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="./assets/player-portraits.js?v=10"></script>
   <script src="./assets/lineup-tools.js?v=13"></script>
-  <script src="./assets/swap-drawer.js?v=3"></script>
-  <script src="./assets/technique-info.js?v=13"></script>
+  <script src="./assets/swap-drawer.js?v=4"></script>
+  <script src="./assets/technique-info.js?v=14"></script>
   <script src="./assets/canon-skills.js?v=11"></script>
   <script src="./assets/canon-combos.js?v=24"></script>
   <script src="./assets/teams-data.js?v=34"></script>
@@ -62,8 +69,8 @@
   <script src="./assets/opponent-player-profiles.js?v=1"></script>
   <script src="./assets/opponent-motion-descriptions.js?v=2"></script>
   <script src="./assets/team-identity.js?v=1"></script>
-  <script src="./assets/player-skills.js?v=17"></script>
-  <script src="./assets/player-directory.js?v=11"></script>
-  <script src="./assets/team-app.js?v=12"></script>
+  <script src="./assets/player-skills.js?v=18"></script>
+  <script src="./assets/player-directory.js?v=12"></script>
+  <script src="./assets/team-app.js?v=13"></script>
 </body>
 </html>

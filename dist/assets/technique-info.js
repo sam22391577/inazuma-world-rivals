@@ -3,10 +3,9 @@
   const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
   const explanation=(item,style)=>(item.effect?'<p class="'+style+' tactic-core"><strong>發動核心：</strong>'+esc(item.members.join('＋'))+'</p>':'')+'<p class="'+style+'">'+(item.effect?'<strong>發動與演出：</strong>':'')+esc(item.desc)+'</p>'+(item.effect?'<p class="'+style+' tactic-effect"><strong>戰術效果：</strong>'+esc(item.effect)+'</p>':'')+(item.weakness?'<p class="'+style+' tactic-weakness"><strong>弱點與破解：</strong>'+esc(item.weakness)+'</p>':'');
   function render(items,lines,kind){
-    const field=new Set(lines.flat());
     const article=item=>{
-      const missing=item.members.filter(n=>!field.has(n)),original=item.origin==='原作';
-      return '<article class="technique-item"><div class="technique-head"><strong>'+esc(item.name)+'</strong><span class="technique-kind '+esc(item.type)+'">'+esc(item.type)+'</span></div><p class="technique-meta">'+(item.themeElement?'原創・'+item.themeElement+'系':item.simulation?'原作改編':original?'原作':'原創')+(kind==='tactic'?'戰術':'合體技')+' · '+(item.leader?'指揮：'+esc(item.leader)+' · 全隊配合':esc(item.members.join('＋')))+'</p>'+(window.CanonCombos?.note(item)||'')+(item.jp?'<p class="technique-meta" lang="ja">'+esc(item.jp)+' · '+esc(item.work||'')+'</p>':'')+explanation(item,'technique-desc')+'<p class="technique-status '+(missing.length?'unavailable':'available')+'">'+(missing.length?'缺少：'+esc(missing.join('、')):item.leader?'指揮者在場，可組織發動':'成員齊備，可使用')+'</p>'+(item.source?'<a class="technique-source" href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">原作資料 ↗</a>':'')+'</article>';
+      const original=item.origin==='原作';
+      return '<article class="technique-item"><div class="technique-head"><strong>'+esc(item.name)+'</strong><span class="technique-kind '+esc(item.type)+'">'+esc(item.type)+'</span></div><p class="technique-meta">'+(item.themeElement?'原創・'+item.themeElement+'系':item.simulation?'原作改編':original?'原作':'原創')+(kind==='tactic'?'戰術':'合體技')+' · '+(item.leader?'指揮：'+esc(item.leader)+' · 全隊配合':esc(item.members.join('＋')))+'</p>'+(window.CanonCombos?.note(item)||'')+(item.jp?'<p class="technique-meta" lang="ja">'+esc(item.jp)+' · '+esc(item.work||'')+'</p>':'')+explanation(item,'technique-desc')+(item.source?'<a class="technique-source" href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">原作資料 ↗</a>':'')+'</article>';
     };
     if(kind==='tactic'&&items.some(item=>item.origin==='原作')&&items.some(item=>item.origin!=='原作')){
       const original=items.filter(item=>item.origin==='原作'),custom=items.filter(item=>item.origin!=='原作');
@@ -34,7 +33,7 @@
     const host=document.querySelector('#'+id);if(!host)return;
     let panel=readyPanels.get(id);
     if(!panel){
-      host.innerHTML='<div class="ready-tactics-heading"><label for="'+id+'Select">所有必殺戰術</label><span data-ready-count></span></div><select id="'+id+'Select" aria-describedby="'+id+'Description"></select><div id="'+id+'Description" class="ready-tactic-description" aria-live="polite" aria-atomic="true"></div>';
+      host.innerHTML='<div class="ready-tactics-heading"><label for="'+id+'Select">選擇必殺戰術</label><span data-ready-count></span></div><select id="'+id+'Select" aria-describedby="'+id+'Description"></select><div id="'+id+'Description" class="ready-tactic-description" aria-live="polite" aria-atomic="true"></div>';
       panel={id,select:host.querySelector('select'),count:host.querySelector('[data-ready-count]'),description:host.querySelector('.ready-tactic-description'),items:[],lines:[],context:null,missing:new Map(),selected:''};
       panel.select.addEventListener('change',()=>{
         const value=panel.select.value,item=panel.items.find(t=>t.name===value);panel.selected=item?value:'';
@@ -51,17 +50,11 @@
     const field=new Set(lines.flat());panel.items=items;panel.lines=lines;panel.context=context||null;panel.missing=new Map(items.map(t=>[t.name,t.members.filter(n=>!field.has(n))]));
     if(Object.prototype.hasOwnProperty.call(panel.context||{},'selectedName'))panel.selected=panel.context.selectedName||'';
     if(!panel.missing.has(panel.selected)||panel.missing.get(panel.selected).length)panel.selected='';
-    panel.select.innerHTML='<option value="">請選擇必殺戰術</option>'+panel.items.map(t=>{
-      const missing=panel.missing.get(t.name);
-      return '<option value="'+esc(t.name)+'">'+esc(t.name)+' · '+esc(t.type)+(missing.length?'（自動換上：'+esc(missing.join('、'))+'）':'（可直接施展）')+'</option>';
-    }).join('');
-    panel.select.value=panel.selected;panel.select.disabled=!panel.items.length;panel.count.textContent='可選 '+panel.items.length+' / '+panel.items.length;
+    panel.select.innerHTML='<option value="">請選擇必殺戰術</option>'+panel.items.map(t=>'<option value="'+esc(t.name)+'">'+esc(t.name)+' · '+esc(t.type)+'</option>').join('');
+    panel.select.value=panel.selected;panel.select.disabled=!panel.items.length;panel.count.textContent='共 '+panel.items.length+' 組';
     const ratio=panel.items.length+' / '+panel.items.length;
     if(id==='worldReadyTactics')for(const target of ['metricTactics','tacticsCount']){const node=document.querySelector('#'+target);if(node)node.textContent=ratio}
     if(id==='rivalReadyTactics')for(const target of ['mTactic','tacticCount']){const node=document.querySelector('#'+target);if(node)node.textContent=ratio}
-    if(id==='aReadyTactics'||id==='bReadyTactics'){
-      const node=document.querySelector('#'+id[0]+'Ready');if(node)node.textContent=node.textContent.replace(/必殺戰術\s+\d+\s*\/\s*\d+/,'必殺戰術 '+ratio);
-    }
     readyDescription(panel);
   }
   window.TechniqueInfo=Object.freeze({tactics:(items,lines)=>render(items,lines,'tactic'),combos:(items,lines)=>render(items,lines,'combo'),readyTactics});
