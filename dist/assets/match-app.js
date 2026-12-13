@@ -13,9 +13,8 @@
   const shortName=side=>definition(side).shortLabel||teamName(side);
   const roster=side=>definition(side).roster.map(r=>r[0]);
   const initial=(teamKey,fi=0)=>({teamKey,fi,lines:clone(TEAM_DATA[teamKey].formations[fi].lines),selected:null});
-  let state={a:initial(defaultTeams.a,0),b:initial(defaultTeams.b,1),flipped:false},history=[],timer,activeControl='a';
+  let state={a:initial(defaultTeams.a,0),b:initial(defaultTeams.b,1),flipped:false},timer,activeControl='a';
   const registered={a:null,b:null};
-  const push=()=>{history.push(clone(state));if(history.length>30)history.shift()};
   function save(){try{localStorage.setItem('inazuma-match-lineups-v3',JSON.stringify(state))}catch(_){}}
   function toast(s){$('#matchToast').textContent=s;$('#matchToast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#matchToast').classList.remove('show'),2600)}
   function player(name,side,point){
@@ -33,9 +32,8 @@
     const key=state[side].teamKey;if(registered[side]===key)return;
     const team=definition(side),names=roster(side),id='match-'+side;
     LineupTools.register(id,{title:teamName(side),roster:names,getLines:()=>state[side].lines,notify:toast,
-      commit(next,pairs){push();state[side].lines=next;state[side].selected=pairs[0][1];render();toast(teamName(side)+'已完成 '+pairs.length+' 組交換');}});
-    PlayerSkills.register(id,{title:teamName(side),teamData:()=>definition(side),players:playersFor(side),combos:team.combos,tactics:team.tactics,expandedDescriptions:team.expandedDescriptions,getLines:()=>state[side].lines,
-      undo(){if(!history.length)return false;state=history.pop();render();toast('已復原交換');return true;}});
+      commit(next,pairs){state[side].lines=next;state[side].selected=pairs[0][1];render();toast(teamName(side)+'已完成 '+pairs.length+' 組交換');}});
+    PlayerSkills.register(id,{title:teamName(side),teamData:()=>definition(side),players:playersFor(side),combos:team.combos,tactics:team.tactics,expandedDescriptions:team.expandedDescriptions,getLines:()=>state[side].lines});
     registered[side]=key;
   }
   function renderBrief(side,data){
@@ -63,12 +61,12 @@
     ensureAdapter('a');ensureAdapter('b');renderTeam('a');renderTeam('b');renderControlTabs();
     $('#aAttack').textContent=shortName('a')+(state.flipped?' ↓':' ↑');$('#bAttack').textContent=shortName('b')+(state.flipped?' ↑':' ↓');
     $('#topTeam').textContent=state.flipped?shortName('a')+' ↓':shortName('b')+' ↓';$('#bottomTeam').textContent=state.flipped?shortName('b')+' ↑':shortName('a')+' ↑';
-    $('#matchUndo').hidden=!history.length;$('#matchUndo').disabled=!history.length;save();
+    save();
   }
-  function setFormation(side,index){if(!definition(side).formations[index])return;push();state[side]=initial(state[side].teamKey,index);render();toast(teamName(side)+'已切換陣型')}
+  function setFormation(side,index){if(!definition(side).formations[index])return;state[side]=initial(state[side].teamKey,index);render();toast(teamName(side)+'已切換陣型')}
   function setTeam(side,key){
     if(!TEAM_DATA[key]||key===state[side].teamKey)return;
-    push();PlayerSkills.close();state[side]=initial(key,0);registered[side]=null;activeControl=side;render();toast(teamName(side)+'已加入對戰');
+    PlayerSkills.close();state[side]=initial(key,0);registered[side]=null;activeControl=side;render();toast(teamName(side)+'已加入對戰');
   }
   function optionMarkup(){return teamGroups.map(([group,keys])=>'<optgroup label="'+esc(group)+'">'+keys.map(key=>'<option value="'+esc(key)+'">'+esc(TEAM_DATA[key].label||labels[key]||key)+'</option>').join('')+'</optgroup>').join('')}
   $('#aTeamSelect').innerHTML=optionMarkup();$('#bTeamSelect').innerHTML=optionMarkup();
@@ -81,8 +79,7 @@
   for(const side of ['a','b']){
     $('#'+side+'Swap').addEventListener('click',()=>LineupTools.open('match-'+side,state[side].selected));
   }
-  $('#matchUndo').addEventListener('click',()=>{if(history.length){state=history.pop();render();toast('已復原上一步')}});
-  $('#flipEnds').addEventListener('click',()=>{push();state.flipped=!state.flipped;render();toast('兩隊已交換場地與進攻方向')});
+  $('#flipEnds').addEventListener('click',()=>{state.flipped=!state.flipped;render();toast('兩隊已交換場地與進攻方向')});
   function restoreSaved(savedSide){
     const data=TEAM_DATA[savedSide?.teamKey],form=data?.formations[savedSide?.fi];if(!data||!form||!Array.isArray(savedSide.lines))return null;
     const aliases=data.nameAliases||{},mapped=savedSide.lines.map(row=>row.map(name=>aliases[name]||name));
