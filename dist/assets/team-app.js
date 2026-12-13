@@ -18,12 +18,11 @@
   const requested=new URL(window.location.href).searchParams.get('team');
   const lastTeam=read('inazuma-selected-team-v1');
   let teamKey=teamKeys.includes(requested)?requested:teamKeys.includes(lastTeam)?lastTeam:'world';
-  let roster,forms,combos,tactics,players,state,undoHistory=[],toastTimer,comboSearch='';
+  let roster,forms,combos,tactics,players,state,toastTimer,comboSearch='';
   const stateKey=()=>teamKey==='world'?'inazuma-team-world-v1':teamKey==='rival'?'inazuma-rivals-v1':`inazuma-opponent-${teamKey}-v1`;
   const teamLabel=()=>labelFor(teamKey);
   const active=()=>state.lines.flat();
   const ready=items=>{const field=new Set(active());return items.filter(move=>move.members.every(name=>field.has(name)))};
-  const remember=()=>{undoHistory.push(clone(state));if(undoHistory.length>20)undoHistory.shift()};
 
   function applyDefinition(){
     const data=definition(teamKey);
@@ -79,9 +78,9 @@
 
   function registerTeam(){
     PlayerSkills.register('team',{title:teamLabel(),teamData:()=>definition(teamKey),players,combos,tactics,expandedDescriptions:true,
-      getLines:()=>state.lines,quickExchange:startQuickSwap,undo(){return undo()}});
+      getLines:()=>state.lines,quickExchange:startQuickSwap});
     LineupTools.register('team',{title:teamLabel(),roster:roster.map(row=>row[0]),getLines:()=>state.lines,notify:toast,
-      commit(next,pairs){remember();state.lines=next;state.selected=pairs[0][1];clearSelection();save();render();toast('已完成 '+pairs.length+' 組交換，可復原上一步')}});
+      commit(next,pairs){state.lines=next;state.selected=pairs[0][1];clearSelection();save();render();toast('已完成 '+pairs.length+' 組交換')}});
   }
 
   function updateURL(push=false){
@@ -111,17 +110,12 @@
   function switchTeam(key,{updateHistory=true}={}){
     if(!teamKeys.includes(key)||key===teamKey)return;
     save();PlayerSkills.close();PlayerDirectory.unmount($('#playersPanelRoot'),{clear:true});
-    teamKey=key;comboSearch='';applyDefinition();undoHistory=[];restoreState();registerTeam();renderOverview();render();
+    teamKey=key;comboSearch='';applyDefinition();restoreState();registerTeam();renderOverview();render();
     if(updateHistory)updateURL(true);
     toast(teamLabel()+'已載入');
   }
 
   function clearSelection(){state.swap=null;state.highlight=[];state.chosen=null;state.tactic=null}
-  function undo(){
-    if(!undoHistory.length)return false;
-    state=undoHistory.pop();state.swap=null;save();render();toast('已復原上一步');return true;
-  }
-
   function playerButton(name,slot,tacticOrder=0,fieldCard=false){
     const classes=['player'];
     if(state.highlight.includes(name))classes.push('involved');else if(state.selected===name)classes.push('selected');
@@ -148,8 +142,8 @@
   function finishQuickSwap(name){
     const previous=state.swap;if(!previous||!players[name])return false;
     if(previous===name){state.swap=null;save();render();toast('已取消快速交換');return true}
-    remember();state.lines=state.lines.map(row=>row.map(value=>value===previous?name:value===name?previous:value));
-    state.selected=name;clearSelection();save();render();toast(`已將 ${previous} 與 ${name} 交換，可復原上一步`);return true;
+    state.lines=state.lines.map(row=>row.map(value=>value===previous?name:value===name?previous:value));
+    state.selected=name;clearSelection();save();render();toast(`已將 ${previous} 與 ${name} 交換`);return true;
   }
 
   function baseSlots(formation){
@@ -187,14 +181,13 @@
 
   function setFormation(index){
     if(!forms[index])return;
-    remember();state.fi=index;state.lines=clone(forms[index].lines);state.selected=state.lines[0][0];
+    state.fi=index;state.lines=clone(forms[index].lines);state.selected=state.lines[0][0];
     clearSelection();save();render();toast('已切換為'+forms[index].name+'陣型');
   }
 
   function applyCombo(index){
     const move=combos[index];if(!move)return;
     const missing=move.members.filter(name=>!active().includes(name));
-    remember();
     if(missing.length){
       const next=clone(state.lines),protectedNames=new Set(move.members),used=new Set();
       for(const incoming of missing){
@@ -249,7 +242,7 @@
     $('#bench').innerHTML=bench.map(name=>playerButton(name)).join('');$('#benchCount').textContent=bench.length+' 人';
     $('#bench').classList.toggle('quick-exchange',!!state.swap);
     $('#swapbar').classList.toggle('show',!!state.swap);$('#swaptext').innerHTML=state.swap?`<strong>已選擇 ${esc(state.swap)}</strong><span>同位置球員已排在前面；點選場上或替補球員立即交換。</span>`:'';
-    $('#undo').hidden=!undoHistory.length;$('#undo').disabled=!undoHistory.length;$('#clear').hidden=!state.highlight.length;$('#clear').disabled=!state.highlight.length;
+    $('#clear').hidden=!state.highlight.length;$('#clear').disabled=!state.highlight.length;
     $('#comboCount').textContent=`共 ${combos.length} 招`;
     $('#tacticCount').textContent=`共 ${tactics.length} 組`;
     $('#tactics').innerHTML=TechniqueInfo.tactics(tactics,state.lines);
@@ -284,7 +277,6 @@
   $('#cancelSwap').onclick=()=>{state.swap=null;render()};
   $('#clear').onclick=()=>{clearSelection();save();render()};
   $('#formationTacticSelect').addEventListener('change',event=>chooseTactic(event.target.value));
-  $('#undo').onclick=undo;
   $('#teamSelect').addEventListener('change',event=>switchTeam(event.target.value));
   $('#comboSearch').addEventListener('input',event=>{comboSearch=event.target.value;if(comboSearch.trim())state.filter='all';render()});
   window.addEventListener('popstate',()=>{const key=new URL(window.location.href).searchParams.get('team');switchTeam(teamKeys.includes(key)?key:'world',{updateHistory:false})});
