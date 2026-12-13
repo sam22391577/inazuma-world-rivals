@@ -529,7 +529,7 @@ X爆破|先以短步將足球調至身前，支撐腳重踏地面，雙臂向外
       const details=team.skillDetails[name]||(team.skillDetails[name]={});
       for(const entry of encoded.split(',')){
         const skill=entry.split(':')[0];
-        if(solo[skill])details[skill]=solo[skill];
+        if(solo[skill]&&(!team.preserveSkillDetails||!details[skill]))details[skill]=solo[skill];
       }
     }
     const clean=(move,desc)=>{
