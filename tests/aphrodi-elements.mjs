@@ -7,15 +7,15 @@ const {world}=app.sandbox.TEAM_DATA;
 const roster=world.roster.map(row=>row[0]);
 const banned=['地球之歌','噴射氣流','翼龍暴風雪','閃電爆破CG','三重天馬','閃電一號','閃電一號落雷','不死鳥','死亡三角2','雙重噴射','皇帝企鵝2號（灰崎版）','死亡三角','最終保留'];
 
-assert.equal(world.combos.length,67,'The approved animation list and curated original list are displayed');
-assert.equal(world.combos.filter(move=>move.origin==='原創').length,28,'Exactly twenty-eight character-based original combinations are included');
+assert.equal(world.combos.length,66,'The approved animation list and curated original list are displayed');
+assert.equal(world.combos.filter(move=>move.origin==='原創').length,27,'Exactly twenty-seven character-based original combinations are included');
 assert.equal(world.combos.filter(move=>move.origin!=='原創').length,39,'The approved animation combination list stays intact');
 assert.equal(world.combos.some(move=>move.planA||move.aphrodiPlan||move.keeperPlan),false,'Legacy draft flags stay removed');
 assert.ok(world.combos.every(move=>move.members.every(name=>roster.includes(name))),'Every assigned partner is on the roster');
 assert.ok(world.combos.every(move=>move.desc?.length>25),'Every move has an adjusted description');
 assert.ok(!world.combos.some(move=>banned.includes(move.name)),'Removed moves stay absent');
 assert.ok(!world.combos.some(move=>move.name==='雷霆鎮界'),'Thunder Domain stays removed');
-assert.deepEqual(plain(world.combos.find(move=>move.name==='極光千重掌').members),['立向居','吹雪','風丸']);
+assert.ok(!world.combos.some(move=>move.name==='極光千重掌'),'Aurora Thousand Palms stays removed');
 assert.deepEqual(plain(world.combos.find(move=>move.name==='五芒無限壁').members),['立向居','水神矢','壁山']);
 assert.deepEqual(plain(world.combos.find(move=>move.name==='爆熱熊嵐').members),['豪炎寺','敦也']);
 
@@ -42,4 +42,4 @@ for(let i=0;i<8;i++){
   assert.deepEqual(plain(seeded.sandbox.TEAM_DATA.world.combos),plain(world.combos),'Approved world assignments are stable');
 }
 
-console.log(JSON.stringify({worldCombinations:world.combos.length,animationCombinations:39,originalCombinations:28,legacyDraftsRemoved:true,removedMovesAbsent:true,assignedCasts:'passed',seedIndependent:true},null,2));
+console.log(JSON.stringify({worldCombinations:world.combos.length,animationCombinations:39,originalCombinations:27,legacyDraftsRemoved:true,removedMovesAbsent:true,assignedCasts:'passed',seedIndependent:true},null,2));
