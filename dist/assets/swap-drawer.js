@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const teams=new Map(),esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
-  let drawer=null,editing=null,source=null,target=null,filter='all',query='',basis='',undoTicket=null,notice=null;
+  let drawer=null,editing=null,source=null,target=null,filter='all',query='',basis='',notice=null;
   const currentPlayers=()=>Array.from(document.querySelectorAll('[data-lineup-team][data-player]'));
   function impact(definition,before,after){
     const ready=(items,lines)=>{const field=new Set(lines.flat());return (items||[]).filter(item=>item.members.every(n=>field.has(n)))};
@@ -46,15 +46,14 @@
       preview.hidden=false;
       preview.innerHTML='<h3>確認交換</h3><div class="swap-pair"><span>'+PlayerPortraits.html(source)+esc(source)+'</span><b>↔</b><span>'+PlayerPortraits.html(target)+esc(target)+'</span></div>'+(team.players[next.at(-1)[0]].pos!=='GK'?'<p class="swap-muted">注意：交換後由 '+esc(next.at(-1)[0])+' 擔任門將。</p>':'');
       const both=before.flat().includes(source)&&before.flat().includes(target);apply.textContent=both?'套用站位交換':'套用換人';apply.disabled=false;
-      drawer.querySelector('#swapHelp').textContent='已選 '+source+' ↔ '+target+'，套用後可復原。';
+      drawer.querySelector('#swapHelp').textContent='已選 '+source+' ↔ '+target+'，確認後套用交換。';
     }catch(error){target=null;preview.hidden=false;preview.innerHTML='<p>'+esc(error.message)+'</p>';apply.disabled=true}
   }
-  function clearNotice(){undoTicket=null;if(notice)notice.hidden=true}
+  function clearNotice(){if(notice)notice.hidden=true}
   function showNotice(id,pair){
-    const team=teams.get(id);
     if(!notice){notice=document.createElement('div');notice.className='swap-notice';notice.setAttribute('role','status');document.body.append(notice)}
-    undoTicket={id,signature:JSON.stringify(team.getLines())};notice.hidden=false;
-    notice.innerHTML='<span>'+esc(pair[0])+' ↔ '+esc(pair[1])+' 已交換</span><button type="button" data-swap-undo>復原</button>';
+    notice.hidden=false;
+    notice.innerHTML='<span>'+esc(pair[0])+' ↔ '+esc(pair[1])+' 已交換</span>';
     currentPlayers().filter(n=>n.dataset.lineupTeam===id&&pair.includes(n.dataset.player)).forEach(n=>{n.classList.add('swap-changed');setTimeout(()=>n.classList.remove('swap-changed'),1600)});
   }
   function apply(){
@@ -71,15 +70,13 @@
     drawer.querySelector('#swapSearch').value='';renderCandidates();renderPreview();drawer.showModal();return true;
   }
   document.addEventListener('click',event=>{
-    const undo=event.target.closest('[data-swap-undo]');
-    if(undo&&undoTicket){const ticket=undoTicket,team=teams.get(ticket.id);clearNotice();if(team&&JSON.stringify(team.getLines())===ticket.signature)team.undo?.();return}
     const trigger=event.target.closest('[data-player-exchange]');if(trigger){
       const team=teams.get(trigger.dataset.lineupTeam);
       if(typeof team?.quickExchange==='function'&&team.quickExchange(trigger.dataset.playerExchange)!==false)return;
       open(trigger.dataset.lineupTeam,trigger.dataset.playerExchange);return
     }
     if(event.target.closest('[data-swap-apply]')||event.target.closest('.swap-drawer'))return;
-    if(undoTicket)clearNotice();
+    if(notice&&!notice.hidden)clearNotice();
   });
   document.addEventListener('dragstart',clearNotice);
   window.SwapDrawer=Object.freeze({register:(id,adapter)=>teams.set(id,adapter),open,impact});
