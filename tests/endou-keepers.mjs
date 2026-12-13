@@ -12,8 +12,9 @@ assert.ok(!endouSkills.some(name=>forbidden.includes(name)),'Pre-Zeus Endou move
 const endouOriginal=world.combos.filter(move=>move.members.includes('圓堂')&&move.origin==='原創');
 assert.equal(endouOriginal.length,2,'Endou keeps the two approved defensive combinations');
 assert.ok(endouOriginal.every(move=>move.type==='防守'&&move.members.length===3),'Every Endou combination is a three-person defense');
-assert.deepEqual(plain(endouOriginal.map(move=>move.name)),['三界神門','永恆聖域']);
-assert.ok(endouOriginal.every(move=>JSON.stringify(move.members)===JSON.stringify(['圓堂','西蔭','立向居'])),'Nishikage and Tachimukai amplify Endou in every combination');
+assert.deepEqual(plain(endouOriginal.map(move=>move.name)),['天星鎮空','斷空巨神壁']);
+assert.deepEqual(plain(endouOriginal.map(move=>move.members)),[['圓堂','水神矢','飛鷹'],['圓堂','壁山','飛鷹']]);
+assert.ok(endouOriginal.every(move=>move.members.slice(1).every(name=>world.roster.find(row=>row[0]===name)?.[1]==='DF')),'Every Endou partner is a defender');
 assert.ok(endouOriginal.every(move=>move.members[0]==='圓堂'),'Endou leads every newly approved combination');
 assert.ok(endouOriginal.every(move=>move.desc.includes('圓堂')),'Descriptions make Endou the amplified finisher');
 assert.ok(endouOriginal.every(move=>!['異次元之手','正義的鐵拳','神之捕捉'].some(oldName=>move.name.includes(oldName)||move.desc.includes(oldName))),'The trio produces brand-new moves rather than upgraded solo techniques');
