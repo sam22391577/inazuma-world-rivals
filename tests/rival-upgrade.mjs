@@ -23,7 +23,7 @@ for(const player of team.playerProfiles){
   assert.ok(Object.values(player.abilities).every(score=>Number.isInteger(score)&&score<=100));
 }
 
-assert.equal(team.combos.length,44);
+assert.equal(team.combos.length,45);
 const originals=team.combos.filter(move=>move.group==='原作');
 assert.deepEqual(plain(originals.map(move=>[move.name,move.members])),[
   ['冰火暴風',['潘恩','加塞爾']],
@@ -49,6 +49,7 @@ assert.ok(team.combos.some(move=>move.name==='晶耀交點'&&move.members.join('
 assert.ok(team.combos.some(move=>move.name==='光陣封鎖'&&move.members.join('＋')==='空宮征＋特雷斯'));
 assert.ok(team.combos.some(move=>move.name==='黎明世界線'&&move.members.join('＋')==='空宮征＋圓堂晴＋中田'));
 assert.ok(team.combos.some(move=>move.name==='破曉連星'&&move.members.join('＋')==='空宮征＋一之瀨'));
+assert.ok(team.combos.some(move=>move.name==='無限日輪'&&move.members.join('＋')==='空宮征＋圓堂晴'));
 assert.ok(team.roster.find(row=>row[0]==='貝塔')[2].includes('射門指令07｜雙重射門:射門'));
 assert.ok(team.skillDetails['貝塔']['射門指令07｜雙重射門'].includes('化身武裝'));
 assert.ok(!JSON.stringify(team).includes('極限合體'));
@@ -70,4 +71,4 @@ const matchCss=read('dist/assets/match.css');
 assert.ok(matchCss.includes('.field-player{position:absolute;transform:translate(-50%,-50%);width:72px'));
 assert.ok(matchCss.includes('.field-player{max-width:13%;width:58px'));
 
-console.log(JSON.stringify({players:21,formations:team.formations.length,combinations:44,originalCombinations:2,commandCombinations:commandMoves.length,profilesAndDirectory:'passed',motionDescriptions:'passed'},null,2));
+console.log(JSON.stringify({players:21,formations:team.formations.length,combinations:45,originalCombinations:2,commandCombinations:commandMoves.length,profilesAndDirectory:'passed',motionDescriptions:'passed'},null,2));
