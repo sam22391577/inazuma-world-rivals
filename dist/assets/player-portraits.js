@@ -150,7 +150,7 @@
     "officialId": "k/v/7/v7w7tryajw8"
   },
   {
-    "label": "沙木沼治",
+    "label": "砂木沼治",
     "officialName": "砂木沼 治",
     "file": "assets/portraits/saginuma-osamu.png",
     "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyM7Pz8_Lz92igg%3D%3D",
