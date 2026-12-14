@@ -460,7 +460,7 @@ const canonicalSkills = {
       }
     ]
   },
-  "沙木沼治": {
+  "砂木沼治": {
     "source": "https://inazuma-eleven.fandom.com/wiki/Saginuma_Osamu",
     "skills": [
       {
