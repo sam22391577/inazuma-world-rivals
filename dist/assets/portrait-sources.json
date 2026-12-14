@@ -460,5 +460,16 @@
     "width": 256,
     "height": 256,
     "sha256": "dec5048ee6dbb218d2ed158ed078b4476c7e639fe24c9dc878d47ac970a162d4"
+  },
+  {
+    "label": "空宮征",
+    "officialName": "空宮 征",
+    "officialId": "k/a/k/akavhydxg_c",
+    "file": "assets/portraits/soramiya-sei.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Mz8_Oz92igg%3D%3D",
+    "imageSource": "https://dxi4wb638ujep.cloudfront.net/1/k/a/k/akavhydxg_c.png",
+    "width": 256,
+    "height": 256,
+    "sha256": "a1ff18621c94394ab8a1f71c724306bc188a2c6035c62ac4a22ab2a626dc92f1"
   }
 ]

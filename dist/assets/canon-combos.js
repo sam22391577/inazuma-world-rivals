@@ -383,11 +383,11 @@
   }
   // Use the site's assigned roles for its players; guests use their original role.
   // Shinsuke is a defender in the GO appearance used by Kattobi Defense.
-  const positions=Object.freeze({圓堂:'GK',西蔭:'GK',立向居:'GK',吹雪:'DF',水神矢:'DF',飛鷹:'DF',風丸:'DF',野坂:'MF',鬼道:'MF',神童:'MF',天馬:'MF',基山:'MF',阿芙洛蒂:'MF',一星:'MF',黑瀨:'MF',豪炎寺:'FW',灰崎:'FW',劍城:'FW',白龍:'FW',吉良:'FW',敦也:'FW',洛可可:'GK',沙木沼治:'GK',特雷斯:'DF',壁山:'DF',天城:'DF',黃名子:'DF',狩屋:'DF',綱海:'DF',不動:'MF',一之瀨:'MF',崔昌秀:'MF',馬克:'MF',雨宮太陽:'MF',圓堂晴:'FW',菲迪歐:'FW',潘恩:'FW',加塞爾:'FW',虎丸:'FW',雪村:'FW',阿爾法:'FW',貝塔:'FW',伽馬:'FW',佐久間:'FW',寺門:'FW',染岡:'FW',土門:'DF',冰浦:'MF',土方:'DF',八神玲名:'MF',維茲:'FW',岩戶:'DF',可萊里昂:'MF',明日人:'MF',白兔屋奈繪:'FW',迪蘭:'FW',栗松:'DF',塔子:'MF',小暮:'DF',修:'FW',信助:'DF',瞬木:'FW',月影蓮:'MF','星村ナオ':'MF'});
+  const positions=Object.freeze({圓堂:'GK',西蔭:'GK',立向居:'GK',吹雪:'DF',水神矢:'DF',飛鷹:'DF',風丸:'DF',野坂:'MF',鬼道:'MF',神童:'MF',天馬:'MF',基山:'MF',阿芙洛蒂:'MF',一星:'MF',黑瀨:'MF',豪炎寺:'FW',灰崎:'FW',劍城:'FW',白龍:'FW',吉良:'FW',敦也:'FW',洛可可:'GK',沙木沼治:'GK',特雷斯:'DF',壁山:'DF',天城:'DF',黃名子:'DF',狩屋:'DF',綱海:'DF',不動:'MF',一之瀨:'MF',崔昌秀:'MF',馬克:'MF',雨宮太陽:'MF',圓堂晴:'FW',空宮征:'FW',菲迪歐:'FW',潘恩:'FW',加塞爾:'FW',虎丸:'FW',雪村:'FW',阿爾法:'FW',貝塔:'FW',伽馬:'FW',佐久間:'FW',寺門:'FW',染岡:'FW',土門:'DF',冰浦:'MF',土方:'DF',八神玲名:'MF',維茲:'FW',岩戶:'DF',可萊里昂:'MF',明日人:'MF',白兔屋奈繪:'FW',迪蘭:'FW',栗松:'DF',塔子:'MF',小暮:'DF',修:'FW',信助:'DF',瞬木:'FW',月影蓮:'MF','星村ナオ':'MF'});
   // These are thematic substitutions for this simulation, not claims that a player
   // used the source move. Required signature elements cannot be supplied at random.
   const themes={
-    fire:['豪炎寺','潘恩','圓堂晴','劍城'],ice:['吹雪','加塞爾','雪村','馬克'],
+    fire:['豪炎寺','潘恩','圓堂晴','空宮征','劍城'],ice:['吹雪','加塞爾','雪村','馬克'],
     tiger:['虎丸'],dragon:['白龍','崔昌秀'],dark:['劍城','灰崎'],shark:['灰崎'],
     cosmic:['基山','一星','吉良','圓堂晴','馬克','雨宮太陽'],
     light:['阿芙洛蒂','白龍','雨宮太陽'],

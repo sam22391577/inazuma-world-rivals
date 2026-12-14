@@ -248,6 +248,13 @@
     "officialId": "k/m/v/mvcdbwn4zks"
   },
   {
+    "label": "空宮征",
+    "officialName": "空宮 征",
+    "file": "assets/portraits/soramiya-sei.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Mz8_Oz92igg%3D%3D",
+    "officialId": "k/a/k/akavhydxg_c"
+  },
+  {
     "label": "菲迪歐",
     "officialName": "フィディオ・アルデナ",
     "file": "assets/portraits/fidio-aldena.png",

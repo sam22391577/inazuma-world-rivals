@@ -7,9 +7,9 @@ import {boot} from './dom-harness.mjs';
 const root=new URL('../',import.meta.url);
 const read=path=>fs.readFileSync(new URL(path,root),'utf8');
 const records=JSON.parse(read('dist/assets/portrait-sources.json'));
-assert.equal(records.length,42);
-assert.equal(new Set(records.map(x=>x.officialId)).size,42);
-assert.equal(new Set(records.map(x=>x.sha256)).size,42);
+assert.equal(records.length,43);
+assert.equal(new Set(records.map(x=>x.officialId)).size,43);
+assert.equal(new Set(records.map(x=>x.sha256)).size,43);
 const byName=new Map(records.map(x=>[x.label,x]));
 for(const record of records){
   const data=fs.readFileSync(new URL('dist/'+record.file,root));
@@ -30,6 +30,7 @@ assert.equal(byName.get('天城').officialName,'天城 大地');
 assert.equal(byName.get('阿爾法').officialName,'アルファ');
 assert.equal(byName.get('貝塔').officialName,'ベータ');
 assert.equal(byName.get('伽馬').officialName,'ガンマ');
+assert.equal(byName.get('空宮征').officialName,'空宮 征');
 
 let snapshots=0,comboTransitions=0;
 function checkRegion(app,selector,count){
@@ -67,6 +68,6 @@ for(let a=0;a<definitions.world.formations.length;a++)for(let b=0;b<definitions.
   match.click('[data-a]',{a:String(a)});match.click('[data-b]',{b:String(b)});
   const one=[...checkRegion(match,'#aLines',11),...checkRegion(match,'#aBench',definitions.world.roster.length-11)];
   const two=[...checkRegion(match,'#bLines',11),...checkRegion(match,'#bBench',definitions.rival.roster.length-11)];
-  assert.equal(new Set([...one,...two]).size,43);
+  assert.equal(new Set([...one,...two]).size,45);
 }
-console.log(JSON.stringify({verifiedOfficialPortraits:42,originalPlayerMarkers:1,uniqueImages:42,threePages:true,formationPairs:definitions.world.formations.length*definitions.rival.formations.length,teamComboTransitions:comboTransitions,regionSnapshots:snapshots,swapAndUndo:'passed',identityBinding:'passed',browserVisualQA:'unavailable in this environment'},null,2));
+console.log(JSON.stringify({verifiedOfficialPortraits:43,originalPlayerMarkers:1,uniqueImages:43,threePages:true,formationPairs:definitions.world.formations.length*definitions.rival.formations.length,teamComboTransitions:comboTransitions,regionSnapshots:snapshots,swapAndUndo:'passed',identityBinding:'passed',browserVisualQA:'unavailable in this environment'},null,2));
