@@ -10,8 +10,8 @@
   }
   function currentName(name,roster){
     const names=roster.map(r=>Array.isArray(r)?r[0]:r);
-    const canonical=name==='沙木沼'?'沙木沼治':name==='壁山'&&!names.includes('壁山')&&names.includes('天城')?'天城':name;
-    return canonical==='沙木沼治'&&!names.includes(canonical)&&names.includes('立向居')?'立向居':canonical;
+    const canonical=(name==='沙木沼'||name==='砂木沼'||name==='沙木沼治')?'砂木沼治':name==='壁山'&&!names.includes('壁山')&&names.includes('天城')?'天城':name;
+    return canonical==='砂木沼治'&&!names.includes(canonical)&&names.includes('立向居')?'立向居':canonical;
   }
   // Keep saved positions when a roster changes; only fill departing players' slots.
   function reconcile(lines, roster, formation) {
@@ -24,12 +24,12 @@
     const next=lines.map(row=>row.map(old=>{const n=alias(old);if(!roles[n]||used.has(n))return null;used.add(n);return n}));
     const last=next.length-1;
     // A departing goalkeeper must leave the goal to the remaining goalkeeper.
-    if(!next[last][0]&&alias(lines[last][0])==='沙木沼治'){
+    if(!next[last][0]&&alias(lines[last][0])==='砂木沼治'){
       const keeper=names.find(n=>roles[n]==='GK');
       if(keeper){for(const row of next)for(let i=0;i<row.length;i++)if(row[i]===keeper)row[i]=null;next[last][0]=keeper;used.add(keeper)}
     }
     for(let r=0;r<next.length;r++)for(let c=0;c<next[r].length;c++)if(!next[r][c]){
-      const old=alias(lines[r][c]),preferred=roles[old]||(old==='沙木沼治'?'GK':null);
+      const old=alias(lines[r][c]),preferred=roles[old]||(old==='砂木沼治'?'GK':null);
       const rowRole=r===last?'GK':r===0?'FW':r>=last-1?'DF':'MF';
       const free=names.filter(n=>!used.has(n));
       const incoming=free.find(n=>roles[n]===preferred)||free.find(n=>roles[n]===rowRole)||free[0];
