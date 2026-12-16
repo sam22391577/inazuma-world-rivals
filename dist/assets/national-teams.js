@@ -921,4 +921,15 @@
   for(const [key,shots] of Object.entries(shotThreats))shots.forEach((shot,index)=>matchupStruggles[key][index].push(shot));
   for(const key of Object.keys(briefs))delete TEAM_DATA[key].struggles;
   Object.defineProperty(TEAM_DATA.world,'matchupStruggles',{value:matchupStruggles,enumerable:false,configurable:true,writable:true});
+  TEAM_DATA.world.skillDetails=TEAM_DATA.world.skillDetails||{};
+  TEAM_DATA.world.skillDetails['雨宮太陽']={
+    ...(TEAM_DATA.world.skillDetails['雨宮太陽']||{}),
+    '流星刀刃':'將足球高高挑起，躍向空中旋轉身體後凌空重踢。足球被銳利的紅紫色能量包覆，化為拖曳爆裂光芒的流星刀刃，沿著筆直軌跡射向球門。',
+    '閃耀風暴':'周圍天空迅速被雷雲籠罩，太陽揮手劃出金色光刃，將厚重雲層一分為二。陽光集中在空中的足球上，使其化為耀眼烈日；太陽躍起凌空重踢，足球纏繞火焰與光芒高速射出。',
+    '狂熱日光':'太陽在手中聚集耀眼光芒，形成光球後拋向空中。光球於對手上方迅速擴大，降下宛如雷射般的強烈光束，使對手因刺眼光芒停下動作；太陽趁隙奪走足球並向前推進。',
+    '陽光之力':'太陽召喚化身「太陽神阿波羅」，阿波羅以四隻手臂凝聚灼熱的太陽能量，再將光焰注入空中的足球。太陽躍起完成凌空重踢，足球化為持續膨脹的巨大烈日，從高空壓向球門。',
+    '火花刃盤球':'太陽帶球接近防守者後突然躍起轉身，以貼近地面的姿勢高速滑行。腳部摩擦地面迸出大量火花，足球持續在腳邊彈動；接觸對手的瞬間引發強烈電光，將防守者震開後完成突破。',
+    '天地雷鳴':'太陽喚起岩石並躍向高空，滿天雷雲隨即形成巨大的旋轉風暴。他衝入雷雲中心，在渦流中翻轉身體並凌空重踢；足球纏繞猛烈電流向地面俯衝，後方拖曳雷電風暴，撕裂球場直奔球門。'
+  };
+
 })();
