@@ -234,6 +234,13 @@
     "officialId": "inside-games/hide-nakata"
   },
   {
+    "label": "錦龍馬",
+    "officialName": "錦 龍馬",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/e/h/ehtsktyhmys.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pz87Jz92igg%3D%3D",
+    "officialId": "1/k/e/h/ehtsktyhmys"
+  },
+  {
     "label": "雨宮太陽",
     "officialName": "雨宮 太陽",
     "file": "assets/portraits/amemiya-taiyou.png",
@@ -320,7 +327,8 @@
       const initials=latin||[...value.replace(/[\s・]/g,'')].slice(0,2).join('')||'•';
       return '<span class="player-avatar original-player-avatar" title="'+escapeHtml(name+'｜原創選手')+'" data-portrait-name="'+escapeHtml(name)+'" aria-label="'+escapeHtml(name+' 原創選手識別圖示')+'">'+escapeHtml(initials)+'</span>';
     }
-    return '<span class="player-avatar" title="' + escapeHtml(record.label + '｜' + record.officialName) + '" data-portrait-name="' + escapeHtml(name) + '" data-official-id="' + escapeHtml(record.officialId) + '"><img class="player-avatar-img" src="./' + record.file + '" width="46" height="46" alt="" decoding="async"></span>';
+    const src=/^https?:\/\//.test(record.file)?record.file:'./'+record.file;
+    return '<span class="player-avatar" title="' + escapeHtml(record.label + '｜' + record.officialName) + '" data-portrait-name="' + escapeHtml(name) + '" data-official-id="' + escapeHtml(record.officialId) + '"><img class="player-avatar-img" src="' + escapeHtml(src) + '" width="46" height="46" alt="" decoding="async"></span>';
   }
   window.PlayerPortraits = Object.freeze({html, get: name => byName.get(name)});
   // Keep the player's name on screen if a local asset fails; never substitute another face.
