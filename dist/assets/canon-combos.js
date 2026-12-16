@@ -277,7 +277,7 @@
     }
     return items.filter(item=>selected.get(item.name)===item);
   }
-  const worldRoster=Object.freeze(['圓堂','西蔭','立向居','吹雪','水神矢','飛鷹','風丸','壁山','野坂','鬼道','神童','天馬','基山','阿芙洛蒂','一星','黑瀨','豪炎寺','灰崎','劍城','白龍','吉良','敦也']);
+  const worldRoster=Object.freeze(['圓堂','西蔭','立向居','吹雪','水神矢','飛鷹','風丸','壁山','野坂','鬼道','神童','天馬','雨宮太陽','基山','阿芙洛蒂','一星','黑瀨','豪炎寺','灰崎','劍城','白龍','吉良','敦也']);
   const isWorldRoster=roster=>worldRoster.every(name=>roster.includes(name))&&roster.length===worldRoster.length;
   function worldPlayable(roster){
     const specs=[
