@@ -281,7 +281,6 @@
   const isWorldRoster=roster=>worldRoster.every(name=>roster.includes(name))&&roster.length===worldRoster.length;
   function worldPlayable(roster){
     const specs=[
-      ['inazuma-otoshi',null,null,['壁山','豪炎寺']],
       ['inazuma-break',null,null,['鬼道','風丸','豪炎寺']],
       ['twin-boost-f',null,null,['鬼道','豪炎寺']],
       ['penguin-2-fubuki','penguin-2-world-kidou','皇帝企鵝2號（鬼道版）',['鬼道','灰崎','豪炎寺']],
@@ -291,7 +290,6 @@
       ['death-crusher-zone',null,null,['水神矢','鬼道','神童','吉良']],
       ['prime-legend',null,null,['鬼道','豪炎寺']],
       ['killer-fields',null,null,['鬼道','野坂']],
-      ['fire-bird',null,null,['豪炎寺','風丸']],
       ['dragon-tornado',null,null,['豪炎寺','白龍']],
       ['crossfire',null,null,['豪炎寺','吹雪']],
       ['grand-fire',null,null,['豪炎寺','基山','敦也']],
