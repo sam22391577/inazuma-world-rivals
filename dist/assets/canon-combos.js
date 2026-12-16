@@ -295,7 +295,6 @@
       ['dragon-tornado',null,null,['豪炎寺','白龍']],
       ['crossfire',null,null,['豪炎寺','吹雪']],
       ['grand-fire',null,null,['豪炎寺','基山','敦也']],
-      ['tiger-storm',null,'爆熱熊嵐',['豪炎寺','敦也']],
       ['the-birth',null,null,['吹雪','基山']],
       ['hurricane',null,null,['吹雪','風丸']],
       ['thunder-beast',null,null,['吹雪','壁山']],
