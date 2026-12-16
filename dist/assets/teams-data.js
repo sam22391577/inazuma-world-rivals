@@ -1687,6 +1687,7 @@ const worldLatestSkillNames={
   '鬼道':['幻影球:進攻'],
   '神童':['極強音律射門:射門','極速轉身:進攻','奧林匹斯協奏曲:進攻','起音攔截:防守','和聲:射門'],
   '天馬':['微風步伐:進攻','馬赫暴風:射門','螺旋攔截:防守','神凜烈風:射門','暴風・龍捲風・颶風:射門','正義之翼:射門'],
+  '雨宮太陽':['流星刀刃:射門','閃耀風暴:射門','狂熱日光:防守','陽光之力:射門','火花刃盤球:進攻','天地雷鳴:射門'],
   '基山':['流星刀刃:射門','天空墜擊:射門'],
   '阿芙洛蒂':['神之真知:射門','天堂時間:進攻','神之突破:射門','神之真知・衝擊:射門'],
   '一星':['藍色星塵:進攻','行星爆破:射門'],
@@ -1848,10 +1849,15 @@ const worldOriginalTactics=[
   }
 ];
 window.TEAM_DATA.world.tactics=window.TEAM_DATA.world.tactics.concat(worldOriginalTactics);
+const mergeComboSets=(...sets)=>{
+  const merged=new Map();
+  for(const move of sets.flat())if(!merged.has(move.name))merged.set(move.name,move);
+  return [...merged.values()];
+};
 for(const [teamKey,definition] of Object.entries(window.TEAM_DATA)){
   const roster=definition.roster.map(r=>r[0]);
   definition.combos=teamKey==='world'
-    ?CanonCombos.worldPlayable(roster).concat(CanonCombos.worldPlanACombos.filter(move=>move.members.every(name=>roster.includes(name))))
+    ?mergeComboSets(definition.combos,CanonCombos.worldPlayable(roster))
     :CanonCombos.reviseAll(definition.combos.filter(c=>c.origin!=='原作').concat(CanonCombos.playable(roster)),roster);
 }
 
