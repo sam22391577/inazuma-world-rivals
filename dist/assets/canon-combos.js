@@ -282,7 +282,6 @@
   function worldPlayable(roster){
     const specs=[
       ['inazuma-break',null,null,['鬼道','風丸','豪炎寺']],
-      ['twin-boost-f',null,null,['鬼道','豪炎寺']],
       ['penguin-2-fubuki','penguin-2-world-kidou','皇帝企鵝2號（鬼道版）',['鬼道','灰崎','豪炎寺']],
       ['penguin-2-shark-japan',null,null,['灰崎','風丸','水神矢']],
       ['penguin-3',null,null,['鬼道','野坂','神童']],
@@ -290,7 +289,6 @@
       ['death-crusher-zone',null,null,['水神矢','鬼道','神童','吉良']],
       ['prime-legend',null,null,['鬼道','豪炎寺']],
       ['killer-fields',null,null,['鬼道','野坂']],
-      ['dragon-tornado',null,null,['豪炎寺','白龍']],
       ['crossfire',null,null,['豪炎寺','吹雪']],
       ['grand-fire',null,null,['豪炎寺','基山','敦也']],
       ['the-birth',null,null,['吹雪','基山']],
