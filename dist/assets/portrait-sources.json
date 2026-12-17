@@ -121,6 +121,17 @@
     "sha256": "cde1b3c5880e8c609fb1012fec824e33f970854538bafdc19be592276734b222"
   },
   {
+    "label": "菲・魯恩",
+    "officialName": "フェイ・ルーン",
+    "officialId": "k/8/z/8z7ptvsr8em",
+    "file": "assets/portraits/fei-rune.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPys_Nx8_Gz92igg%3D%3D",
+    "imageSource": "https://dxi4wb638ujep.cloudfront.net/1/k/8/z/8z7ptvsr8em.png",
+    "width": 256,
+    "height": 256,
+    "sha256": "3753939d77ae9cdbd5257508905f034a3fbefe9af268aba6e202341cce58b6b8"
+  },
+  {
     "label": "基山",
     "officialName": "基山 タツヤ",
     "officialId": "k/_/z/_zskpmplngm",

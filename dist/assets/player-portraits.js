@@ -87,6 +87,13 @@
     "officialId": "k/o/o/ooxd-ldeoym"
   },
   {
+    "label": "菲・魯恩",
+    "officialName": "フェイ・ルーン",
+    "file": "assets/portraits/fei-rune.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPys_Nx8_Gz92igg%3D%3D",
+    "officialId": "k/8/z/8z7ptvsr8em"
+  },
+  {
     "label": "基山",
     "officialName": "基山 タツヤ",
     "file": "assets/portraits/kiyama-tatsuya.png",

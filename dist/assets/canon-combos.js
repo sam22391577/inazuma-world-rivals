@@ -68,6 +68,7 @@
     ['deep-jungle','深層叢林','ディープジャングル','防守',['風丸','壁山','佐久間'],'電影《GO VS 紙箱戰機 W》','Deep_Jungle','風丸、壁山與佐久間合力構成叢林般的阻擋區域，以三人防線抵擋對方的強力攻擊。'],
     ['joker-rains','小丑之雨','ジョーカーレインズ','射門',['神童','劍城'],'電影《GO 究極之絆獅鷲獸》','Joker_Rains','神童與劍城在空中連續踢擊，讓光線與雨幕般的球勢交會，完成雙人射門。'],
     ['evolution','進化','エボリューション','射門',['天馬','神童','劍城'],'電影《GO 究極之絆獅鷲獸》','Evolution','神童與劍城的小丑之雨加入天馬的音速之風，三人在空中接續踢擊，形成新的三人合體射門。'],
+    ['extreme-rabbit','極致之兔','エクストリームラビット','射門',['菲・魯恩','天馬'],'動畫《GO 時空之石》第34話','Extreme_Rabbit','兩人並肩帶球並交錯翻身，天馬抓住菲的雙臂，利用旋轉力量將他甩向空中的足球。菲在滿月前完成倒掛踢，足球分裂成三道藍綠色球影，沿不同方向連續彈跳後射向球門。'],
     ['fire-tornado-dd','烈焰龍捲風DD','ファイアトルネードＤＤ','射門',['豪炎寺','劍城'],'電影《超次元夢幻比賽》・指定搭配','Fire_Tornado_DD','豪炎寺與劍城同時旋轉起跳，以完全同步的烈焰踢擊合射。本站採用電影中兩人實際使用的搭配。'],
     ['fire-tornado-tc','烈焰龍捲風TC','ファイアトルネードＴＣ','射門',['黃名子','天馬','劍城'],'電影《GO VS 紙箱戰機 W》','Fire_Tornado_TC','天馬與劍城同步完成雙人火焰旋踢，黃名子再從另一角度加入重踢，形成三人烈焰射門。'],
     ['zero-magnum','零式麥格農','ゼロマグナム','射門',['白龍','修'],'電影《GO 究極之絆獅鷲獸》','Zero_Magnum','白龍與修在空中同時蓄力，以光與暗交疊的雙人踢擊射門；不使用兩人的融合化身。'],
@@ -277,7 +278,7 @@
     }
     return items.filter(item=>selected.get(item.name)===item);
   }
-  const worldRoster=Object.freeze(['圓堂','西蔭','立向居','吹雪','水神矢','飛鷹','風丸','壁山','野坂','鬼道','神童','天馬','雨宮太陽','基山','阿芙洛蒂','一星','黑瀨','豪炎寺','灰崎','劍城','白龍','吉良','敦也']);
+  const worldRoster=Object.freeze(['圓堂','西蔭','立向居','吹雪','水神矢','飛鷹','風丸','壁山','野坂','鬼道','神童','天馬','菲・魯恩','雨宮太陽','基山','阿芙洛蒂','一星','黑瀨','豪炎寺','灰崎','劍城','白龍','吉良','敦也']);
   const isWorldRoster=roster=>worldRoster.every(name=>roster.includes(name))&&roster.length===worldRoster.length;
   function worldPlayable(roster){
     const specs=[
@@ -310,6 +311,7 @@
       ['deep-jungle',null,null,['風丸','壁山','飛鷹']],
       ['joker-rains',null,null,['神童','劍城']],
       ['evolution',null,null,['劍城','野坂','雨宮太陽']],
+      ['extreme-rabbit',null,null,['菲・魯恩','天馬']],
       ['fire-tornado-dd',null,null,['豪炎寺','劍城']],
       ['fire-tornado-tc',null,null,['豪炎寺','劍城','白龍']],
       ['zero-magnum',null,null,['白龍','劍城']],
@@ -382,7 +384,7 @@
   }
   // Use the site's assigned roles for its players; guests use their original role.
   // Shinsuke is a defender in the GO appearance used by Kattobi Defense.
-  const positions=Object.freeze({圓堂:'GK',西蔭:'GK',立向居:'GK',吹雪:'DF',水神矢:'DF',飛鷹:'DF',風丸:'DF',野坂:'MF',鬼道:'MF',神童:'MF',天馬:'MF',基山:'MF',阿芙洛蒂:'MF',一星:'MF',黑瀨:'MF',豪炎寺:'FW',灰崎:'FW',劍城:'FW',白龍:'FW',吉良:'FW',敦也:'FW',洛可可:'GK',砂木沼治:'GK',特雷斯:'DF',壁山:'DF',天城:'DF',黃名子:'DF',狩屋:'DF',綱海:'DF',不動:'MF',一之瀨:'MF',崔昌秀:'MF',馬克:'MF',雨宮太陽:'MF',圓堂晴:'FW',空宮征:'FW',菲迪歐:'FW',潘恩:'FW',加塞爾:'FW',虎丸:'FW',雪村:'FW',阿爾法:'FW',貝塔:'FW',伽馬:'FW',佐久間:'FW',寺門:'FW',染岡:'FW',土門:'DF',冰浦:'MF',土方:'DF',八神玲名:'MF',維茲:'FW',岩戶:'DF',可萊里昂:'MF',明日人:'MF',白兔屋奈繪:'FW',迪蘭:'FW',栗松:'DF',塔子:'MF',小暮:'DF',修:'FW',信助:'DF',瞬木:'FW',月影蓮:'MF','星村ナオ':'MF'});
+  const positions=Object.freeze({圓堂:'GK',西蔭:'GK',立向居:'GK',吹雪:'DF',水神矢:'DF',飛鷹:'DF',風丸:'DF',野坂:'MF',鬼道:'MF',神童:'MF',天馬:'MF','菲・魯恩':'FW',基山:'MF',阿芙洛蒂:'MF',一星:'MF',黑瀨:'MF',豪炎寺:'FW',灰崎:'FW',劍城:'FW',白龍:'FW',吉良:'FW',敦也:'FW',洛可可:'GK',砂木沼治:'GK',特雷斯:'DF',壁山:'DF',天城:'DF',黃名子:'DF',狩屋:'DF',綱海:'DF',不動:'MF',一之瀨:'MF',崔昌秀:'MF',馬克:'MF',雨宮太陽:'MF',圓堂晴:'FW',空宮征:'FW',菲迪歐:'FW',潘恩:'FW',加塞爾:'FW',虎丸:'FW',雪村:'FW',阿爾法:'FW',貝塔:'FW',伽馬:'FW',佐久間:'FW',寺門:'FW',染岡:'FW',土門:'DF',冰浦:'MF',土方:'DF',八神玲名:'MF',維茲:'FW',岩戶:'DF',可萊里昂:'MF',明日人:'MF',白兔屋奈繪:'FW',迪蘭:'FW',栗松:'DF',塔子:'MF',小暮:'DF',修:'FW',信助:'DF',瞬木:'FW',月影蓮:'MF','星村ナオ':'MF'});
   // These are thematic substitutions for this simulation, not claims that a player
   // used the source move. Required signature elements cannot be supplied at random.
   const themes={
