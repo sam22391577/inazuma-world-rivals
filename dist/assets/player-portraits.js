@@ -90,8 +90,8 @@
     "label": "菲・魯恩",
     "officialName": "フェイ・ルーン",
     "file": "assets/portraits/fei-rune.png",
-    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPys_Nx8_Gz92igg%3D%3D",
-    "officialId": "k/8/z/8z7ptvsr8em"
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPys_Nz87Oz92igg%3D%3D",
+    "officialId": "k/3/f/3fu1s2p-6ic"
   },
   {
     "label": "基山",
