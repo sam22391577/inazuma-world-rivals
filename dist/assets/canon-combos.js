@@ -73,7 +73,7 @@
     ['zero-magnum','零式麥格農','ゼロマグナム','射門',['白龍','修'],'電影《GO 究極之絆獅鷲獸》','Zero_Magnum','白龍與修在空中同時蓄力，以光與暗交疊的雙人踢擊射門；不使用兩人的融合化身。'],
     ['earth-infinity','地球之歌∞','ジ・アース∞','射門',['天馬','神童','劍城'],'動畫《GO 銀河》最終戰','The_Earth_%E2%88%9E','天馬、神童與劍城承接眾人的心意，三人共同合踢，讓球以無限循環般的能量衝向球門。屬一般合體射門。'],
     ['kattobi-defense','飛躍防守','かっとびディフェンス','防守',['信助','狩屋'],'動畫《GO》第31話','Kattobi_Defense','狩屋協助信助向上彈跳，信助再以全身力量阻擋來球，用兩人的配合擴大攔截高度。'],
-    ['black-dawn','黑暗黎明','ブラックドーン','射門',['天馬','瞬木'],'動畫《GO 銀河》第41話','Black_Dawn','天馬與瞬木利用兩人不同的動作節奏合踢，將黑暗與光芒交疊成強力射門；這裡保留動畫的天馬搭配。'],
+    ['black-dawn','黑暗黎明','ブラックドーン','射門',['劍城','瞬木'],'動畫《GO 銀河》第41話','Black_Dawn','劍城在前方以腳跟將球回傳給瞬木，瞬木立即以左腳將球踢回前方；劍城拖著深藍殘影追上，使足球彎曲升空後再從上方凌空踢下。足球化為如日全食般的漆黑能量球，直墜球門。'],
     ['haru-inazuma-break','閃電爆破','イナズマブレイク','射門',['圓堂晴','月影蓮','星村ナオ'],'遊戲《英雄之路》劇情・另列遊戲搭配','Inazuma_Break','圓堂晴與月影蓮、星村ナオ在遊戲劇情中完成新世代閃電爆破。此版本明確列為遊戲資料，不冒充動畫或電影出場。','遊戲']
   ];
   const removedIds=new Set(['inazuma-1','inazuma-1-otoshi','inazuma-break-cg','wyvern-blizzard','tri-pegasus','phoenix-raimon','phoenix-reloaded','phoenix-orion','death-zone-2','the-earth','jet-stream']);
@@ -314,7 +314,7 @@
       ['fire-tornado-tc',null,null,['天馬','劍城','白龍']],
       ['zero-magnum',null,null,['白龍','劍城']],
       ['earth-infinity',null,null,['吹雪','天馬','灰崎']],
-      ['black-dawn',null,null,['劍城','灰崎']]
+      ['black-dawn',null,null,['灰崎','劍城']]
     ];
     const worldDescriptions={
       'inazuma-otoshi':'壁山壓低身體成為起跳支點，將豪炎寺全力送上高空。豪炎寺在空中翻轉身體，挾帶雷光由上往下重踢，讓足球如落雷般直墜球門。',
@@ -355,7 +355,7 @@
       'fire-tornado-tc':'天馬、劍城與白龍同時旋轉躍起，三人分別施展烈焰龍捲風，從不同方向踢向中央的足球。三道火焰龍捲在球心合流，化為更加巨大的火焰旋流直衝球門。',
       'zero-magnum':'白龍以純白光流托住足球，劍城從另一側壓入漆黑劍鋒。兩人同步合踢，使光與暗互相纏繞，化為撕裂空間的雙色射門。',
       'earth-infinity':'吹雪、天馬與灰崎依序將力量送入足球，能量在空中逐漸擴張成環繞地球般的巨大光流。三人從不同方向同時踢中足球，使凝聚眾人心意的環形能量不斷循環延伸，最終化為一道耀眼而強勁的射門直衝球門。',
-      'black-dawn':'劍城與灰崎運用速度從兩側同時切入，奔跑軌跡分別化為光與影。兩道球勢如日全食般在足球周圍重疊，兩人同步合踢後，融合完成的黑白射門高速衝向球門。'
+      'black-dawn':'灰崎在前方以腳跟將球回傳給劍城，劍城立即以左腳將球踢回前方；灰崎拖著深藍殘影追上，使足球彎曲升空後再從上方凌空踢下。足球化為如日全食般的漆黑能量球，直墜球門。'
     };
     const result=specs.map(([sourceId,id,name,members])=>{
       const source=all.find(move=>move.id===sourceId);
@@ -413,7 +413,7 @@
     'chaos-break':{阿芙洛蒂:'light',潘恩:'fire',加塞爾:'ice'},
     'fire-blizzard':{潘恩:'fire',加塞爾:'ice'},
     'zero-magnum':{白龍:'light',修:'dark'},
-    'black-dawn':{天馬:'aerial',瞬木:'dark'},
+    'black-dawn':{劍城:'aerial',瞬木:'dark'},
     'thunder-beast':{土方:'launcher'},
     'tatsumaki-otoshi':{壁山:'launcher',風丸:'rotation'},
     'fire-tornado-tc':{黃名子:'rotation',天馬:'aerial',劍城:'fire'},
