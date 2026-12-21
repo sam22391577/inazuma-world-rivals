@@ -234,6 +234,20 @@
     "officialId": "k/u/c/ucrwn3pl3vk"
   },
   {
+    "label": "李昊",
+    "officialName": "リ・ハオ",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/c/h/chnxfr7_llm.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx8_Jz8_Gz92igg%3D%3D",
+    "officialId": "1/k/c/h/chnxfr7_llm"
+  },
+  {
+    "label": "克拉里奧",
+    "officialName": "クラリオ・オーヴァン",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/j/e/jexmco4teku.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyM7Mz8_Oz92igg%3D%3D",
+    "officialId": "1/k/j/e/jexmco4teku"
+  },
+  {
     "label": "中田",
     "officialName": "ヒデ・ナカタ／中田 英寿",
     "file": "assets/portraits/hide-nakata.png",
