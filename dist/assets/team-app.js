@@ -187,6 +187,8 @@
 
   function applyCombo(index){
     const move=combos[index];if(!move)return;
+    const unavailable=move.members.filter(name=>!players[name]);
+    if(unavailable.length){toast(`「${move.name}」尚缺 ${unavailable.join('、')}，目前僅顯示原作資料`);return}
     const missing=move.members.filter(name=>!active().includes(name));
     if(missing.length){
       const next=clone(state.lines),protectedNames=new Set(move.members),used=new Set();
@@ -255,7 +257,8 @@
     const shown=combos.map((move,index)=>({move,index})).filter(({move})=>(state.filter==='all'||state.filter==='original'&&original(move)||state.filter==='custom'&&!original(move)||move.type===state.filter)&&(!query||[move.name,move.jp,move.work,...move.members].filter(Boolean).join(' ').toLocaleLowerCase('zh-Hant').includes(query)));
     $('#combos').innerHTML=shown.length?shown.map(({move,index})=>{
       const origin=move.origin==='原作改編'?'替代搭配':original(move)?'動畫原作':'原創';
-      return `<article class="combo ${state.chosen===(move.id||move.name)?'chosen':''}"><div class="combo-main"><div><span class="move-name">${esc(move.name)}</span><span class="sub">${origin} · ${move.members.length} 人 · ${esc(move.members.join('＋'))}</span></div><div class="combo-status">${tag(move.type)}</div></div><details class="combo-details"><summary>招式說明</summary><p class="combo-description">${esc(move.desc)}</p>${move.jp?`<span class="sub" lang="ja">${esc(move.jp)}${move.work?' · '+esc(move.work):''}</span>`:''}${CanonCombos.note(move)}</details><button type="button" class="combo-apply" data-combo="${index}">套用至陣型</button></article>`;
+      const unavailable=move.members.filter(name=>!players[name]),available=!unavailable.length;
+      return `<article class="combo ${state.chosen===(move.id||move.name)?'chosen':''} ${available?'':'combo-unavailable'}"><div class="combo-main"><div><span class="move-name">${esc(move.name)}</span><span class="sub">${origin} · ${move.members.length} 人 · ${esc(move.members.join('＋'))}</span></div><div class="combo-status">${tag(move.type)}</div></div><details class="combo-details"><summary>招式說明</summary><p class="combo-description">${esc(move.desc)}</p>${move.jp?`<span class="sub" lang="ja">${esc(move.jp)}${move.work?' · '+esc(move.work):''}</span>`:''}${CanonCombos.note(move)}</details><button type="button" class="combo-apply" data-combo="${index}" ${available?'':'disabled aria-disabled="true"'}>${available?'套用至陣型':'尚缺 '+esc(unavailable.join('、'))}</button></article>`;
     }).join(''):'<div class="empty">沒有符合條件的合體必殺技</div>';
   }
 
