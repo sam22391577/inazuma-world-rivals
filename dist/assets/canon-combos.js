@@ -79,8 +79,8 @@
   ];
   const removedIds=new Set(['inazuma-1','inazuma-1-otoshi','inazuma-break-cg','wyvern-blizzard','tri-pegasus','phoenix-raimon','phoenix-reloaded','phoenix-orion','death-zone-2','the-earth','jet-stream']);
   const officialNames=Object.freeze({
-    'white-double':'真白雙重衝擊','kamakura-d':'鐮倉維度','evolution':'進化射球',
-    'earth-infinity':'永恆地球'
+    'white-double':'真白雙重衝擊','kamakura-d':'鐮倉維度','evolution':'神童與劍城先在空中交錯位置，連續從不同角度踢擊足球；天馬隨後以音速之風從中央加入。三人的連續踢擊使球勢不斷增幅，最終化為巨大的螺旋衝擊直衝球門。',
+    'earth-infinity':'天馬、神童與劍城背靠背形成三角站位，眾人的心意化為光芒匯聚於三人中央。三人一同躍起並同步踢中足球，使環繞地球般的巨大能量直衝球門。'
   });
   const all=rows.filter(([id])=>!removedIds.has(id)).map(([id,name,jp,type,members,work,page,desc,media])=>Object.freeze({id,name:officialNames[id]||name,jp,type,members:Object.freeze(members),work,source:'https://inazuma-eleven.fandom.com/wiki/'+page,desc,media:media||(/電影/.test(work)?'電影':'動畫'),group:'原作',origin:'原作'}));
   const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
@@ -310,17 +310,17 @@
       ['tatsumaki-otoshi',null,null,['壁山','風丸']],
       ['deep-jungle',null,null,['風丸','壁山','飛鷹']],
       ['joker-rains',null,null,['神童','劍城']],
-      ['evolution',null,null,['劍城','野坂','雨宮太陽']],
+      ['evolution',null,null,['天馬','神童','劍城']],
       ['extreme-rabbit',null,null,['菲・魯恩','天馬']],
       ['fire-tornado-dd',null,null,['豪炎寺','劍城']],
       ['fire-tornado-tc',null,null,['豪炎寺','劍城','白龍']],
       ['zero-magnum',null,null,['白龍','劍城']],
-      ['earth-infinity',null,null,['吹雪','天馬','灰崎']],
+      ['earth-infinity',null,null,['天馬','神童','劍城']],
       ['black-dawn',null,null,['灰崎','劍城']]
     ];
     const worldDescriptions={
       'inazuma-otoshi':'壁山壓低身體成為起跳支點，將豪炎寺全力送上高空。豪炎寺在空中翻轉身體，挾帶雷光由上往下重踢，讓足球如落雷般直墜球門。',
-      'inazuma-break':'鬼道將足球挑向空中，三人全身纏繞雷電並從不同方向躍起。同步踢擊將力量集中在球心，化為一道撕裂球場的巨大雷光。',
+      'inazuma-break':'鬼道先將足球挑向空中並調整旋轉，風丸沿外側高速繞行形成風壓，再把球送往豪炎寺的起腳點。三人同時躍起合踢，讓雷光、疾風與爆熱火焰集中於球心，化為高速直射。',
       'twin-boost-f':'豪炎寺旋轉躍起，以烈焰龍捲風點燃足球；鬼道在火焰球勢完成前從另一側補上踢擊。兩股力量在球心重疊，使火焰射門再次加速。',
       'penguin-2-world-kidou':'鬼道吹響指哨召來企鵝群，並把足球送向前方。灰崎與豪炎寺從左右兩側衝上，在企鵝群包圍球體時同時躍起合踢，讓企鵝旋流伴隨射門直衝球門。',
       'penguin-2-shark-japan':'風丸與水神矢引出企鵝群包圍足球，灰崎則讓深海巨鯊從球勢中央衝出。企鵝旋流固定飛行路線，巨鯊以獠牙般的衝擊撕開守門技。',
