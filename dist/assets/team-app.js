@@ -95,7 +95,7 @@
     $('#pageSubtitle').textContent=`${teamKeys.length} 支隊伍 · 選擇隊伍後查看陣型、球員與招式`;
     $('#activeTeamName').textContent=teamLabel();
     document.title=teamLabel()+'｜隊伍戰術模擬器';
-    $('#teamProfile').innerHTML=[data.focus,data.ratio].filter(Boolean).map(value=>`<span>${esc(value)}</span>`).join('');
+    $('#teamProfile').innerHTML=(data.profileTags||[data.focus,data.ratio]).filter(Boolean).map(value=>`<span>${esc(value)}</span>`).join('');
     $('#teamIntro').textContent=data.intro||'查看此隊的完整名單、陣型、必殺技與必殺戰術。';
     const strength=data.strength||'',weakness=data.weakness||'';
     $('#teamStrength').textContent=strength;
