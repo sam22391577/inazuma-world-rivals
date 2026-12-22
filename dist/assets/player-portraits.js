@@ -3,6 +3,20 @@
   'use strict';
   const records = [
   {
+    "label": "皆帆",
+    "officialName": "皆帆 和人",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/m/o/moskzp5naz0.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_Mz8_Mz92igg%3D%3D",
+    "officialId": "1/k/m/o/moskzp5naz0"
+  },
+  {
+    "label": "真名部",
+    "officialName": "真名部 陣一郎",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/o/j/ojvwdwrlff0.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_Mz8_Lz92igg%3D%3D",
+    "officialId": "1/k/o/j/ojvwdwrlff0"
+  },
+  {
     "label": "圓堂",
     "officialName": "円堂 守",
     "file": "assets/portraits/endou-mamoru.png",

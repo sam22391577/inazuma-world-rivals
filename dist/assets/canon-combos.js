@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const rows=[
+    ["winning-logic","勝利邏輯","ウイニングロジック","搶球",["皆帆","真名部"],"遊戲《GO 銀河》","Winning_Logic","皆帆觀察對手的行動習慣，真名部則計算持球者的移動方向與足球軌跡。兩人同時指向所鎖定的目標，對手腳下浮現橘色光點，隨即從不同方向同步切入，聯手奪取足球。","遊戲"],
     ['inazuma-1','閃電一號','イナズマ１号','射門',['圓堂','豪炎寺'],'動畫《閃電十一人》','Inazuma_1gou','圓堂與豪炎寺同時起跳，以倒掛踢擊把兩人的力量集中到同一顆球，形成帶有雷光的射門。'],
     ['inazuma-otoshi','閃電落雷','イナズマ落とし','射門',['壁山','豪炎寺'],'動畫《閃電十一人》','Inazuma_Otoshi','壁山把豪炎寺送上高空，豪炎寺利用高度與旋轉向下踢出強力射門。'],
     ['inazuma-1-otoshi','閃電一號落雷','イナズマ１号落とし','射門',['圓堂','豪炎寺','壁山'],'動畫《閃電十一人》','Inazuma_1gou_Otoshi','壁山協助抬高起跳位置，再由圓堂與豪炎寺合踢；把閃電一號與閃電落雷串成一招。'],
@@ -82,7 +83,7 @@
     'white-double':'真白雙重衝擊','kamakura-d':'鐮倉維度','evolution':'進化射球',
     'earth-infinity':'永恆地球'
   });
-  const all=rows.filter(([id])=>!removedIds.has(id)).map(([id,name,jp,type,members,work,page,desc,media])=>Object.freeze({id,name:officialNames[id]||name,jp,type,members:Object.freeze(members),work,source:id==='haru-inazuma-break'?'https://zukan.inazuma.jp/skill/?per_page=50&q=hN2cnouamJCNhqCZlpOLmo3dxaTdzt2i092RnpKaoJmWk4uajd3FpN0cfVscfHUcfUUcfGHdooI%3D':'https://inazuma-eleven.fandom.com/wiki/'+page,desc,media:media||(/電影/.test(work)?'電影':'動畫'),group:'原作',origin:'原作'}));
+  const all=rows.filter(([id])=>!removedIds.has(id)).map(([id,name,jp,type,members,work,page,desc,media])=>Object.freeze({id,name:officialNames[id]||name,jp,type,members:Object.freeze(members),work,source:id==='winning-logic'?'https://zukan.inazuma.jp/skill/?page=3':id==='haru-inazuma-break'?'https://zukan.inazuma.jp/skill/?per_page=50&q=hN2cnouamJCNhqCZlpOLmo3dxaTdzt2i092RnpKaoJmWk4uajd3FpN0cfVscfHUcfUUcfGHdooI%3D':'https://inazuma-eleven.fandom.com/wiki/'+page,desc,media:media||(/電影/.test(work)?'電影':'動畫'),group:'原作',origin:'原作'}));
   const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
   const forTeam=roster=>all.filter(c=>c.members.some(n=>roster.includes(n)));
   // Endou's active set prioritizes three-person cooperative goalkeeping.
@@ -278,10 +279,11 @@
     }
     return items.filter(item=>selected.get(item.name)===item);
   }
-  const worldRoster=Object.freeze(['圓堂','西蔭','立向居','吹雪','水神矢','飛鷹','風丸','壁山','野坂','鬼道','神童','天馬','菲・魯恩','雨宮太陽','基山','阿芙洛蒂','一星','黑瀨','豪炎寺','灰崎','劍城','白龍','吉良','敦也']);
+  const worldRoster=Object.freeze(['圓堂','西蔭','立向居','吹雪','水神矢','飛鷹','風丸','壁山','皆帆','真名部','野坂','鬼道','神童','天馬','菲・魯恩','雨宮太陽','基山','阿芙洛蒂','一星','黑瀨','豪炎寺','灰崎','劍城','白龍','吉良','敦也']);
   const isWorldRoster=roster=>worldRoster.every(name=>roster.includes(name))&&roster.length===worldRoster.length;
   function worldPlayable(roster){
     const specs=[
+      ['winning-logic',null,null,['皆帆','真名部']],
       ['inazuma-break',null,null,['鬼道','風丸','豪炎寺']],
       ['penguin-2-fubuki','penguin-2-world-kidou','皇帝企鵝2號（鬼道版）',['鬼道','灰崎','豪炎寺']],
       ['penguin-2-shark-japan',null,null,['灰崎','風丸','水神矢']],
@@ -319,6 +321,7 @@
       ['black-dawn',null,null,['灰崎','劍城']]
     ];
     const worldDescriptions={
+      'winning-logic':"皆帆觀察對手的行動習慣，真名部則計算持球者的移動方向與足球軌跡。兩人同時指向所鎖定的目標，對手腳下浮現橘色光點，隨即從不同方向同步切入，聯手奪取足球。",
       'inazuma-otoshi':'壁山壓低身體成為起跳支點，將豪炎寺全力送上高空。豪炎寺在空中翻轉身體，挾帶雷光由上往下重踢，讓足球如落雷般直墜球門。',
       'inazuma-break':'鬼道將足球踢向高空，使雷電擊中足球並纏繞球身。足球墜落之際，風丸與豪炎寺分別從左右兩側躍起，鬼道則從上方落下，三人同時踢擊足球，使聚集的雷電能量瞬間爆發，化為猛烈的雷光射門直衝球門。',
       'twin-boost-f':'豪炎寺旋轉躍起，以烈焰龍捲風點燃足球；鬼道在火焰球勢完成前從另一側補上踢擊。兩股力量在球心重疊，使火焰射門再次加速。',
@@ -365,7 +368,7 @@
       const changed=source.members.some((member,index)=>member!==members[index]);
       const replacements=changed?source.members.map((from,index)=>from===members[index]?null:{from,to:members[index],pos:positions[from]}).filter(Boolean):[];
       return Object.freeze({...source,id:id||source.id,name:name||source.name,members:Object.freeze(members),
-        ...(changed?{originalMembers:source.members,replacements:Object.freeze(replacements),simulation:true,origin:'原作改編',group:'動畫招式・指定搭配',work:'原作動畫招式・世界代表隊指定搭配'}:{group:'動畫原作'}),
+        ...(changed?{originalMembers:source.members,replacements:Object.freeze(replacements),simulation:true,origin:'原作改編',group:'動畫招式・指定搭配',work:'原作動畫招式・世界代表隊指定搭配'}:{group:source.media==='遊戲'?'遊戲原作':'動畫原作'}),
         ...(sourceId==='inazuma-break'?{work:'初代動畫《閃電十一人》第18話・世界代表隊指定搭配'}:{}),
         desc:worldDescriptions[id||source.id]||assignedDescription(source,members)});
     }).filter(Boolean).filter(move=>move.members.every(name=>roster.includes(name)));
@@ -385,7 +388,7 @@
   }
   // Use the site's assigned roles for its players; guests use their original role.
   // Shinsuke is a defender in the GO appearance used by Kattobi Defense.
-  const positions=Object.freeze({圓堂:'GK',西蔭:'GK',立向居:'GK',吹雪:'DF',水神矢:'DF',飛鷹:'DF',風丸:'DF',野坂:'MF',鬼道:'MF',神童:'MF',天馬:'MF','菲・魯恩':'FW',基山:'MF',阿芙洛蒂:'MF',一星:'MF',黑瀨:'MF',豪炎寺:'FW',灰崎:'FW',劍城:'FW',白龍:'FW',吉良:'FW',敦也:'FW',洛可可:'GK',砂木沼治:'GK',特雷斯:'DF',壁山:'DF',天城:'DF',黃名子:'DF',狩屋:'DF',綱海:'DF',不動:'MF',一之瀨:'MF',崔昌秀:'MF',馬克:'MF',雨宮太陽:'MF',圓堂晴:'FW',空宮征:'FW',菲迪歐:'FW',潘恩:'FW',加塞爾:'FW',虎丸:'FW',雪村:'FW',阿爾法:'FW',貝塔:'FW',伽馬:'FW',佐久間:'FW',寺門:'FW',染岡:'FW',土門:'DF',冰浦:'MF',土方:'DF',八神玲名:'MF',維茲:'FW',岩戶:'DF',可萊里昂:'MF',明日人:'MF',白兔屋奈繪:'FW',迪蘭:'FW',栗松:'DF',塔子:'MF',小暮:'DF',修:'FW',信助:'DF',瞬木:'FW',月影蓮:'MF','星村ナオ':'MF'});
+  const positions=Object.freeze({圓堂:'GK',西蔭:'GK',立向居:'GK',皆帆:'DF',真名部:'DF',吹雪:'DF',水神矢:'DF',飛鷹:'DF',風丸:'DF',野坂:'MF',鬼道:'MF',神童:'MF',天馬:'MF','菲・魯恩':'FW',基山:'MF',阿芙洛蒂:'MF',一星:'MF',黑瀨:'MF',豪炎寺:'FW',灰崎:'FW',劍城:'FW',白龍:'FW',吉良:'FW',敦也:'FW',洛可可:'GK',砂木沼治:'GK',特雷斯:'DF',壁山:'DF',天城:'DF',黃名子:'DF',狩屋:'DF',綱海:'DF',不動:'MF',一之瀨:'MF',崔昌秀:'MF',馬克:'MF',雨宮太陽:'MF',圓堂晴:'FW',空宮征:'FW',菲迪歐:'FW',潘恩:'FW',加塞爾:'FW',虎丸:'FW',雪村:'FW',阿爾法:'FW',貝塔:'FW',伽馬:'FW',佐久間:'FW',寺門:'FW',染岡:'FW',土門:'DF',冰浦:'MF',土方:'DF',八神玲名:'MF',維茲:'FW',岩戶:'DF',可萊里昂:'MF',明日人:'MF',白兔屋奈繪:'FW',迪蘭:'FW',栗松:'DF',塔子:'MF',小暮:'DF',修:'FW',信助:'DF',瞬木:'FW',月影蓮:'MF','星村ナオ':'MF'});
   // These are thematic substitutions for this simulation, not claims that a player
   // used the source move. Required signature elements cannot be supplied at random.
   const themes={

@@ -1,5 +1,57 @@
 /* Canonical solo moves. Chinese names use common names or reading translations; Japanese names identify the original moves. */
 const canonicalSkills = {
+  "皆帆": {
+    "source": "https://zukan.inazuma.jp/skill/?page=3",
+    "skills": [
+      {
+        "name": "臨摹壓制",
+        "jp": "トレースプレス",
+        "type": "搶球",
+        "work": "動畫／遊戲《GO 銀河》",
+        "desc": "皆帆仔細觀察持球者的步伐與移動方向，模仿對手的動作並緊貼其身旁，持續施加防守壓力。掌握對手下一步行動後，突然加速切入並將足球奪走。"
+      },
+      {
+        "name": "快看有飛碟！",
+        "jp": "あそこにUFO",
+        "type": "進攻",
+        "work": "動畫／遊戲《GO 銀河》",
+        "desc": "皆帆突然指向天空，假裝發現飛碟以吸引對手的注意力。趁對方轉移視線的瞬間，迅速從其身旁帶球突破。"
+      },
+      {
+        "name": "迴力穿越",
+        "jp": "ブーメランフェイント",
+        "type": "進攻",
+        "work": "遊戲《GO 銀河》",
+        "desc": "皆帆將足球化為迴力鏢般的形態踢出，利用回旋球路誤導防守者，繞過對手後接回飛返腳下的足球，完成突破。"
+      }
+    ]
+  },
+  "真名部": {
+    "source": "https://zukan.inazuma.jp/skill/?page=3",
+    "skills": [
+      {
+        "name": "守備方程式",
+        "jp": "ディフェンス方程式",
+        "type": "搶球",
+        "work": "動畫／遊戲《GO 銀河》",
+        "desc": "真名部在空中寫出大量數學與物理方程式，分析對手的動作及足球的移動軌跡。腳下浮現綠色六角形網格，在計算出最佳攔截角度及移動速度後，迅速切入對手的球路並奪取足球。"
+      },
+      {
+        "name": "未來之眼",
+        "jp": "フューチャー・アイ",
+        "type": "進攻",
+        "work": "遊戲《GO 銀河》",
+        "desc": "真名部觀察並掃描前方防守者的動作，瞬間演算各種突破路線的可行性，從中找出最合適的前進方向，再沿著計算出的路徑帶球突破。"
+      },
+      {
+        "name": "盜賊之眼",
+        "jp": "シーフ・アイ",
+        "type": "搶球",
+        "work": "遊戲《GO 銀河》",
+        "desc": "真名部仔細分析持球者的身體動作與重心變化，預測對手下一次觸球的位置，在足球離開對手控制範圍的瞬間精準伸腳，將球奪走。"
+      }
+    ]
+  },
   "圓堂": {
     "source": "https://inazuma-eleven.fandom.com/wiki/Endou_Mamoru",
     "skills": [

@@ -42,6 +42,16 @@ window.TEAM_DATA = {
         "巨人之壁:防守,巨山:防守,鼴鼠假動作:進攻"
       ],
       [
+        "皆帆",
+        "DF",
+        "臨摹壓制:搶球,快看有飛碟！:進攻,迴力穿越:進攻"
+      ],
+      [
+        "真名部",
+        "DF",
+        "守備方程式:搶球,未來之眼:進攻,盜賊之眼:搶球"
+      ],
+      [
         "野坂",
         "MF",
         "王者之槍:射門,空中漫步:進攻,月光丸燕返:射門"
@@ -1699,6 +1709,8 @@ window.TEAM_DATA = {
   }
 };
 const worldLatestSkillNames={
+  "皆帆":["臨摹壓制:搶球","快看有飛碟！:進攻","迴力穿越:進攻"],
+  "真名部":["守備方程式:搶球","未來之眼:進攻","盜賊之眼:搶球"],
   '圓堂':['正義的鐵拳:防守','憤怒的鐵鎚:防守','異次元之手:防守','神之捕捉:防守','偉大之手:防守'],
   '西蔭':['王者之盾:防守','阿提密斯之戒:防守'],
   '立向居':['無限之手:防守','魔王的巨掌:防守'],
@@ -1874,6 +1886,21 @@ const worldOriginalTactics=[
   }
 ];
 window.TEAM_DATA.world.tactics=window.TEAM_DATA.world.tactics.concat(worldOriginalTactics);
+// Approved original combinations for the two Galaxy defenders.
+window.TEAM_DATA.world.combos.push(
+  {"id":"original-mirrored-step-intercept","name":"鏡步追截","type":"搶球","members":["皆帆","風丸"],"desc":"皆帆模仿對手的步伐並持續貼身施壓，誘導持球者向預定方向移動。風丸從側面高速切入，兩人的移動殘影交錯形成包圍路線，在對手準備變向突破時同步截斷球路並奪取足球。","origin":"原創","group":"原創"},
+  {"id":"original-calculated-line","name":"數理封線","type":"搶球","members":["真名部","水神矢"],"desc":"真名部透過浮現於場上的數式演算對手的傳球及突破路線，水神矢依據預測結果提前占據關鍵防守位置。兩人同步縮短防守間距，封鎖持球者的移動方向，並在足球進入計算範圍的瞬間完成攔截。","origin":"原創","group":"原創"},
+  {"id":"original-mirror-shadow-hunt","name":"鏡影獵陣","type":"搶球","members":["皆帆","風丸"],"desc":"皆帆模仿對手的盤球步伐，緊貼持球者並預判其變向時機；風丸則以高速跑動在另一側形成連續殘影。兩人同步縮小包圍範圍，在對手試圖突破的瞬間交錯切入，將足球從中央奪走。","origin":"原創","group":"原創"},
+  {"id":"original-blind-spot-cut","name":"盲區截斷","type":"防守","members":["皆帆","飛鷹"],"desc":"皆帆看穿對手的起腳動作，從側面切入並以腳尖改變足球的移動方向。飛鷹迎向被改變的球路，猛烈揮腿掀起真空氣流，將足球的剩餘力量徹底截斷。","origin":"原創","group":"原創"},
+  {"id":"original-absolute-solution-domain","name":"絕對解域","type":"搶球","members":["真名部","水神矢"],"desc":"真名部透過數理演算將對手可能採取的突破路線轉化為發光線條，水神矢依照球路變化主動切入並封住外側空間。兩人從交錯的路線同步逼近持球者，使所有預測路線逐一閉合，最終在交會點完成奪球。","origin":"原創","group":"原創"},
+  {"id":"original-triple-solution","name":"三重解式","type":"搶球","members":["皆帆","真名部","鬼道"],"desc":"皆帆觀察持球者的動作並預判其突破方向，真名部透過數式計算足球的下一個落點，鬼道則掌握周圍球員的位置並切斷傳球出口。三人沿著三條發光路線同步切入，從不同方向收縮對手的活動空間，將足球封鎖於中央並奪取球權。","origin":"原創","group":"原創"},
+  {"id":"original-limit-deconstruction","name":"超限解構","type":"進攻","members":["皆帆","真名部","神童"],"desc":"皆帆觀察防守者的移動習慣，以假動作誘使對方偏離站位；真名部計算防線變化後的最佳突破路徑，接球後迅速將球送入空隙。神童掌握兩人的移動節奏，以精準回傳串聯三人的交叉跑位，使防守陣形逐步瓦解，三人透過連續傳球完成突破。","origin":"原創","group":"原創"},
+  {"id":"original-reverse-calculation-lock","name":"逆算封局","type":"搶球","members":["真名部","鬼道"],"desc":"真名部在空中展開大量數學公式，計算對手可能採取的進攻路線；鬼道透過移動與假動作誘導持球者進入預定區域。兩人沿計算出的交叉路線同步切入，在對手準備變向的瞬間聯手奪取足球。","origin":"原創","group":"原創"},
+  {"id":"original-royal-chess-equation","name":"王棋方程","type":"搶球","members":["真名部","野坂"],"desc":"野坂將球場化為巨大的戰術棋盤，真名部則透過數理演算推導持球者的移動方向。兩人如同移動棋子般交替變換站位，使對手不斷進入預先計算好的防守路線，最後同時切入棋盤的交會點，封鎖對手的行動並奪取足球。","origin":"原創","group":"原創"},
+  {"id":"original-calculation-concerto","name":"演算協奏曲","type":"進攻","members":["真名部","神童"],"desc":"真名部在前方展開數式，計算防守球員的移動速度與傳球角度，神童揮動雙手形成閃耀的音符與節奏線。兩人依循精密計算及節奏變化進行連續短傳，在防守者尚未完成補位前，沿著最佳路徑突破防線。","origin":"原創","group":"原創"},
+  {"id":"original-stellar-domain-calculation","name":"星域演算","type":"搶球","members":["真名部","一星"],"desc":"一星分析對手的位置及移動規律，在場上標記數個發光的座標；真名部將各座標連接成數理網格，推導足球的下一個落點。兩人分別從不同方向切入，在球路交會的瞬間完成夾擊並奪球。","origin":"原創","group":"原創"},
+  {"id":"original-ultimate-solution-formation","name":"終極解陣","type":"搶球","members":["真名部","鬼道","野坂"],"desc":"真名部以大量數式構成覆蓋地面的演算矩陣，鬼道分析對手的進攻意圖並調整封鎖方向，野坂則掌握整體局勢，預測對手受到壓迫後的下一步行動。三人沿著不斷重組的發光路線交替移動，使持球者的突破與傳球選擇逐一消失，最後同步收縮矩陣並完成奪球。","origin":"原創","group":"原創"}
+);
 const mergeComboSets=(...sets)=>{
   const merged=new Map();
   for(const move of sets.flat())if(!merged.has(move.name))merged.set(move.name,move);
