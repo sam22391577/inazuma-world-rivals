@@ -184,6 +184,46 @@
       desc:'八名球員圍繞持球者高速旋轉，形成綠色龍捲並控制其前進方向。整個圓環逐步將持球者帶回己方球門前，再由其中一人切入完成奪球。'
     },
     {
+      name:'少林寺光速十八陣',jp:'少林寺光速十八陣',type:'攻守兼備',leader:'李昊',members:['李昊'],origin:'原作',
+      work:'動畫《閃電十一人 俄里翁的刻印》第18話',source:'https://corocoro-news.jp/special/37943/',
+      desc:'以李昊為戰術核心，全隊運用功夫的呼吸法瞬間提升運動能力，透過高速移動形成大量殘影，擾亂對手對球員位置與行進方向的判斷，藉此完成突破、搶斷及快速反擊。'
+    },
+    {
+      name:'萬里長城',jp:'万里の長城',type:'進攻',leader:'李昊',members:['李昊'],origin:'原作',
+      work:'動畫《閃電十一人 俄里翁的刻印》第17～19話',source:'https://inazuma.mtwildwood.net/zh-TW/shops/chronicle-department-store/',
+      desc:'隊友透過類似人體疊羅漢的方式組成發射平台，將李昊送至高空，使其從一般防守難以觸及的高度發動射門，突破對手的地面防線與守門技。原作中搭配李昊的「天空隼彈」。'
+    },
+    {
+      name:'蒙古襲來',jp:'蒙古襲来',type:'進攻',leader:'李昊',members:['李昊'],origin:'原作',
+      work:'動畫《閃電十一人 俄里翁的刻印》第19話',source:'https://corocoro-news.jp/special/37943/',
+      desc:'由李昊帶領隊友集體向敵陣突進，奔跑時掀起大量沙塵，伴隨千軍萬馬的意象，以大規模集團攻勢突破對方防線，迅速推進至射門區域。'
+    },
+    {
+      name:'無懈可擊的騎士團',jp:'アブソリュートナイツ',type:'防守',leader:'艾德卡',members:['艾德卡'],origin:'原作',
+      work:'動畫《閃電十一人》第87～88話',source:'https://animestore.docomo.ne.jp/animestore/ci_pc?partId=11287021&workId=11287',
+      desc:'由艾德卡指揮全隊，球員接連向對方持球者施加壓迫，即使對手成功突破第一名防守者，後續球員仍會立即補上，透過連續不間斷的防守阻斷盤球與傳球，最終奪回球權。'
+    },
+    {
+      name:'無敵之槍',jp:'無敵の槍',type:'進攻',leader:'艾德卡',members:['艾德卡'],origin:'原作',
+      work:'動畫《閃電十一人》第88～89話',source:'https://animestore.docomo.ne.jp/animestore/ci_pc?partId=11287021&workId=11287',
+      desc:'以艾德卡為核心，三名隊友分別在前方及左右後方組成長槍般的陣型，四人纏繞藍色能量向敵陣中央突進，擊退試圖阻擋的對手。抵達射門區域後解除陣型，為射門選手創造起腳機會。原作中艾德卡曾以「聖騎士強襲」完成射門。'
+    },
+    {
+      name:'三向挺進',jp:'トライダイブ',type:'進攻',leader:'空宮征',members:['空宮征'],origin:'原作',
+      work:'遊戲《閃電十一人 英雄們的勝利之路》第5章',source:'https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/northbright/',
+      desc:'由空宮征指揮隊友分成三個方向同步推進，透過多路跑動擾亂對手的防守部署，利用不同進攻路線之間的相互配合，迅速將足球送往前線。'
+    },
+    {
+      name:'邊線長矛',jp:'サイドラインスピア',type:'進攻',leader:'空宮征',members:['空宮征'],origin:'原作',
+      work:'遊戲《閃電十一人 英雄們的勝利之路》第5章',source:'https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/northbright/',
+      desc:'由空宮征指揮球員沿球場兩側高速推進，形成如同兩支長槍般的直線攻勢，牽制對方中路防守，從兩翼突破敵陣，創造後續進攻機會。'
+    },
+    {
+      name:'闊刃大劍',jp:'ザ・クレイモア',type:'進攻',leader:'空宮征',members:['空宮征'],origin:'原作',
+      work:'遊戲《閃電十一人 英雄們的勝利之路》第5章',source:'https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/northbright/',
+      desc:'由空宮征帶領隊友集中力量向球門方向直線推進，以如同揮舞巨大闊劍般的強勢攻勢瓦解對方防線，從正面突破敵陣。'
+    },
+    {
       name:'逆轉棋盤',type:'進攻',leader:'不動＋崔昌秀',members:['不動','崔昌秀','菲迪歐','一之瀨','弗洛伊'],origin:'原創',
       desc:'崔昌秀先以規律三角短傳建立固定接應格，不動則在防守開始適應時突然顛倒傳球順序。菲迪歐、一之瀨與弗洛伊立即交換內外及前後位置，從原本的回傳線反向切入前場。',
       effect:'先建立可預測的推進規律，再用逆序傳導攻擊防守移動後留下的空格，使前場能在一次轉向內取得多個接應點。',
