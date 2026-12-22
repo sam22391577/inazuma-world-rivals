@@ -5,7 +5,7 @@
     ['inazuma-1','閃電一號','イナズマ１号','射門',['圓堂','豪炎寺'],'動畫《閃電十一人》','Inazuma_1gou','圓堂與豪炎寺同時起跳，以倒掛踢擊把兩人的力量集中到同一顆球，形成帶有雷光的射門。'],
     ['inazuma-otoshi','閃電落雷','イナズマ落とし','射門',['壁山','豪炎寺'],'動畫《閃電十一人》','Inazuma_Otoshi','壁山把豪炎寺送上高空，豪炎寺利用高度與旋轉向下踢出強力射門。'],
     ['inazuma-1-otoshi','閃電一號落雷','イナズマ１号落とし','射門',['圓堂','豪炎寺','壁山'],'動畫《閃電十一人》','Inazuma_1gou_Otoshi','壁山協助抬高起跳位置，再由圓堂與豪炎寺合踢；把閃電一號與閃電落雷串成一招。'],
-    ['inazuma-break','閃電爆破','イナズマブレイク','射門',['鬼道','圓堂','豪炎寺'],'動畫《閃電十一人》／電影《GO VS 紙箱戰機 W》','Inazuma_Break','鬼道起球，圓堂與豪炎寺一同躍起，三人把雷電般的力量匯入球中，同步踢向球門。'],
+    ['inazuma-break','閃電爆破','イナズマブレイク','射門',['鬼道','圓堂','豪炎寺'],'初代動畫《閃電十一人》第18話','Inazuma_Break','鬼道將足球踢向高空，使雷電纏繞球身；圓堂與豪炎寺從左右兩側躍起，鬼道則從上方落下，三人同時踢擊足球，將雷電能量集中射向球門。'],
     ['inazuma-break-cg','閃電爆破CG','イナズマブレイクＣＧ','射門',['鬼道','圓堂','豪炎寺'],'動畫《獵戶座》','Inazuma_Break_CG','圓堂以超級百萬噸頭槌起球，再與鬼道、豪炎寺會合，用三人同步踢擊完成強化的閃電爆破。'],
     ['twin-boost-teikoku','雙重噴射','ツインブースト','射門',['鬼道','佐久間'],'動畫《閃電十一人》・帝國搭配','Twin_Boost','鬼道把球踢向空中，佐久間用頭槌送回，鬼道再以最後一腳加速射門。'],
     ['twin-boost-raimon','雙重噴射','ツインブースト','射門',['鬼道','一之瀨'],'動畫《閃電十一人》・雷門搭配','Twin_Boost','一之瀨接下鬼道挑起的球並回送，鬼道接續重踢，以兩段配合增加球速與力量。'],
@@ -75,14 +75,14 @@
     ['earth-infinity','地球之歌∞','ジ・アース∞','射門',['天馬','神童','劍城'],'動畫《GO 銀河》最終戰','The_Earth_%E2%88%9E','天馬、神童與劍城承接眾人的心意，三人共同合踢，讓球以無限循環般的能量衝向球門。屬一般合體射門。'],
     ['kattobi-defense','飛躍防守','かっとびディフェンス','防守',['信助','狩屋'],'動畫《GO》第31話','Kattobi_Defense','狩屋協助信助向上彈跳，信助再以全身力量阻擋來球，用兩人的配合擴大攔截高度。'],
     ['black-dawn','黑暗黎明','ブラックドーン','射門',['劍城','瞬木'],'動畫《GO 銀河》第41話','Black_Dawn','劍城在前方以腳跟將球回傳給瞬木，瞬木立即以左腳將球踢回前方；劍城拖著深藍殘影追上，使足球彎曲升空後再從上方凌空踢下。足球化為如日全食般的漆黑能量球，直墜球門。'],
-    ['haru-inazuma-break','閃電爆破','イナズマブレイク','射門',['圓堂晴','月影蓮','星村ナオ'],'遊戲《英雄之路》劇情・另列遊戲搭配','Inazuma_Break','圓堂晴與月影蓮、星村ナオ在遊戲劇情中完成新世代閃電爆破。此版本明確列為遊戲資料，不冒充動畫或電影出場。','遊戲']
+    ['haru-inazuma-break','閃電爆破','イナズマブレイク','射門',['圓堂晴','空宮征','菲迪歐'],'遊戲《英雄們的勝利之路》・本站指定搭配','Inazuma_Break','圓堂晴將足球踢向高空，藍色能量環繞球身，形成高速旋轉的能量漩渦。伴隨強烈落雷，空宮征與菲迪歐分別從左右兩側躍起，圓堂晴則從上方落下，三人同時踢擊足球，將凝聚的能量轉化為耀眼的金色雷電射門。','遊戲']
   ];
   const removedIds=new Set(['inazuma-1','inazuma-1-otoshi','inazuma-break-cg','wyvern-blizzard','tri-pegasus','phoenix-raimon','phoenix-reloaded','phoenix-orion','death-zone-2','the-earth','jet-stream']);
   const officialNames=Object.freeze({
     'white-double':'真白雙重衝擊','kamakura-d':'鐮倉維度','evolution':'進化射球',
     'earth-infinity':'永恆地球'
   });
-  const all=rows.filter(([id])=>!removedIds.has(id)).map(([id,name,jp,type,members,work,page,desc,media])=>Object.freeze({id,name:officialNames[id]||name,jp,type,members:Object.freeze(members),work,source:'https://inazuma-eleven.fandom.com/wiki/'+page,desc,media:media||(/電影/.test(work)?'電影':'動畫'),group:'原作',origin:'原作'}));
+  const all=rows.filter(([id])=>!removedIds.has(id)).map(([id,name,jp,type,members,work,page,desc,media])=>Object.freeze({id,name:officialNames[id]||name,jp,type,members:Object.freeze(members),work,source:id==='haru-inazuma-break'?'https://zukan.inazuma.jp/skill/?per_page=50&q=hN2cnouamJCNhqCZlpOLmo3dxaTdzt2i092RnpKaoJmWk4uajd3FpN0cfVscfHUcfUUcfGHdooI%3D':'https://inazuma-eleven.fandom.com/wiki/'+page,desc,media:media||(/電影/.test(work)?'電影':'動畫'),group:'原作',origin:'原作'}));
   const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
   const forTeam=roster=>all.filter(c=>c.members.some(n=>roster.includes(n)));
   // Endou's active set prioritizes three-person cooperative goalkeeping.
@@ -320,7 +320,7 @@
     ];
     const worldDescriptions={
       'inazuma-otoshi':'壁山壓低身體成為起跳支點，將豪炎寺全力送上高空。豪炎寺在空中翻轉身體，挾帶雷光由上往下重踢，讓足球如落雷般直墜球門。',
-      'inazuma-break':'鬼道將足球踢向高空，引導巨大的雷電劈中足球。鬼道、風丸與豪炎寺分別從左右及上方同時踢擊，使雷電力量集中爆發，化為猛烈的雷光射門。',
+      'inazuma-break':'鬼道將足球踢向高空，使雷電擊中足球並纏繞球身。足球墜落之際，風丸與豪炎寺分別從左右兩側躍起，鬼道則從上方落下，三人同時踢擊足球，使聚集的雷電能量瞬間爆發，化為猛烈的雷光射門直衝球門。',
       'twin-boost-f':'豪炎寺旋轉躍起，以烈焰龍捲風點燃足球；鬼道在火焰球勢完成前從另一側補上踢擊。兩股力量在球心重疊，使火焰射門再次加速。',
       'penguin-2-world-kidou':'鬼道吹響指哨召來企鵝群，並把足球送向前方。灰崎與豪炎寺從左右兩側衝上，在企鵝群包圍球體時同時躍起合踢，讓企鵝旋流伴隨射門直衝球門。',
       'penguin-2-shark-japan':'風丸與水神矢配合踢擊，使企鵝群伴隨足球向前突進，灰崎再踢出蘊含巨鯊力量的射門。兩股球勢在前方交會，形成企鵝群與巨鯊共同襲向球門的猛烈衝擊。',
@@ -366,6 +366,7 @@
       const replacements=changed?source.members.map((from,index)=>from===members[index]?null:{from,to:members[index],pos:positions[from]}).filter(Boolean):[];
       return Object.freeze({...source,id:id||source.id,name:name||source.name,members:Object.freeze(members),
         ...(changed?{originalMembers:source.members,replacements:Object.freeze(replacements),simulation:true,origin:'原作改編',group:'動畫招式・指定搭配',work:'原作動畫招式・世界代表隊指定搭配'}:{group:'動畫原作'}),
+        ...(sourceId==='inazuma-break'?{work:'初代動畫《閃電十一人》第18話・世界代表隊指定搭配'}:{}),
         desc:worldDescriptions[id||source.id]||assignedDescription(source,members)});
     }).filter(Boolean).filter(move=>move.members.every(name=>roster.includes(name)));
     return Object.freeze(result);
@@ -448,7 +449,7 @@
   }
   function assignedDescription(c,members){
     if(c.id==='asura'&&members.includes('立向居'))return '圓堂居中接應，西蔭展開環形護盾，立向居以層疊掌影分散衝擊。三人同步封住正面與兩側，以多層防線收住強力射門。';
-    if(c.id==='haru-inazuma-break')return members.join('、')+'同步合踢，將雷電般的力量集中在球心，完成新世代閃電爆破。';
+    if(c.id==='haru-inazuma-break')return c.members.every((name,index)=>name===members[index])?c.desc:members.join('、')+'同步合踢，將雷電般的力量集中在球心，完成新世代閃電爆破。';
     if(c.members.some((n,i)=>n!==members[i])){
       const [a,b,d,e]=members;
       const fire=n=>({豪炎寺:'爆熱風暴的赤炎',潘恩:'原子烈焰的火流',圓堂晴:'隕星烈焰龍捲風的炎流',劍城:'烈焰旋踢的火流'}[n]||'火焰推力');

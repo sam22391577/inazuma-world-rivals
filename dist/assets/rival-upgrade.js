@@ -89,6 +89,7 @@
 
   const move=(id,name,type,members,desc,group='原創合體')=>({id,name,type,members,desc,group,origin:group==='原作'?'原作':'原創',expandedDescription:true});
   const combos=[
+    {...window.CanonCombos.all.find(c=>c.id==='haru-inazuma-break'),expandedDescription:true},
     move('rival-fire-blizzard','冰火暴風','射門',['潘恩','加塞爾'],'潘恩凝聚猛烈的火焰，加塞爾凝聚極寒的冰雪，兩人同時踢擊足球，使冰與火兩股截然相反的能量相互交錯，形成巨大的冰火漩渦射向球門。','原作'),
     move('rival-omega-attack','射門指令24｜最終攻擊','射門',['阿爾法','貝塔','伽馬'],'阿爾法、貝塔與伽馬以足球為中心，背向足球站成三角形，三人同步躍起並同時由上而下踏踢足球，使三股不同性質的力量融合，化為耀眼的虹色能量射向球門。','原作'),
     {

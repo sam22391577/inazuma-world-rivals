@@ -522,7 +522,7 @@ X爆破|先以短步將足球調至身前，支撐腳重踏地面，雙臂向外
 冰穗邊界|三人沿邊線內外分站，外側一人交叉側步，內側一人轉腰伸腳，後方一人短跨接應。足球先沿邊線貼地前進，再被腳內側勾成短弧，隨第二次觸球折回內側，最後經腳底拉球轉為斜向回傳。
 世界零封|五人分站前後三層，前排兩人側身伸腳，中央一人屈膝轉腰，後排兩人交替短跨接球。足球沿各層觸球連續偏折，球路由向前轉為側移，再隨腳底拉回形成半圈，最後被內腳背斜推向外側。
 `);
-  function describe(move){return combinations[move.name]||move.desc;}
+  function describe(move){return move.id==='haru-inazuma-break'?move.desc:(combinations[move.name]||move.desc);}
   function apply(team){
     team.skillDetails=team.skillDetails||{};
     for(const [name,,encoded] of team.roster){
