@@ -9,7 +9,7 @@
     };
     if(kind==='tactic'&&items.some(item=>item.origin==='原作')&&items.some(item=>item.origin!=='原作')){
       const original=items.filter(item=>item.origin==='原作'),custom=items.filter(item=>item.origin!=='原作');
-      return '<section class="technique-group"><h3>動畫原作必殺戰術 <span>'+original.length+'</span></h3>'+original.map(article).join('')+'</section><section class="technique-group technique-group-custom"><h3>角色設定原創戰術 <span>'+custom.length+'</span></h3>'+custom.map(article).join('')+'</section>';
+      return '<section class="technique-group"><h3>'+(original.some(item=>item.work?.startsWith('遊戲'))?'原作必殺戰術':'動畫原作必殺戰術')+' <span>'+original.length+'</span></h3>'+original.map(article).join('')+'</section><section class="technique-group technique-group-custom"><h3>角色設定原創戰術 <span>'+custom.length+'</span></h3>'+custom.map(article).join('')+'</section>';
     }
     return items.map(article).join('');
   }
