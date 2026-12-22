@@ -79,8 +79,8 @@
   ];
   const removedIds=new Set(['inazuma-1','inazuma-1-otoshi','inazuma-break-cg','wyvern-blizzard','tri-pegasus','phoenix-raimon','phoenix-reloaded','phoenix-orion','death-zone-2','the-earth','jet-stream']);
   const officialNames=Object.freeze({
-    'white-double':'真白雙重衝擊','kamakura-d':'鐮倉維度','evolution':'神童與劍城先在空中交錯位置，連續從不同角度踢擊足球；天馬隨後以音速之風從中央加入。三人的連續踢擊使球勢不斷增幅，最終化為巨大的螺旋衝擊直衝球門。',
-    'earth-infinity':'天馬、神童與劍城背靠背形成三角站位，眾人的心意化為光芒匯聚於三人中央。三人一同躍起並同步踢中足球，使環繞地球般的巨大能量直衝球門。'
+    'white-double':'真白雙重衝擊','kamakura-d':'鐮倉維度','evolution':'進化射球',
+    'earth-infinity':'永恆地球'
   });
   const all=rows.filter(([id])=>!removedIds.has(id)).map(([id,name,jp,type,members,work,page,desc,media])=>Object.freeze({id,name:officialNames[id]||name,jp,type,members:Object.freeze(members),work,source:'https://inazuma-eleven.fandom.com/wiki/'+page,desc,media:media||(/電影/.test(work)?'電影':'動畫'),group:'原作',origin:'原作'}));
   const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
@@ -310,12 +310,12 @@
       ['tatsumaki-otoshi',null,null,['壁山','風丸']],
       ['deep-jungle',null,null,['風丸','壁山','飛鷹']],
       ['joker-rains',null,null,['神童','劍城']],
-      ['evolution',null,null,['天馬','神童','劍城']],
+      ['evolution',null,null,['野坂','劍城','雨宮太陽']],
       ['extreme-rabbit',null,null,['菲・魯恩','天馬']],
       ['fire-tornado-dd',null,null,['豪炎寺','劍城']],
       ['fire-tornado-tc',null,null,['豪炎寺','劍城','白龍']],
       ['zero-magnum',null,null,['白龍','劍城']],
-      ['earth-infinity',null,null,['天馬','神童','劍城']],
+      ['earth-infinity',null,null,['吹雪','天馬','灰崎']],
       ['black-dawn',null,null,['灰崎','劍城']]
     ];
     const worldDescriptions={
