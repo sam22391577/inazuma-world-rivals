@@ -776,6 +776,25 @@ const canonicalSkills = {
       }
     ]
   },
+  "艾德卡": {
+    "source": "https://zukan.inazuma.jp/en/skill/?page=13",
+    "skills": [
+      {
+        "name": "誓約勝利之劍",
+        "jp": "エクスカリバー",
+        "type": "射門",
+        "work": "動畫《閃電十一人》第86話",
+        "desc": "艾德卡躍至空中向前翻轉，將能量聚集於右腳，形成一把巨大的聖劍，隨後以猛烈的下劈動作踢出足球，使射門如同聖劍般劈開球場。距離球門越遠，射門威力越強。"
+      },
+      {
+        "name": "聖騎士強襲",
+        "jp": "パラディンストライク",
+        "type": "射門",
+        "work": "動畫《閃電十一人》第88話",
+        "desc": "艾德卡旋轉身體凝聚全身力量，將能量集中於左腳腳尖，隨著踢擊瞬間迸發耀眼光芒，以強勁的力道將足球射向球門。"
+      }
+    ]
+  },
   "菲迪歐": {
     "source": "https://inazuma-eleven.fandom.com/wiki/Fidio_Aldena",
     "skills": [

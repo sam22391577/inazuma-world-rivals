@@ -283,6 +283,13 @@
     "officialId": "k/a/k/akavhydxg_c"
   },
   {
+    "label": "艾德卡",
+    "officialName": "エドガー・バルチナス",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/h/n/hnfcftjmsh0.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPzM_Mz8bPz92igg%3D%3D",
+    "officialId": "k/h/n/hnfcftjmsh0"
+  },
+  {
     "label": "菲迪歐",
     "officialName": "フィディオ・アルデナ",
     "file": "assets/portraits/fidio-aldena.png",
