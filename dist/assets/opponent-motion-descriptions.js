@@ -536,7 +536,7 @@ X爆破|先以短步將足球調至身前，支撐腳重踏地面，雙臂向外
       const {effect,weakness,...rest}=move;
       return {...rest,desc,expandedDescription:true};
     };
-    team.combos=team.combos.map(move=>clean(move,describe(move)));
+    team.combos=team.combos.map(move=>clean(move,team.preserveOriginalComboDescriptions&&move.group==='原作'?move.desc:describe(move)));
     team.tactics=team.tactics.map(move=>clean(move,tactics[move.name]||move.desc));
     team.expandedDescriptions=true;
   }
