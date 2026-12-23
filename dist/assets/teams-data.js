@@ -1896,6 +1896,15 @@ window.TEAM_DATA.world.combos.push(
   {"id":"original-limit-deconstruction","name":"超限解構","type":"進攻","members":["皆帆","真名部","神童"],"desc":"皆帆觀察防守者的移動習慣，以假動作誘使對方偏離站位；真名部計算防線變化後的最佳突破路徑，接球後迅速將球送入空隙。神童掌握兩人的移動節奏，以精準回傳串聯三人的交叉跑位，使防守陣形逐步瓦解，三人透過連續傳球完成突破。","origin":"原創","group":"原創"},
   {"id":"original-stellar-domain-calculation","name":"星域演算","type":"搶球","members":["真名部","一星"],"desc":"一星分析對手的位置及移動規律，在場上標記數個發光的座標；真名部將各座標連接成數理網格，推導足球的下一個落點。兩人分別從不同方向切入，在球路交會的瞬間完成夾擊並奪球。","origin":"原創","group":"原創"},
 );
+// Approved three-person goalkeeping combinations: the keeper supplies all technique effects.
+window.TEAM_DATA.world.combos.push(
+  {"id":"original-divine-joined-palms","name":"神威合掌","type":"防守","members":["圓堂","吹雪","壁山"],"desc":"吹雪與壁山從左右兩側迎向來球，同時伸腳削弱足球的旋轉與衝擊力。圓堂隨即展開雙臂，背後浮現巨大的金色魔神，兩道巨掌從左右向中央合攏，將足球的剩餘力量完全壓制，最後由圓堂牢牢接住。","origin":"原創","group":"原創"},
+  {"id":"original-justice-impact-fist","name":"正義震拳","type":"防守","members":["圓堂","皆帆","風丸"],"desc":"皆帆率先伸腳截擊來球，使足球向側面偏移，風丸隨即以腳背將足球挑回圓堂正前方。圓堂雙腳穩固站在原地，旋轉上半身並揮動右臂，使金色能量凝聚成高速旋轉的巨大拳頭，正面轟擊足球，將射門猛烈擊飛。","origin":"原創","group":"原創"},
+  {"id":"original-royal-citadel-shield","name":"王城御盾","type":"防守","members":["西蔭","水神矢","壁山"],"desc":"西蔭站在中央，水神矢與壁山分別於左右後方支撐他的肩背，三人同步向前踏步。西蔭在身前展開刻有王家紋章的巨大圓盾，正面承受射門的猛烈衝擊。兩名後衛協助西蔭穩住身體，直到足球完全失去推進力量，再由西蔭完成接球。","origin":"原創","group":"原創"},
+  {"id":"original-royal-seal-ring","name":"王印封環","type":"防守","members":["西蔭","真名部","飛鷹"],"desc":"真名部與飛鷹從不同方向先後觸碰足球，使來球逐漸偏離原本的射門軌跡。西蔭在空中描繪王家紋章，展開數道巨大的環形光圈，依序包圍足球並限制其旋轉。隨著光環逐漸收束，西蔭將足球從中央牢牢接住。","origin":"原創","group":"原創"},
+  {"id":"original-infinite-palm-formation","name":"無限掌陣","type":"防守","members":["立向居","吹雪","風丸"],"desc":"立向居於頭頂合攏雙手，背後浮現大量金色巨掌，從不同方向連續迎擊射門。吹雪與風丸分別在左右兩側移動，將受到掌影碰撞而偏移的足球重新踢回中央。層層巨掌不斷縮小足球的活動範圍，最終由立向居完全接住射門。","origin":"原創","group":"原創"},
+  {"id":"original-demon-king-goal-lock","name":"魔王鎮門","type":"防守","members":["立向居","皆帆","真名部"],"desc":"皆帆與真名部從左右兩側同步躍起，以腳部攔截射門，使足球的衝擊集中至中央。立向居背後升起巨大的紫色魔王，隨著他雙臂向前合攏，魔王伸出巨掌正面抓住足球。兩名後衛落地後協助穩住立向居的身體，最終由魔王巨掌徹底壓制射門。","origin":"原創","group":"原創"}
+);
 const mergeComboSets=(...sets)=>{
   const merged=new Map();
   for(const move of sets.flat())if(!merged.has(move.name))merged.set(move.name,move);
