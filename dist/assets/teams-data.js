@@ -1905,6 +1905,11 @@ window.TEAM_DATA.world.combos.push(
   {"id":"original-infinite-palm-formation","name":"無限掌陣","type":"防守","members":["立向居","真名部","風丸"],"desc":"立向居於頭頂合攏雙手，背後浮現大量金色巨掌，從不同方向連續迎擊射門。真名部判斷足球受到掌影碰撞後的反彈落點，風丸從另一側快速接應，兩人先後以腳將偏移的足球踢回掌陣中央。層層巨掌不斷縮小足球的活動範圍，最終由立向居完全接住射門。","origin":"原創","group":"原創"},
   {"id":"original-demon-king-goal-lock","name":"魔王鎮門","type":"防守","members":["立向居","皆帆","真名部"],"desc":"皆帆與真名部從左右兩側同步躍起，以腳部攔截射門，使足球的衝擊集中至中央。立向居背後升起巨大的紫色魔王，隨著他雙臂向前合攏，魔王伸出巨掌正面抓住足球。兩名後衛落地後協助穩住立向居的身體，最終由魔王巨掌徹底壓制射門。","origin":"原創","group":"原創"}
 );
+// Approved Fubuki shooting combinations.
+window.TEAM_DATA.world.combos.push(
+  {"id":"original-frost-wolf-sky-rend","name":"霜狼裂空","type":"射門","members":["吹雪","菲・魯恩"],"desc":"吹雪先將足球踢向高空，周圍浮現冰霜與雪狼的身影。菲翻轉躍起，吹雪則伴隨暴風雪從另一側升空。當雪狼發出咆哮時，兩人從左右兩側同步重踢足球，使足球被猛烈的寒氣包覆，直衝球門。","origin":"原創","group":"原創"},
+  {"id":"original-polar-avalanche","name":"極地雪崩","type":"射門","members":["吹雪","黑瀨","雨宮太陽"],"desc":"黑瀨率先將足球踢向高空，吹雪伴隨冰雪從一側躍起，雨宮太陽則從另一側升空。兩人同時由上往下重踢足球，使集中於足球周圍的寒冰瞬間爆發，化為如巨大雪崩般的暴風雪，猛烈壓向球門。","origin":"原創","group":"原創"}
+);
 const mergeComboSets=(...sets)=>{
   const merged=new Map();
   for(const move of sets.flat())if(!merged.has(move.name))merged.set(move.name,move);
