@@ -21,12 +21,43 @@ const expected={
   '羅丹・加斯古斯':['MF','火',[86,81,76,62,82,76],87,1],
   '琉喀爾・巴藍':['FW','林',[89,82,78,60,83,73],92,0],
   '剛達雷斯・巴藍':['FW','林',[88,78,72,59,81,60],91,0],
-  '班達・克洛古 Jr.':['MF','風',[63,77,70,64,83,60],83,0]
+  '班達・克洛古 Jr.':['MF','風',[63,77,70,64,83,60],83,0],
+  '浪川蓮助':['FW','風',[86,90,74,60,86,75],90,1],
+  '南澤篤志':['FW','風',[82,87,75,57,84,64],87,1],
+  '喜多一番':['FW','林',[80,83,77,65,86,74],86,0],
+  '黑裂真命':['MF','火',[85,89,80,73,83,77],89,1],
+  '貴志部大河':['MF','山',[78,83,88,77,80,85],88,0],
+  '真帆路正':['MF','林',[89,81,73,80,77,78],89,1],
+  '真狩銀次郎':['DF','風',[58,70,67,89,80,67],89,0],
+  '護卷徹郎':['DF','風',[55,59,67,88,71,72],88,1],
+  '千宮路大和':['GK','火',[45,54,70,92,73,83],92,2],
+  '御門春馬':['FW','山',[88,78,72,61,81,76],88,1],
+  '逸見久仁彥':['FW','火',[82,80,72,58,78,74],82,0],
+  '飛鳥寺朔也':['MF','風',[70,79,76,81,77,69],81,0],
+  '洞澤秀二':['MF','火',[64,73,76,65,73,66],76,0],
+  '五木勝正':['MF','林',[70,78,69,71,75,56],78,0],
+  '佐佐鬼嚴':['MF','林',[72,75,78,73,68,74],78,0],
+  '龍崎皇兒':['DF','風',[59,75,71,88,83,71],88,0],
+  '大瀧殿男':['DF','山',[57,54,61,84,59,60],84,0],
+  '蒲田太留彥':['DF','山',[54,62,66,81,68,66],81,0],
+  '成田賢也':['DF','林',[59,68,73,79,71,75],79,0],
+  '雅野麗一':['GK','林',[42,49,65,88,69,70],88,1],
+  '瀧總介':['FW','山',[84,83,67,53,80,59],84,1],
+  '河宮幸多':['FW','火',[77,70,65,53,75,59],77,0],
+  '瀧快彥':['FW','山',[78,81,77,55,80,72],81,0],
+  '清水柳人':['MF','風',[67,82,77,65,76,68],82,1],
+  '和泉奏秋':['MF','風',[72,75,80,62,72,70],80,1],
+  '跳澤真波':['MF','火',[66,75,72,63,77,56],77,0],
+  '大磯川太郎':['DF','林',[56,54,65,82,62,60],82,0],
+  '石川神兵':['DF','林',[55,61,65,77,67,63],77,0],
+  '山裂虎太郎':['DF','火',[54,70,64,79,83,65],83,0],
+  '湖沼枠':['DF','林',[53,63,66,75,77,61],77,0],
+  '硬山強':['GK','山',[43,48,62,83,65,64],83,1]
 };
 assert.equal(TEAM_DATA,undefined,'unselected catalog must not load team data');
 assert.equal(team.showAttributes,false,'position labels are identical to the Japan directory');
-assert.equal(roster.length,17);
-assert.equal(new Set(roster.map(p=>p.name)).size,17);
+assert.equal(roster.length,48);
+assert.equal(new Set(roster.map(p=>p.name)).size,48);
 const portraitIds=new Set();
 for(const player of roster){
   const [role,attribute,ratings,exclusive,moveCount]=expected[player.name];
@@ -44,18 +75,18 @@ for(const player of roster){
   assert.ok(record.file.endsWith(record.officialId+'.png'));
   portraitIds.add(record.officialId);
 }
-assert.equal(portraitIds.size,17);
-assert.equal(team.combos.length,3);
+assert.equal(portraitIds.size,48);
+assert.equal(team.combos.length,7);
 assert.equal(team.combos[0].name,'黑色黎明');
 assert.equal(team.combos[0].members.join('＋'),'瞬木隼人＋劍城京介');
-assert.equal(Object.values(team.skillDetails).reduce((n,v)=>n+Object.keys(v).length,0),18);
+assert.equal(Object.values(team.skillDetails).reduce((n,v)=>n+Object.keys(v).length,0),31);
 assert.ok(!/靈魂|化身|極限合體|Mixi Max|可能面臨的挑戰/.test(JSON.stringify(team)));
 
 const root=app.get('#unselectedRoot');
 assert.ok(root.innerHTML.includes('未入選球員'));
-assert.ok(root.innerHTML.includes('全部 17'));
-assert.ok(root.innerHTML.includes('17 人'));
-for(const label of ['前鋒 5','中場 7','後衛 5','守門員 3'])assert.ok(root.innerHTML.includes(label));
+assert.ok(root.innerHTML.includes('全部 48'));
+assert.ok(root.innerHTML.includes('48 人'));
+for(const label of ['前鋒 13','中場 18','後衛 16','守門員 6'])assert.ok(root.innerHTML.includes(label));
 for(const p of roster)assert.ok(root.innerHTML.includes(p.name));
 assert.ok(!root.innerHTML.includes('屬性'),'cards do not display attributes');
 const overlay=root.querySelector('[data-player-directory-overlay]');
@@ -90,9 +121,9 @@ assert.ok(panel.innerHTML.includes('黑色黎明')&&panel.innerHTML.includes('�
 click(overlay,'[data-player-directory-close]');
 assert.equal(overlay.hidden,true);
 const roles=Object.fromEntries(roster.filter(p=>p.secondaryRole).map(p=>[p.name,p.secondaryRole]));
-assert.equal(JSON.stringify(roles),JSON.stringify({'阿魯貝嘉・葛登':'DF','克傑魯馬・悟阿古':'MF','羅丹・加斯古斯':'FW'}));
+assert.equal(JSON.stringify(roles),JSON.stringify({'阿魯貝嘉・葛登':'DF','克傑魯馬・悟阿古':'MF','羅丹・加斯古斯':'FW','喜多一番':'MF','真帆路正':'DF'}));
 const comboNames=team.combos.map(c=>c.name).join('／');
-assert.equal(comboNames,'黑色黎明／伊甸嗥鳴／皇帝企鵝2號');
+assert.equal(comboNames,'黑色黎明／伊甸嗥鳴／皇帝企鵝2號／旋渦藻海V2／魔幻交叉／大閘殺／死亡三角洲ZZ');
 for (const n of ['琉喀爾・巴藍','剛達雷斯・巴藍']){
   click(root,'[data-player-directory-player]',{playerDirectoryPlayer:n});
   click(overlay,'[data-player-directory-tab]',{playerDirectoryTab:'combo'});
@@ -112,4 +143,22 @@ for(const page of ['index.html','match.html']){
   assert.ok(html.includes('href="./unselected.html"'));
   assert.ok(!html.includes('unselected-players.js'));
 }
-console.log('17 unselected profiles, 6 ratings each, 18 individual moves, 3 combinations, 17 unique official portrait IDs; secondary roles and separate team data verified.');
+// Explicitly exclude the nine reserve-only players and the existing roster members.
+for(const name of ['增荒門輝','中邑未散','霞野迅太','華村薰','大杉太','鬼怒川我貫','遊海瑞','五色潤','川內廣明','白龍','雪村豹牙']){
+  assert.ok(!roster.some(p=>p.name===name),'excluded: '+name);
+}
+for(const [name,title,members] of [
+  ['飛鳥寺朔也','旋渦藻海V2','蒲田太留彥＋飛鳥寺朔也'],
+  ['逸見久仁彥','魔幻交叉','逸見久仁彥＋佐佐鬼嚴'],
+  ['山裂虎太郎','大閘殺','大磯川太郎＋山裂虎太郎'],
+  ['貴志部大河','死亡三角洲ZZ','貴志部大河＋和泉奏秋＋跳澤真波']
+]){
+  click(root,'[data-player-directory-player]',{playerDirectoryPlayer:name});
+  click(overlay,'[data-player-directory-tab]',{playerDirectoryTab:'combo'});
+  assert.ok(panel.innerHTML.includes(title)&&panel.innerHTML.includes(members));
+  click(overlay,'[data-player-directory-close]');
+}
+const live=boot('index.html').sandbox.TEAM_DATA;
+const existing=new Set(Object.values(live).flatMap(t=>t.playerProfiles.map(p=>p.fullName)));
+assert.ok(roster.every(p=>!existing.has(p.fullName)),'unselected players are not already in either existing team');
+console.log('48 unselected profiles, confirmed 31 new player scores, 31 individual moves, 7 combinations, 48 distinct official portrait IDs; 9 reserve-only players excluded; current teams left intact.');

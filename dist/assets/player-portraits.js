@@ -3,6 +3,223 @@
   'use strict';
   const records = [
   {
+    "label": "南澤篤志",
+    "officialName": "南沢 篤志",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/x/h/xh4aaoz_rn0.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pz87Mz92igg%3D%3D",
+    "officialId": "1/k/x/h/xh4aaoz_rn0"
+  },
+  {
+    "label": "喜多一番",
+    "officialName": "喜多 一番",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/p/c/pcdbsxig6tc.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pz8fGz92igg%3D%3D",
+    "officialId": "1/k/p/c/pcdbsxig6tc"
+  },
+  {
+    "label": "浪川蓮助",
+    "officialName": "浪川 蓮助",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/v/p/vpvq32j6zwk.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzsrPz92igg%3D%3D",
+    "officialId": "1/k/v/p/vpvq32j6zwk"
+  },
+  {
+    "label": "真狩銀次郎",
+    "officialName": "真狩 銀次郎",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/t/m/tmhex6-xexm.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc_Kz92igg%3D%3D",
+    "officialId": "1/k/t/m/tmhex6-xexm"
+  },
+  {
+    "label": "貴志部大河",
+    "officialName": "貴志部 大河",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/z/j/zjpvbirnixc.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Gz92igg%3D%3D",
+    "officialId": "1/k/z/j/zjpvbirnixc"
+  },
+  {
+    "label": "真帆路正",
+    "officialName": "真帆路 正",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/l/f/lfcz4mrkoom.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzcvGz92igg%3D%3D",
+    "officialId": "1/k/l/f/lfcz4mrkoom"
+  },
+  {
+    "label": "黑裂真命",
+    "officialName": "黒裂 真命",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/y/2/y2htra4tske.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzM_Hz92igg%3D%3D",
+    "officialId": "1/k/y/2/y2htra4tske"
+  },
+  {
+    "label": "千宮路大和",
+    "officialName": "千宮路 大和",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/_/v/_vaot5sbd5m.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzM3Oz92igg%3D%3D",
+    "officialId": "1/k/_/v/_vaot5sbd5m"
+  },
+  {
+    "label": "護卷徹郎",
+    "officialName": "護巻 徹郎",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/f/6/f657-kzt2z8.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzM3Nz92igg%3D%3D",
+    "officialId": "1/k/f/6/f657-kzt2z8"
+  },
+  {
+    "label": "雅野麗一",
+    "officialName": "雅野 麗一",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/f/6/f6bflnb-qa8.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Oz92igg%3D%3D",
+    "officialId": "1/k/f/6/f6bflnb-qa8"
+  },
+  {
+    "label": "龍崎皇兒",
+    "officialName": "龍崎 皇児",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/_/v/_viwy602l6m.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Nz92igg%3D%3D",
+    "officialId": "1/k/_/v/_viwy602l6m"
+  },
+  {
+    "label": "大瀧殿男",
+    "officialName": "大瀧 殿男",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/o/9/o9tr1fsmijk.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Mz92igg%3D%3D",
+    "officialId": "1/k/o/9/o9tr1fsmijk"
+  },
+  {
+    "label": "成田賢也",
+    "officialName": "成田 賢也",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/m/c/mcunbcagnpk.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Lz92igg%3D%3D",
+    "officialId": "1/k/m/c/mcunbcagnpk"
+  },
+  {
+    "label": "五木勝正",
+    "officialName": "五木 勝正",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/9/0/90ls2jmag8m.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Kz92igg%3D%3D",
+    "officialId": "1/k/9/0/90ls2jmag8m"
+  },
+  {
+    "label": "飛鳥寺朔也",
+    "officialName": "飛鳥寺 朔也",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/d/b/dbgzl-tsvc8.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Jz92igg%3D%3D",
+    "officialId": "1/k/d/b/dbgzl-tsvc8"
+  },
+  {
+    "label": "洞澤秀二",
+    "officialName": "洞沢 秀二",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/s/z/sz34ib1o4vu.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Iz92igg%3D%3D",
+    "officialId": "1/k/s/z/sz34ib1o4vu"
+  },
+  {
+    "label": "蒲田太留彥",
+    "officialName": "蒲田 太留彦",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/y/z/yzig5m2kfq8.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Hz92igg%3D%3D",
+    "officialId": "1/k/y/z/yzig5m2kfq8"
+  },
+  {
+    "label": "佐佐鬼嚴",
+    "officialName": "佐々鬼 厳",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/p/x/px5buzqwyju.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Gz92igg%3D%3D",
+    "officialId": "1/k/p/x/px5buzqwyju"
+  },
+  {
+    "label": "逸見久仁彥",
+    "officialName": "逸見 久仁彦",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/h/z/hzimoyz5tp0.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzszPz92igg%3D%3D",
+    "officialId": "1/k/h/z/hzimoyz5tp0"
+  },
+  {
+    "label": "硬山強",
+    "officialName": "硬山 強",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/v/c/vc3re26pqi0.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Oz92igg%3D%3D",
+    "officialId": "1/k/v/c/vc3re26pqi0"
+  },
+  {
+    "label": "大磯川太郎",
+    "officialName": "大磯川 太郎",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/p/t/ptuenrphfoe.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Nz92igg%3D%3D",
+    "officialId": "1/k/p/t/ptuenrphfoe"
+  },
+  {
+    "label": "石川神兵",
+    "officialName": "石川 神兵",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/-/f/-fl_gupbybs.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Mz92igg%3D%3D",
+    "officialId": "1/k/-/f/-fl_gupbybs"
+  },
+  {
+    "label": "山裂虎太郎",
+    "officialName": "山裂 虎太郎",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/8/k/8kijon733ds.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Lz92igg%3D%3D",
+    "officialId": "1/k/8/k/8kijon733ds"
+  },
+  {
+    "label": "湖沼枠",
+    "officialName": "湖沼 枠",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/n/m/nmtcjydnaue.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Kz92igg%3D%3D",
+    "officialId": "1/k/n/m/nmtcjydnaue"
+  },
+  {
+    "label": "清水柳人",
+    "officialName": "清水 柳人",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/t/j/tjw3wvofvo0.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Jz92igg%3D%3D",
+    "officialId": "1/k/t/j/tjw3wvofvo0"
+  },
+  {
+    "label": "和泉奏秋",
+    "officialName": "和泉 奏秋",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/c/l/clbwdqo_c9c.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Iz92igg%3D%3D",
+    "officialId": "1/k/c/l/clbwdqo_c9c"
+  },
+  {
+    "label": "跳澤真波",
+    "officialName": "跳沢 真波",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/o/h/oh-osdndlc0.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Hz92igg%3D%3D",
+    "officialId": "1/k/o/h/oh-osdndlc0"
+  },
+  {
+    "label": "瀧總介",
+    "officialName": "滝 総介",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/3/h/3huibjiupd8.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzczPz92igg%3D%3D",
+    "officialId": "1/k/3/h/3huibjiupd8"
+  },
+  {
+    "label": "河宮幸多",
+    "officialName": "河宮 幸多",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/g/j/gjld2ceueuu.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzczOz92igg%3D%3D",
+    "officialId": "1/k/g/j/gjld2ceueuu"
+  },
+  {
+    "label": "御門春馬",
+    "officialName": "御門 春馬",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/2/x/2xttjn_d-8c.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzszOz92igg%3D%3D",
+    "officialId": "1/k/2/x/2xttjn_d-8c"
+  },
+  {
+    "label": "瀧快彥",
+    "officialName": "滝 快彦",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/x/o/xo3xi-xmc9m.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzczMz92igg%3D%3D",
+    "officialId": "1/k/x/o/xo3xi-xmc9m"
+  },
+  {
     "label": "阿魯貝嘉・葛登",
     "officialName": "アルベガ・ゴードン",
     "file": "https://dxi4wb638ujep.cloudfront.net/1/k/b/c/bcuybbrfods.png",
