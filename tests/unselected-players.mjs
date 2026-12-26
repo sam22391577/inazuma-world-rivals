@@ -15,6 +15,7 @@ const expected={
   '西園信助':['GK','山',[60,65,69,93,80,65],94,2]
 };
 assert.equal(TEAM_DATA,undefined,'unselected catalog must not load team data');
+assert.equal(team.showAttributes,false,'position labels are identical to the Japan directory');
 assert.equal(roster.length,8);
 assert.equal(new Set(roster.map(p=>p.name)).size,8);
 const portraitIds=new Set();
@@ -46,6 +47,7 @@ assert.ok(root.innerHTML.includes('未入選球員'));
 assert.ok(root.innerHTML.includes('全部 8'));
 for(const label of ['前鋒','中場','後衛','守門員'])assert.ok(root.innerHTML.includes(label+' 2'));
 for(const p of roster)assert.ok(root.innerHTML.includes(p.name));
+assert.ok(!root.innerHTML.includes('屬性'),'cards do not display attributes');
 const overlay=root.querySelector('[data-player-directory-overlay]');
 const panel=root.querySelector('.player-directory-drawer');
 function click(owner,selector,dataset={}){
@@ -53,6 +55,15 @@ function click(owner,selector,dataset={}){
   node.dataset=dataset;
   node.closest=q=>q===selector?node:null;
   app.dispatch('click',node,{},owner);
+}
+for(const p of roster){
+  click(root,'[data-player-directory-player]',{playerDirectoryPlayer:p.name});
+  assert.equal(overlay.hidden,false);
+  assert.ok(!panel.innerHTML.includes('屬性'),'profile position label omits attributes');
+  assert.ok(panel.innerHTML.includes('<small class="player-directory-hero-title">'+p.title+'</small>'),'profile subtitle displays title only');
+  assert.ok(p.school&&p.attribute,'underlying school and attribute data are preserved');
+  click(overlay,'[data-player-directory-close]');
+  assert.equal(overlay.hidden,true);
 }
 click(root,'[data-player-directory-player]',{playerDirectoryPlayer:'瞬木隼人'});
 assert.equal(overlay.hidden,false);

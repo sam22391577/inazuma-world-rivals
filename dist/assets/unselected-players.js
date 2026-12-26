@@ -74,7 +74,7 @@
     ...profile,fullName:profile.name,abilities:Object.fromEntries(labels.map((label,i)=>[label,scores[i]]))
   }));
   window.UNSELECTED_PLAYER_DATA={
-    showAttributes:true,
+    showAttributes:false,
     playerProfiles,
     roster:candidates.map(({name,role,moves})=>[name,role,moves.map(([name,type])=>name+':'+type).join(',')]),
     skillDetails:Object.fromEntries(candidates.map(({name,moves})=>[name,Object.fromEntries(moves.map(([move,,desc])=>[move,desc]))])),
