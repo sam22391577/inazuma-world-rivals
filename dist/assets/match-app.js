@@ -19,7 +19,7 @@
   function toast(s){$('#matchToast').textContent=s;$('#matchToast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#matchToast').classList.remove('show'),2600)}
   function player(name,side,point){
     const selected=state[side].selected===name,role=definition(side).roster.find(r=>r[0]===name)[1];
-    if(point)return '<button type="button" class="field-player '+side+(selected?' selected':'')+'" data-player="'+esc(name)+'" '+LineupTools.attrs('match-'+side,name)+' data-x="'+point.x+'" data-y="'+point.y+'" data-row="'+point.row+'" style="left:'+point.x+'%;top:'+point.y+'%" aria-label="'+esc(teamName(side))+' '+esc(name)+' '+role+'">'+LineupTools.handle()+PlayerPortraits.html(name)+'<span class="pname">'+esc(name)+'</span><span class="pos">'+role+'</span></button>';
+    if(point)return '<button type="button" class="field-player '+side+(selected?' selected':'')+'" data-player="'+esc(name)+'" '+LineupTools.attrs('match-'+side,name)+' data-x="'+point.x+'" data-y="'+point.y+'" data-row="'+point.row+'" style="left:'+point.x+'%;top:'+point.y+'%" aria-label="'+esc(teamName(side))+' '+esc(name)+' '+role+'">'+LineupTools.handle()+PlayerPortraits.html(name)+'<span class="pname">'+esc(name)+'</span><span class="pos" data-label-role="'+esc(role)+'">'+role+'</span></button>';
     return '<button type="button" class="bench-player'+(selected?' selected':'')+'" data-player="'+esc(name)+'" '+LineupTools.attrs('match-'+side,name)+' aria-label="'+esc(teamName(side))+' 替補 '+esc(name)+'">'+LineupTools.handle()+PlayerPortraits.html(name)+'<span>'+esc(name)+'</span></button>';
   }
   function playersFor(side){

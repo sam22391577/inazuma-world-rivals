@@ -2,10 +2,11 @@
 (() => {
   const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
   const explanation=(item,style)=>(item.effect?'<p class="'+style+' tactic-core"><strong>發動核心：</strong>'+esc(item.members.join('＋'))+'</p>':'')+'<p class="'+style+'">'+(item.effect?'<strong>發動與演出：</strong>':'')+esc(item.desc)+'</p>'+(item.effect?'<p class="'+style+' tactic-effect"><strong>戰術效果：</strong>'+esc(item.effect)+'</p>':'')+(item.weakness?'<p class="'+style+' tactic-weakness"><strong>弱點與破解：</strong>'+esc(item.weakness)+'</p>':'');
-  function render(items,lines,kind){
+  function render(items,lines,kind,teamData){
     const article=item=>{
       const original=item.origin==='原作';
-      return '<article class="technique-item"><div class="technique-head"><strong>'+esc(item.name)+'</strong><span class="technique-kind '+esc(item.type)+'">'+esc(item.type)+'</span></div><p class="technique-meta">'+(item.themeElement?'原創・'+item.themeElement+'系':item.simulation?'原作改編':original?'原作':'原創')+(kind==='tactic'?'戰術':'合體技')+' · '+(item.leader?'指揮：'+esc(item.leader)+' · 全隊配合':esc(item.members.join('＋')))+'</p>'+(window.CanonCombos?.note(item)||'')+(item.jp?'<p class="technique-meta" lang="ja">'+esc(item.jp)+' · '+esc(item.work||'')+'</p>':'')+explanation(item,'technique-desc')+(item.source?'<a class="technique-source" href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">原作資料 ↗</a>':'')+'</article>';
+      const label=kind==='combo'?(window.LabelColors?.moveType(item,teamData)||item.type):item.type;
+      return '<article class="technique-item"><div class="technique-head"><strong>'+esc(item.name)+'</strong><span class="technique-kind '+esc(label)+'"'+(kind==='combo'?' data-label-kind="'+esc(label)+'"':'')+'>'+esc(label)+'</span></div><p class="technique-meta">'+(item.themeElement?'原創・'+item.themeElement+'系':item.simulation?'原作改編':original?'原作':'原創')+(kind==='tactic'?'戰術':'合體技')+' · '+(item.leader?'指揮：'+esc(item.leader)+' · 全隊配合':esc(item.members.join('＋')))+'</p>'+(window.CanonCombos?.note(item)||'')+(item.jp?'<p class="technique-meta" lang="ja">'+esc(item.jp)+' · '+esc(item.work||'')+'</p>':'')+explanation(item,'technique-desc')+(item.source?'<a class="technique-source" href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">原作資料 ↗</a>':'')+'</article>';
     };
     if(kind==='tactic'&&items.some(item=>item.origin==='原作')&&items.some(item=>item.origin!=='原作')){
       const original=items.filter(item=>item.origin==='原作'),custom=items.filter(item=>item.origin!=='原作');
@@ -57,5 +58,5 @@
     if(id==='rivalReadyTactics')for(const target of ['mTactic','tacticCount']){const node=document.querySelector('#'+target);if(node)node.textContent=ratio}
     readyDescription(panel);
   }
-  window.TechniqueInfo=Object.freeze({tactics:(items,lines)=>render(items,lines,'tactic'),combos:(items,lines)=>render(items,lines,'combo'),readyTactics});
+  window.TechniqueInfo=Object.freeze({tactics:(items,lines)=>render(items,lines,'tactic'),combos:(items,lines,teamData)=>render(items,lines,'combo',teamData),readyTactics});
 })();

@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="./assets/player-portraits.css?v=2">
   <link rel="stylesheet" href="./assets/player-directory.css?v=11">
   <link rel="stylesheet" href="./assets/interface-refresh.css?v=4">
+  <link rel="stylesheet" href="./assets/label-colors.css?v=1">
 </head>
 <body>
   <main class="app">
@@ -32,9 +33,10 @@
     <section id="playersPanel"><div id="unselectedRoot"></div></section>
     <p class="catalog-note">角色資料與招式以官方設定及《閃電十一人 GO 銀河》動畫為依據；能力分數及專屬能力為本網站的比較評價，並非官方數值。此分類不納入任何現有隊伍陣容。</p>
   </main>
+  <script src="./assets/label-colors.js?v=1"></script>
   <script src="./assets/unselected-players.js?v=2"></script>
   <script src="./assets/player-portraits.js?v=19"></script>
-  <script src="./assets/player-directory.js?v=13"></script>
+  <script src="./assets/player-directory.js?v=14"></script>
   <script>
     PlayerDirectory.mount(document.querySelector('#unselectedRoot'),UNSELECTED_PLAYER_DATA,{
       heading:'未入選球員',description:'依位置篩選地球十一人的候選球員，點擊查看能力評價與必殺技。',

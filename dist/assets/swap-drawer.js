@@ -33,7 +33,7 @@
     drawer.querySelector('#swapCandidateCount').textContent='候選球員 '+candidates.length+' 人';
     drawer.querySelector('#swapCandidates').innerHTML=candidates.length?candidates.map(name=>{
       const disabled=!sourceOnField&&!field.has(name),selected=target===name;
-      return '<button type="button" class="swap-candidate '+(selected?'selected':'')+'" data-swap-candidate="'+esc(name)+'" aria-pressed="'+selected+'" '+(disabled?'disabled':'')+'>'+PlayerPortraits.html(name)+'<span><strong>'+esc(name)+'</strong><small>'+esc(team.players[name].pos)+' · '+(field.has(name)?'場上':'替補')+'</small></span><span class="swap-candidate-action">'+(disabled?'替補間無須交換':selected?'已選取':field.has(name)?'交換站位':'換上場')+'</span></button>';
+      return '<button type="button" class="swap-candidate '+(selected?'selected':'')+'" data-swap-candidate="'+esc(name)+'" aria-pressed="'+selected+'" '+(disabled?'disabled':'')+'>'+PlayerPortraits.html(name)+'<span><strong>'+esc(name)+'</strong><small><span data-label-role="'+esc(team.players[name].pos)+'">'+esc(team.players[name].pos)+'</span> · '+(field.has(name)?'場上':'替補')+'</small></span><span class="swap-candidate-action">'+(disabled?'替補間無須交換':selected?'已選取':field.has(name)?'交換站位':'換上場')+'</span></button>';
     }).join(''):'<p class="swap-empty">沒有符合條件的球員。</p>';
     drawer.querySelectorAll('[data-swap-filter]').forEach(b=>{const selected=b.dataset.swapFilter===filter;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});
   }
@@ -66,7 +66,7 @@
     const team=teams.get(id);if(!team||!team.roster.includes(name))return false;
     ensure();clearNotice();window.PlayerSkills?.close();editing=id;source=name;target=null;filter='all';query='';basis=JSON.stringify(team.getLines());
     drawer.dataset.team=id;drawer.querySelector('#swapDrawerTeam').textContent=team.title;
-    drawer.querySelector('#swapSource').innerHTML=PlayerPortraits.html(name)+'<div><small>目前選取</small><strong>'+esc(name)+'</strong><span>'+esc(team.players[name].pos)+' · '+(team.getLines().flat().includes(name)?'場上':'替補')+'</span></div>';
+    drawer.querySelector('#swapSource').innerHTML=PlayerPortraits.html(name)+'<div><small>目前選取</small><strong>'+esc(name)+'</strong><span><span data-label-role="'+esc(team.players[name].pos)+'">'+esc(team.players[name].pos)+'</span> · '+(team.getLines().flat().includes(name)?'場上':'替補')+'</span></div>';
     drawer.querySelector('#swapSearch').value='';renderCandidates();renderPreview();drawer.showModal();return true;
   }
   document.addEventListener('click',event=>{

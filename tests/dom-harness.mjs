@@ -31,7 +31,9 @@ export function boot(file,initialStorage={}){
   document={readyState:'complete',activeElement:null,querySelector:get,querySelectorAll:()=>[],
     createElement:()=>make(),body:make(),elementFromPoint:()=>point,
     addEventListener(type,fn,options){if(!events.has(type))events.set(type,[]);events.get(type).push({fn,capture:options===true||options?.capture})}};
-  const sandbox={document,location:{pathname:'/'+file},Date:{now:()=>clock},innerHeight:800,innerWidth:1024,scrollBy(){},addEventListener(){},
+  const location=new URL('https://example.test/'+file);
+  const updateLocation=(_state,_title,href)=>{location.href=href};
+  const sandbox={document,URL,location,history:{pushState:updateLocation,replaceState:updateLocation},Date:{now:()=>clock},innerHeight:800,innerWidth:1024,scrollBy(){},addEventListener(){},
     localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},
     setTimeout:()=>1,clearTimeout(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){}};
   sandbox.window=sandbox;vm.createContext(sandbox);
@@ -40,7 +42,7 @@ export function boot(file,initialStorage={}){
   }
   function target(selectors,dataset={}){const el=make();el.dataset=dataset;el.closest=query=>selectors.includes(query)?el:null;return el}
   function dispatch(type,node,extra={},owner){
-    let stopped=false;const e={target:node,preventDefault(){e.prevented=true},stopImmediatePropagation(){stopped=true},...extra};
+    let stopped=false;const e={target:node,composedPath:()=>[node],preventDefault(){e.prevented=true},stopImmediatePropagation(){stopped=true},...extra};
     if(owner){for(const fn of owner.listeners.get(type)??[]){fn(e);if(stopped)break}}
     else for(const {fn} of [...(events.get(type)??[])].sort((a,b)=>Number(!!b.capture)-Number(!!a.capture))){fn(e);if(stopped)break}
     return e;

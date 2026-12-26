@@ -54,7 +54,7 @@
       state={...state,fi:Number(saved.fi),lines,selected:players[selected]?selected:lines[0][0],
         highlight:Array.isArray(saved.highlight)?saved.highlight.map(name=>LineupTools.currentName(name,roster)).filter(name=>players[name]):[],
         chosen:saved.chosen||null,tactic:tactics.some(item=>item.name===saved.tactic)?saved.tactic:null,st:saved.st==='combo'?'combo':'solo',
-        filter:['all','original','custom','射門','進攻','防守','搶球'].includes(filter)?filter:'all',
+        filter:['all','original','custom','射門','進攻','防守','搶球','守門'].includes(filter)?filter:'all',
         view:['formation','players','moves'].includes(saved.view)?saved.view:'formation',
         moveView:['combo','tactic'].includes(saved.moveView)?saved.moveView:'combo'};
     }
@@ -122,7 +122,7 @@
     if(state.swap===name)classes.push('swap');
     if(state.swap&&state.swap!==name){classes.push('exchange-candidate');if(players[state.swap]?.pos===players[name]?.pos)classes.push('exchange-recommended')}
     const label=state.swap&&state.swap!==name?`以 ${name} 交換 ${state.swap}`:`${name} ${players[name].pos}`;
-    const button=`<button type="button" class="${classes.join(' ')}" data-player="${esc(name)}" ${LineupTools.attrs('team',name)} aria-label="${esc(label)}" aria-haspopup="dialog">${LineupTools.handle()}${PlayerPortraits.html(name)}<span class="pname">${esc(name)}</span><span class="prole">${esc(players[name].pos)}</span>${tacticOrder?`<span class="tactic-order" aria-label="戰術核心第 ${tacticOrder} 位">${tacticOrder}</span>`:state.highlight.includes(name)?'<span class="star">★</span>':''}</button>`;
+    const button=`<button type="button" class="${classes.join(' ')}" data-player="${esc(name)}" ${LineupTools.attrs('team',name)} aria-label="${esc(label)}" aria-haspopup="dialog">${LineupTools.handle()}${PlayerPortraits.html(name)}<span class="pname">${esc(name)}</span><span class="prole" data-label-role="${esc(players[name].pos)}">${esc(players[name].pos)}</span>${tacticOrder?`<span class="tactic-order" aria-label="戰術核心第 ${tacticOrder} 位">${tacticOrder}</span>`:state.highlight.includes(name)?'<span class="star">★</span>':''}</button>`;
     if(!fieldCard)return button;
     const style=slot?` style="left:${slot[0]}%;top:${slot[1]}%"`:'';
     const quickLabel=state.swap===name?`取消交換 ${name}`:`快速交換 ${name}`;
@@ -215,7 +215,8 @@
   }
 
   const original=move=>move.origin==='原作'||move.origin==='原作改編'||move.group==='原作';
-  const tag=type=>`<span class="tag ${esc(type)}">${esc(type)}</span>`;
+  const displayType=move=>window.LabelColors?.moveType(move,definition(teamKey))||move.type;
+  const tag=type=>`<span class="tag ${esc(type)}" data-label-kind="${esc(type)}">${esc(type)}</span>`;
   function render(){
     const formation=forms[state.fi],field=active(),fieldSet=new Set(field);
     const selectedTactic=tactics.find(item=>item.name===state.tactic)||null;
@@ -254,11 +255,11 @@
       const selected=button.dataset.filter===state.filter;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));
     });
     const query=comboSearch.trim().toLocaleLowerCase('zh-Hant');
-    const shown=combos.map((move,index)=>({move,index})).filter(({move})=>(state.filter==='all'||state.filter==='original'&&original(move)||state.filter==='custom'&&!original(move)||move.type===state.filter)&&(!query||[move.name,move.jp,move.work,...move.members].filter(Boolean).join(' ').toLocaleLowerCase('zh-Hant').includes(query)));
+    const shown=combos.map((move,index)=>({move,index})).filter(({move})=>(state.filter==='all'||state.filter==='original'&&original(move)||state.filter==='custom'&&!original(move)||displayType(move)===state.filter)&&(!query||[move.name,move.jp,move.work,...move.members].filter(Boolean).join(' ').toLocaleLowerCase('zh-Hant').includes(query)));
     $('#combos').innerHTML=shown.length?shown.map(({move,index})=>{
       const origin=move.origin==='原作改編'?'替代搭配':original(move)?(move.media==='遊戲'?'遊戲原作':'動畫原作'):'原創';
       const unavailable=move.members.filter(name=>!players[name]),available=!unavailable.length;
-      return `<article class="combo ${state.chosen===(move.id||move.name)?'chosen':''} ${available?'':'combo-unavailable'}"><div class="combo-main"><div><span class="move-name">${esc(move.name)}</span><span class="sub">${origin} · ${move.members.length} 人 · ${esc(move.members.join('＋'))}</span></div><div class="combo-status">${tag(move.type)}</div></div><details class="combo-details"><summary>招式說明</summary><p class="combo-description">${esc(move.desc)}</p>${move.jp?`<span class="sub" lang="ja">${esc(move.jp)}${move.work?' · '+esc(move.work):''}</span>`:''}${CanonCombos.note(move)}</details><button type="button" class="combo-apply" data-combo="${index}" ${available?'':'disabled aria-disabled="true"'}>${available?'套用至陣型':'尚缺 '+esc(unavailable.join('、'))}</button></article>`;
+      return `<article class="combo ${state.chosen===(move.id||move.name)?'chosen':''} ${available?'':'combo-unavailable'}"><div class="combo-main"><div><span class="move-name">${esc(move.name)}</span><span class="sub">${origin} · ${move.members.length} 人 · ${esc(move.members.join('＋'))}</span></div><div class="combo-status">${tag(displayType(move))}</div></div><details class="combo-details"><summary>招式說明</summary><p class="combo-description">${esc(move.desc)}</p>${move.jp?`<span class="sub" lang="ja">${esc(move.jp)}${move.work?' · '+esc(move.work):''}</span>`:''}${CanonCombos.note(move)}</details><button type="button" class="combo-apply" data-combo="${index}" ${available?'':'disabled aria-disabled="true"'}>${available?'套用至陣型':'尚缺 '+esc(unavailable.join('、'))}</button></article>`;
     }).join(''):'<div class="empty">沒有符合條件的合體必殺技</div>';
   }
 

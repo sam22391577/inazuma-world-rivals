@@ -1,0 +1,50 @@
+/* Shared semantic colors, applied after each page's existing stylesheet. */
+[data-label-kind="射門"]{
+  --label-fg:#ffb0ad;--label-bg:#ffb0ad20;--label-active:#ffb0ad35;
+}
+[data-label-kind="防守"]{
+  --label-fg:#afd9ff;--label-bg:#afd9ff20;--label-active:#afd9ff35;
+}
+[data-label-kind="進攻"]{
+  --label-fg:#a7eac6;--label-bg:#a7eac620;--label-active:#a7eac635;
+}
+[data-label-kind="搶球"]{
+  --label-fg:#ffdc95;--label-bg:#ffdc9520;--label-active:#ffdc9535;
+}
+[data-label-kind="守門"],[data-label-role="GK"],.team-star-role.GK{
+  --label-fg:#c9b8ff;--label-bg:#c9b8ff20;--label-active:#c9b8ff35;
+}
+[data-label-role="FW"],.team-star-role.FW{
+  --label-fg:#ffabab;--label-bg:#ffabab20;--label-active:#ffabab35;
+}
+[data-label-role="MF"],.team-star-role.MF{
+  --label-fg:#ffd98a;--label-bg:#ffd98a20;--label-active:#ffd98a35;
+}
+[data-label-role="DF"],.team-star-role.DF{
+  --label-fg:#9cd9ff;--label-bg:#9cd9ff20;--label-active:#9cd9ff35;
+}
+/* All components retain their existing size, layout, radius and typeface. */
+:is([data-label-kind],[data-label-role],.team-star-role):not(button){
+  color:var(--label-fg,var(--muted)) !important;
+  background-color:var(--label-bg,transparent) !important;
+}
+:is(.mini,.player-directory-filters button):is([data-label-kind],[data-label-role]){
+  color:var(--label-fg) !important;
+  background-color:var(--label-bg) !important;
+  border-color:color-mix(in srgb,var(--label-fg) 25%,var(--line)) !important;
+}
+:is(.mini,.player-directory-filters button):is([data-label-kind],[data-label-role]).active{
+  color:var(--label-fg) !important;
+  background-color:var(--label-active) !important;
+  border-color:var(--label-fg) !important;
+}
+.player-directory-filters button[data-player-directory-filter="all"].active{
+  color:var(--violet,#c39aff);
+  border-color:var(--violet,#c39aff);
+  background:rgba(195,154,255,.12);
+}
+/* Field position indicators already exist; don't alter team colors or player cards. */
+.prole[data-label-role],.pos[data-label-role]{
+  opacity:1;
+  border-radius:4px;
+}

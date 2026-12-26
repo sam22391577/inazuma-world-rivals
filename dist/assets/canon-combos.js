@@ -513,14 +513,15 @@
   }
   const playable=roster=>resolve(roster).filter(c=>!c.unresolved?.length&&c.members.every(n=>roster.includes(n)));
   const note=()=>'';
-  function render(roster,lines,player){
+  function render(roster,lines,player,teamData){
     const items=playable(roster).filter(c=>!player||c.members.includes(player)).map(move=>isWorldRoster(roster)?move:{...move,desc:window.OpponentTechniqueDetails?.describe(move)||move.desc}),field=new Set(lines.flat());
     const content=items.map(c=>{
       const bench=c.members.filter(n=>roster.includes(n)&&!field.has(n)),unresolved=c.unresolved||[];
       const status=unresolved.length?'同位置人數不足：'+unresolved.map(r=>r.name+'（'+(r.pos||'位置待確認')+'）').join('、'):bench.length?'待上場：'+bench.join('、'):'成員齊備，可使用';
       const origin=c.themeElement?'本隊原創・'+c.themeElement+'系':c.simulation?'原作招式・本隊模擬搭配':'原作'+esc(c.media);
       const body='<p class="technique-meta">'+origin+' · '+c.members.length+'人 · '+esc(c.members.join('＋'))+'</p>'+note(c)+(c.jp?'<p class="technique-meta" lang="ja">'+esc(c.jp)+'</p>':'')+(c.work?'<p class="technique-meta">'+esc(c.work)+'</p>':'')+'<p class="technique-desc">'+esc(c.desc)+'</p><p class="technique-status '+(unresolved.length||bench.length?'unavailable':'available')+'">'+esc(status)+'</p>'+(c.source?'<a class="technique-source" href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">出場資料 ↗</a>':'');
-      const heading='<strong>'+esc(c.name)+'</strong><span class="'+(player?'skill-kind ':'technique-kind ')+esc(c.type)+'">'+esc(c.type)+'</span>';
+      const kind=window.LabelColors?.moveType(c,teamData||{roster:roster.map(name=>[name,positions[name]])})||c.type;
+      const heading='<strong>'+esc(c.name)+'</strong><span class="'+(player?'skill-kind ':'technique-kind ')+esc(kind)+'" data-label-kind="'+esc(kind)+'">'+esc(kind)+'</span>';
       return '<article class="technique-item" data-canon-id="'+esc(c.id)+'">'+(player?'<details class="skill-move"><summary>'+heading+'</summary><div class="skill-move-content">'+body+'</div></details>':'<div class="technique-head">'+heading+'</div>'+body)+'</article>';
     }).join('');
     const uncovered=player?[]:roster.filter(n=>!all.some(c=>c.members.includes(n)&&c.media!=='遊戲'));

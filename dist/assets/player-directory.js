@@ -24,9 +24,9 @@
     return (team.combos||[]).filter(move=>move.members?.includes(name));
   }
 
-  function moveCards(moves,emptyText,showMembers=false){
+  function moveCards(moves,emptyText,showMembers=false,team,playerName){
     if(!moves.length)return `<p class="player-directory-empty">${esc(emptyText)}</p>`;
-    return `<div class="player-directory-moves">${moves.map(move=>`<article class="player-directory-move"><header><strong>${esc(move.name)}</strong><span>${esc(move.type)}</span></header>${showMembers?`<p class="player-directory-members">${esc(move.members.join('＋'))}</p>`:''}<p>${esc(move.desc)}</p></article>`).join('')}</div>`;
+    return `<div class="player-directory-moves">${moves.map(move=>{const kind=window.LabelColors?.moveType(move,team,playerName)||move.type;return `<article class="player-directory-move"><header><strong>${esc(move.name)}</strong><span data-label-kind="${esc(kind)}">${esc(kind)}</span></header>${showMembers?`<p class="player-directory-members">${esc(move.members.join('＋'))}</p>`:''}<p>${esc(move.desc)}</p></article>`}).join('')}</div>`;
   }
 
   function abilityPanel(player){
@@ -38,8 +38,8 @@
   }
 
   function tabPanel(team,player,tab){
-    if(tab==='personal')return moveCards(personalMoves(team,player.name),'目前沒有可顯示的個人必殺技。');
-    if(tab==='combo')return moveCards(combinationMoves(team,player.name),'目前沒有可顯示的合體必殺。',true);
+    if(tab==='personal')return moveCards(personalMoves(team,player.name),'目前沒有可顯示的個人必殺技。',false,team,player.name);
+    if(tab==='combo')return moveCards(combinationMoves(team,player.name),'目前沒有可顯示的合體必殺。',true,team);
     return abilityPanel(player);
   }
 
@@ -47,7 +47,7 @@
 
   function drawer(player,team,tab='ability',titleId='playerDirectoryTitle'){
     const tabs=[['ability','能力評價'],['personal','個人必殺'],['combo','合體必殺']];
-    return `<div class="player-directory-drawer-scroll" data-player-directory-scroll><div class="player-directory-drawer-head"><button class="player-directory-close" type="button" data-player-directory-close aria-label="關閉球員資料">×</button><div class="player-directory-hero">${portrait(player.name)}<div><span class="player-directory-hero-role">${esc(roleText(player,team.showAttributes))}</span><h3 id="${esc(titleId)}">${esc(player.fullName||player.name)}</h3><small class="player-directory-hero-title">${esc(team.showAttributes&&player.school?player.school+'｜'+player.title:player.title)}</small></div></div><p>${esc(player.desc)}</p></div><div class="player-directory-tabs" role="tablist" aria-label="球員資料分類">${tabs.map(([key,label])=>`<button type="button" role="tab" data-player-directory-tab="${key}" aria-selected="${tab===key}">${label}</button>`).join('')}</div><div class="player-directory-tab-content">${tabPanel(team,player,tab)}</div></div>`;
+    return `<div class="player-directory-drawer-scroll" data-player-directory-scroll><div class="player-directory-drawer-head"><button class="player-directory-close" type="button" data-player-directory-close aria-label="關閉球員資料">×</button><div class="player-directory-hero">${portrait(player.name)}<div><span class="player-directory-hero-role" data-label-role="${esc(player.role)}">${esc(roleText(player,team.showAttributes))}</span><h3 id="${esc(titleId)}">${esc(player.fullName||player.name)}</h3><small class="player-directory-hero-title">${esc(team.showAttributes&&player.school?player.school+'｜'+player.title:player.title)}</small></div></div><p>${esc(player.desc)}</p></div><div class="player-directory-tabs" role="tablist" aria-label="球員資料分類">${tabs.map(([key,label])=>`<button type="button" role="tab" data-player-directory-tab="${key}" aria-selected="${tab===key}">${label}</button>`).join('')}</div><div class="player-directory-tab-content">${tabPanel(team,player,tab)}</div></div>`;
   }
 
   function closeProfile(returnFocus=true){
@@ -103,9 +103,9 @@
   }
 
   function render(players,options={}){
-    const cards=players.map(player=>`<button class="player-directory-card" type="button" data-player-directory-player="${esc(player.name)}" aria-haspopup="dialog" aria-label="查看 ${esc(player.fullName||player.name)} 的球員資料"><span class="player-directory-card-top">${portrait(player.name)}<span class="player-directory-role ${esc(player.role)}">${esc(roleText(player,options.showAttributes))}</span></span><strong>${esc(player.fullName||player.name)}</strong><small>${esc(player.title)}</small></button>`).join('');
+    const cards=players.map(player=>`<button class="player-directory-card" type="button" data-player-directory-player="${esc(player.name)}" aria-haspopup="dialog" aria-label="查看 ${esc(player.fullName||player.name)} 的球員資料"><span class="player-directory-card-top">${portrait(player.name)}<span class="player-directory-role ${esc(player.role)}" data-label-role="${esc(player.role)}">${esc(roleText(player,options.showAttributes))}</span></span><strong>${esc(player.fullName||player.name)}</strong><small>${esc(player.title)}</small></button>`).join('');
     const roleCounts=Object.fromEntries(['FW','MF','DF','GK'].map(role=>[role,players.filter(player=>player.role===role).length]));
-    const filters=[['all',`全部 ${players.length}`],...['FW','MF','DF','GK'].filter(role=>roleCounts[role]).map(role=>[role,`${roleLabels[role]} ${roleCounts[role]}`])].map(([role,label])=>`<button type="button" data-player-directory-filter="${role}" class="${role==='all'?'active':''}" aria-pressed="${role==='all'}">${label}</button>`).join('');
+    const filters=[['all',`全部 ${players.length}`],...['FW','MF','DF','GK'].filter(role=>roleCounts[role]).map(role=>[role,`${roleLabels[role]} ${roleCounts[role]}`])].map(([role,label])=>`<button type="button" data-player-directory-filter="${role}"${role==='all'?'':` data-label-role="${role}"`} class="${role==='all'?'active':''}" aria-pressed="${role==='all'}">${label}</button>`).join('');
     const heading=options.heading||'閃電日本球員介紹',description=options.description||`依位置篩選 ${players.length} 名球員，點擊球員可查看能力評價與必殺技。`,countLabel=options.countLabel||`完整 ${players.length} 人`,headingId=options.headingId||'playerDirectoryHeading',scope=options.scope||'player-directory';
     const open=options.open?' open':'';
     const headingMarkup=`<div class="player-directory-heading"><div><h2 id="${esc(headingId)}">${esc(heading)}</h2><p>${esc(description)}</p></div><span>${esc(countLabel)}</span></div>`;
