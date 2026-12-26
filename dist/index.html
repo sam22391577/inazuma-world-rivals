@@ -29,7 +29,7 @@
 </head>
 <body>
   <main class="app">
-    <nav class="site-nav" aria-label="網站頁面"><a class="active" href="./index.html" aria-current="page">隊伍資料</a><a href="./match.html">對戰模擬</a></nav>
+    <nav class="site-nav" aria-label="網站頁面"><a class="active" href="./index.html" aria-current="page">隊伍資料</a><a href="./match.html">對戰模擬</a><a href="./unselected.html">未入選球員</a></nav>
     <header class="topbar"><div><div class="eyebrow"><span class="dot"></span>Team Command</div><h1 id="pageTitle">世界賽隊伍｜戰術模擬器</h1><p class="subtitle" id="pageSubtitle">選擇隊伍後，查看陣型、球員與招式</p></div></header>
     <section class="team-overview" aria-label="隊伍介紹與切換"><article class="team-summary"><label class="team-picker" for="teamSelect"><span>選擇隊伍</span><select id="teamSelect"></select></label><h2 class="active-team-name" id="activeTeamName" aria-live="polite">閃電日本</h2><div class="team-profile" id="teamProfile"></div><section aria-labelledby="teamIntroTitle"><h3 class="team-copy-title" id="teamIntroTitle">隊伍介紹</h3><p class="team-intro" id="teamIntro"></p></section><div class="team-traits" id="teamTraits" hidden><section class="team-trait strength" id="teamStrengthBlock" aria-labelledby="teamStrengthTitle"><h3 class="team-copy-title" id="teamStrengthTitle">隊伍強項</h3><p id="teamStrength"></p></section><section class="team-trait weakness" id="teamWeaknessBlock" aria-labelledby="teamWeaknessTitle"><h3 class="team-copy-title" id="teamWeaknessTitle">隊伍弱點</h3><p id="teamWeakness"></p></section></div></article></section>
     <nav class="workspace-switcher" role="tablist" aria-label="隊伍資料分類">
@@ -57,7 +57,7 @@
       <section data-move-panel="tactic" hidden><div class="moves-heading"><div><h2>必殺戰術</h2><p>選擇戰術後回到陣型查看；缺少必要球員時會自動換入。</p></div><span class="moves-count" id="tacticCount"></span></div><div class="tactic-picker ready-tactics" id="rivalReadyTactics"></div><details class="tactic-details"><summary>戰術完整說明</summary><div class="list" id="tactics"></div></details></section>
     </section>
   </main><div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./assets/player-portraits.js?v=18"></script>
+  <script src="./assets/player-portraits.js?v=19"></script>
   <script src="./assets/lineup-tools.js?v=14"></script>
   <script src="./assets/swap-drawer.js?v=5"></script>
   <script src="./assets/technique-info.js?v=15"></script>
@@ -71,7 +71,7 @@
   <script src="./assets/opponent-motion-descriptions.js?v=5"></script>
   <script src="./assets/team-identity.js?v=1"></script>
   <script src="./assets/player-skills.js?v=19"></script>
-  <script src="./assets/player-directory.js?v=12"></script>
+  <script src="./assets/player-directory.js?v=13"></script>
   <script src="./assets/team-app.js?v=19"></script>
 </body>
 </html>

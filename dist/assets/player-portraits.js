@@ -3,6 +3,62 @@
   'use strict';
   const records = [
   {
+    "label": "瞬木隼人",
+    "officialName": "瞬木 隼人",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/p/g/pgc9ollbn5e.png",
+    "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zHz83P3aKC",
+    "officialId": "1/k/p/g/pgc9ollbn5e"
+  },
+  {
+    "label": "市川座名九郎",
+    "officialName": "市川 座名九郎",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/u/l/ulxd28hgdm8.png",
+    "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPzs3P3aKC",
+    "officialId": "1/k/u/l/ulxd28hgdm8"
+  },
+  {
+    "label": "野咲櫻",
+    "officialName": "野咲 さくら",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/u/m/um2jotedw_e.png",
+    "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPz8jP3aKC",
+    "officialId": "1/k/u/m/um2jotedw_e"
+  },
+  {
+    "label": "九坂隆二",
+    "officialName": "九坂 隆二",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/f/o/fohcjs45dms.png",
+    "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPz8nP3aKC",
+    "officialId": "1/k/f/o/fohcjs45dms"
+  },
+  {
+    "label": "鐵角真",
+    "officialName": "鉄角 真",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/_/h/_hk3wpnxosc.png",
+    "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPz8rP3aKC",
+    "officialId": "1/k/_/h/_hk3wpnxosc"
+  },
+  {
+    "label": "森村好葉",
+    "officialName": "森村 好葉",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/9/a/9ajrewfdtqc.png",
+    "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPz83P3aKC",
+    "officialId": "1/k/9/a/9ajrewfdtqc"
+  },
+  {
+    "label": "井吹宗正",
+    "officialName": "井吹 宗正",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/d/v/dvaenlqvyks.png",
+    "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPz87P3aKC",
+    "officialId": "1/k/d/v/dvaenlqvyks"
+  },
+  {
+    "label": "西園信助",
+    "officialName": "西園 信助",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/n/j/njcpxktux08.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pz8_Kz92igg%3D%3D",
+    "officialId": "1/k/n/j/njcpxktux08"
+  },
+  {
     "label": "皆帆",
     "officialName": "皆帆 和人",
     "file": "https://dxi4wb638ujep.cloudfront.net/1/k/m/o/moskzp5naz0.png",
@@ -388,7 +444,9 @@
     if (!app) return;
     const path = window.location.pathname;
     const teamKeys = path.endsWith('/opponent.html') ? ['rival'] : path.endsWith('/match.html') ? ['world','rival'] : ['world'];
-    const rosterNames = new Set(teamKeys.flatMap(key => (window.TEAM_DATA?.[key]?.roster || []).map(row => row[0])));
+    const rosterNames = new Set(path.endsWith('/unselected.html')
+      ? (window.UNSELECTED_PLAYER_DATA?.roster || []).map(row => row[0])
+      : teamKeys.flatMap(key => (window.TEAM_DATA?.[key]?.roster || []).map(row => row[0])));
     const pageRecords = records.filter(record => rosterNames.has(record.label));
     app.insertAdjacentHTML('beforeend', '<details class="portrait-credits"><summary>角色頭像來源與姓名核對</summary><p>非官方同人戰術工具。角色圖像來源：LEVEL5 官方選手圖鑑 Inagle 與官方角色素材；角色與圖像著作權歸原權利人所有。圖片依完整姓名與角色ID一對一配對，不使用生成替代頭像。</p><div class="portrait-source-links">' + pageRecords.map(record => '<a href="' + escapeHtml(record.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(record.label + '｜' + record.officialName) + '</a>').join('') + '</div></details>');
   }

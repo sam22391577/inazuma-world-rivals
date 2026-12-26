@@ -43,9 +43,11 @@
     return abilityPanel(player);
   }
 
+  const roleText=(player,showAttributes)=>(roleLabels[player.role]||player.role)+(showAttributes&&player.attribute?'・'+player.attribute+'屬性':'');
+
   function drawer(player,team,tab='ability',titleId='playerDirectoryTitle'){
     const tabs=[['ability','能力評價'],['personal','個人必殺'],['combo','合體必殺']];
-    return `<div class="player-directory-drawer-scroll" data-player-directory-scroll><div class="player-directory-drawer-head"><button class="player-directory-close" type="button" data-player-directory-close aria-label="關閉球員資料">×</button><div class="player-directory-hero">${portrait(player.name)}<div><span class="player-directory-hero-role">${esc(roleLabels[player.role]||player.role)}</span><h3 id="${esc(titleId)}">${esc(player.fullName||player.name)}</h3><small class="player-directory-hero-title">${esc(player.title)}</small></div></div><p>${esc(player.desc)}</p></div><div class="player-directory-tabs" role="tablist" aria-label="球員資料分類">${tabs.map(([key,label])=>`<button type="button" role="tab" data-player-directory-tab="${key}" aria-selected="${tab===key}">${label}</button>`).join('')}</div><div class="player-directory-tab-content">${tabPanel(team,player,tab)}</div></div>`;
+    return `<div class="player-directory-drawer-scroll" data-player-directory-scroll><div class="player-directory-drawer-head"><button class="player-directory-close" type="button" data-player-directory-close aria-label="關閉球員資料">×</button><div class="player-directory-hero">${portrait(player.name)}<div><span class="player-directory-hero-role">${esc(roleText(player,team.showAttributes))}</span><h3 id="${esc(titleId)}">${esc(player.fullName||player.name)}</h3><small class="player-directory-hero-title">${esc(team.showAttributes&&player.school?player.school+'｜'+player.title:player.title)}</small></div></div><p>${esc(player.desc)}</p></div><div class="player-directory-tabs" role="tablist" aria-label="球員資料分類">${tabs.map(([key,label])=>`<button type="button" role="tab" data-player-directory-tab="${key}" aria-selected="${tab===key}">${label}</button>`).join('')}</div><div class="player-directory-tab-content">${tabPanel(team,player,tab)}</div></div>`;
   }
 
   function closeProfile(returnFocus=true){
@@ -101,7 +103,7 @@
   }
 
   function render(players,options={}){
-    const cards=players.map(player=>`<button class="player-directory-card" type="button" data-player-directory-player="${esc(player.name)}" aria-haspopup="dialog" aria-label="查看 ${esc(player.fullName||player.name)} 的球員資料"><span class="player-directory-card-top">${portrait(player.name)}<span class="player-directory-role ${esc(player.role)}">${esc(roleLabels[player.role]||player.role)}</span></span><strong>${esc(player.fullName||player.name)}</strong><small>${esc(player.title)}</small></button>`).join('');
+    const cards=players.map(player=>`<button class="player-directory-card" type="button" data-player-directory-player="${esc(player.name)}" aria-haspopup="dialog" aria-label="查看 ${esc(player.fullName||player.name)} 的球員資料"><span class="player-directory-card-top">${portrait(player.name)}<span class="player-directory-role ${esc(player.role)}">${esc(roleText(player,options.showAttributes))}</span></span><strong>${esc(player.fullName||player.name)}</strong><small>${esc(player.title)}</small></button>`).join('');
     const roleCounts=Object.fromEntries(['FW','MF','DF','GK'].map(role=>[role,players.filter(player=>player.role===role).length]));
     const filters=[['all',`全部 ${players.length}`],...['FW','MF','DF','GK'].filter(role=>roleCounts[role]).map(role=>[role,`${roleLabels[role]} ${roleCounts[role]}`])].map(([role,label])=>`<button type="button" data-player-directory-filter="${role}" class="${role==='all'?'active':''}" aria-pressed="${role==='all'}">${label}</button>`).join('');
     const heading=options.heading||'閃電日本球員介紹',description=options.description||`依位置篩選 ${players.length} 名球員，點擊球員可查看能力評價與必殺技。`,countLabel=options.countLabel||`完整 ${players.length} 人`,headingId=options.headingId||'playerDirectoryHeading',scope=options.scope||'player-directory';
