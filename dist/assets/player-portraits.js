@@ -3,6 +3,69 @@
   'use strict';
   const records = [
   {
+    "label": "阿魯貝嘉・葛登",
+    "officialName": "アルベガ・ゴードン",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/b/c/bcuybbrfods.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_MzsfOz92igg%3D%3D",
+    "officialId": "1/k/b/c/bcuybbrfods"
+  },
+  {
+    "label": "巴爾加・塞克斯",
+    "officialName": "バルガ・ザックス",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/2/k/2kf8i_utu7c.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_MzsrNz92igg%3D%3D",
+    "officialId": "1/k/2/k/2kf8i_utu7c"
+  },
+  {
+    "label": "克傑魯馬・悟阿古",
+    "officialName": "カゼルマ・ウォーグ",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/m/n/mnccwuronik.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_MzsvIz92igg%3D%3D",
+    "officialId": "1/k/m/n/mnccwuronik"
+  },
+  {
+    "label": "波外・裘蕾莉",
+    "officialName": "ポワイ・ピチョリ",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/9/g/9geo6ehahi0.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_MzsnKz92igg%3D%3D",
+    "officialId": "1/k/9/g/9geo6ehahi0"
+  },
+  {
+    "label": "希拉麗・弗蕾露",
+    "officialName": "ヒラリ・フレイル",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/w/k/wkr683nrkcu.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_MzsjNz92igg%3D%3D",
+    "officialId": "1/k/w/k/wkr683nrkcu"
+  },
+  {
+    "label": "羅丹・加斯古斯",
+    "officialName": "ロダン・ガスグス",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/s/m/smff62aqvf8.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_MzsbNz92igg%3D%3D",
+    "officialId": "1/k/s/m/smff62aqvf8"
+  },
+  {
+    "label": "琉喀爾・巴藍",
+    "officialName": "リュゲル・バラン",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/0/k/0kqiqimfqvm.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_Mzc7Nz92igg%3D%3D",
+    "officialId": "1/k/0/k/0kqiqimfqvm"
+  },
+  {
+    "label": "剛達雷斯・巴藍",
+    "officialName": "ガンダレス・バラン",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/f/m/fmbp9dq_9ck.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_Mzc7Mz92igg%3D%3D",
+    "officialId": "1/k/f/m/fmbp9dq_9ck"
+  },
+  {
+    "label": "班達・克洛古 Jr.",
+    "officialName": "バンダ・コローギュＪｒ．",
+    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/h/t/htc1te4t4ak.png",
+    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPyc_Mzc7Lz92igg%3D%3D",
+    "officialId": "1/k/h/t/htc1te4t4ak"
+  },
+  {
     "label": "瞬木隼人",
     "officialName": "瞬木 隼人",
     "file": "https://dxi4wb638ujep.cloudfront.net/1/k/p/g/pgc9ollbn5e.png",

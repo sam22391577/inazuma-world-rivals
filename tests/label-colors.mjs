@@ -66,7 +66,7 @@ for(const [name,role,encoded] of team.roster){
   click(root,'[data-player-directory-player]',{playerDirectoryPlayer:name});
   assert.ok(panel.innerHTML.includes('data-label-role="'+role+'"'));
   click(overlay,'[data-player-directory-tab]',{playerDirectoryTab:'personal'});
-  const expected=encoded.split(',').map(entry=>{
+  const expected=encoded.split(',').filter(Boolean).map(entry=>{
     const [,type]=entry.split(':');return role==='GK'&&type==='防守'?'守門':type;
   });
   assert.deepEqual([...panel.innerHTML.matchAll(/data-label-kind="([^"]+)"/g)].map(m=>m[1]),expected,name);

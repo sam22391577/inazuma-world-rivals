@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#16101f">
-  <meta name="description" content="地球十一人未入選球員的介紹、能力評價及必殺技。">
+  <meta name="description" content="地球十一人與銀河十一人未入選球員的介紹、能力評價及必殺技。">
   <title>未入選球員｜戰術模擬器</title>
   <style>
     :root{color-scheme:dark;--bg:#0d0913;--panel:#181221;--panel2:#21182d;--line:#3b2d4c;--text:#faf5ff;--muted:#b3a4c2;--violet:#c39aff;--violet2:#38244e;--gold:#ffd27a;--blue:#86c6ff;--shadow:0 18px 60px rgba(0,0,0,.32);--radius:18px}
@@ -20,6 +20,8 @@
     .catalog-note a{color:inherit;text-underline-offset:3px}
     #playersPanel .player-directory-heading h2{font-size:22px}
     #playersPanel .player-directory-role{white-space:nowrap}
+    .player-directory-role-stack{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+    .player-directory-card-top .player-directory-role-stack{flex-direction:column;align-items:flex-end;flex:none}
     @media(max-width:760px){.app{padding:18px 12px 40px}#playersPanel .player-directory{padding:14px}}
   </style>
   <link rel="stylesheet" href="./assets/player-portraits.css?v=2">
@@ -31,16 +33,16 @@
   <main class="app">
     <nav class="site-nav" aria-label="網站頁面"><a href="./index.html">隊伍資料</a><a href="./match.html">對戰模擬</a><a class="active" href="./unselected.html" aria-current="page">未入選球員</a></nav>
     <section id="playersPanel"><div id="unselectedRoot"></div></section>
-    <p class="catalog-note">角色資料與招式以官方設定及《閃電十一人 GO 銀河》動畫為依據；能力分數及專屬能力為本網站的比較評價，並非官方數值。此分類不納入任何現有隊伍陣容。</p>
+    <p class="catalog-note">角色資料與招式以官方設定及《閃電十一人 GO 銀河》動畫為依據；能力分數及專屬能力為本網站的比較評價，並非官方數值。遊戲版招式另行註明；此分類不納入任何現有隊伍陣容。</p>
   </main>
   <script src="./assets/label-colors.js?v=1"></script>
-  <script src="./assets/unselected-players.js?v=2"></script>
-  <script src="./assets/player-portraits.js?v=19"></script>
-  <script src="./assets/player-directory.js?v=14"></script>
+  <script src="./assets/unselected-players.js?v=3"></script>
+  <script src="./assets/player-portraits.js?v=20"></script>
+  <script src="./assets/player-directory.js?v=15"></script>
   <script>
     PlayerDirectory.mount(document.querySelector('#unselectedRoot'),UNSELECTED_PLAYER_DATA,{
-      heading:'未入選球員',description:'依位置篩選地球十一人的候選球員，點擊查看能力評價與必殺技。',
-      countLabel:'8 人',headingId:'unselectedDirectoryHeading',scope:'unselected-directory',embedded:true,showAttributes:false
+      heading:'未入選球員',description:'依位置篩選地球十一人及銀河十一人的未入選球員，兼任位置皆可篩選。',
+      countLabel:UNSELECTED_PLAYER_DATA.playerProfiles.length+' 人',headingId:'unselectedDirectoryHeading',scope:'unselected-directory',embedded:true,showAttributes:false
     });
   </script>
 </body>
