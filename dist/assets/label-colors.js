@@ -15,3 +15,37 @@
   }
   window.LabelColors=Object.freeze({moveKinds,roles,moveType,roleOf});
 })();
+
+/* Combination skill labels only: display short names without changing roster keys. */
+(() => {
+  'use strict';
+  const aliases=new Map([
+    ['菲・魯恩','菲'],['雨宮太陽','太陽'],['砂木沼治','砂木沼'],
+    ['錦龍馬','錦'],['空宮征','空宮']
+  ]);
+  const preferred=name=>aliases.get(name)||name.split(/[・·]/).filter(Boolean).at(-1)||name;
+  const rosterNames=team=>((Array.isArray(team)?team:team?.roster)||[]).map(row=>Array.isArray(row)?row[0]:row).filter(name=>typeof name==='string');
+  function shortName(name,team){
+    const label=preferred(name);
+    return rosterNames(team).some(other=>other!==name&&(other===label||preferred(other)===label))?name:label;
+  }
+  function members(names,team,separator='＋'){
+    return names.map(name=>shortName(name,team)).join(separator);
+  }
+  function description(move,team){
+    if(typeof move.desc!=='string')return move.desc;
+    const substitutions=new Map();
+    for(const name of move.members||[]){
+      const label=shortName(name,team);
+      if(label!==name)substitutions.set(name,label);
+      const full=team?.playerProfiles?.find(profile=>profile.name===name)?.fullName;
+      if(full&&full!==label)substitutions.set(full,label);
+    }
+    let result=move.desc;
+    for(const [full,label] of [...substitutions].sort((a,b)=>b[0].length-a[0].length)){
+      result=result.split(full).join(label);
+    }
+    return result;
+  }
+  window.ComboNames=Object.freeze({shortName,members,description});
+})();

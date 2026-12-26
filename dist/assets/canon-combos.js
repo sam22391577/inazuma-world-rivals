@@ -517,9 +517,9 @@
     const items=playable(roster).filter(c=>!player||c.members.includes(player)).map(move=>isWorldRoster(roster)?move:{...move,desc:window.OpponentTechniqueDetails?.describe(move)||move.desc}),field=new Set(lines.flat());
     const content=items.map(c=>{
       const bench=c.members.filter(n=>roster.includes(n)&&!field.has(n)),unresolved=c.unresolved||[];
-      const status=unresolved.length?'同位置人數不足：'+unresolved.map(r=>r.name+'（'+(r.pos||'位置待確認')+'）').join('、'):bench.length?'待上場：'+bench.join('、'):'成員齊備，可使用';
+      const status=unresolved.length?'同位置人數不足：'+unresolved.map(r=>window.ComboNames.shortName(r.name,teamData||roster)+'（'+(r.pos||'位置待確認')+'）').join('、'):bench.length?'待上場：'+window.ComboNames.members(bench,teamData||roster,'、'):'成員齊備，可使用';
       const origin=c.themeElement?'本隊原創・'+c.themeElement+'系':c.simulation?'原作招式・本隊模擬搭配':'原作'+esc(c.media);
-      const body='<p class="technique-meta">'+origin+' · '+c.members.length+'人 · '+esc(c.members.join('＋'))+'</p>'+note(c)+(c.jp?'<p class="technique-meta" lang="ja">'+esc(c.jp)+'</p>':'')+(c.work?'<p class="technique-meta">'+esc(c.work)+'</p>':'')+'<p class="technique-desc">'+esc(c.desc)+'</p><p class="technique-status '+(unresolved.length||bench.length?'unavailable':'available')+'">'+esc(status)+'</p>'+(c.source?'<a class="technique-source" href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">出場資料 ↗</a>':'');
+      const body='<p class="technique-meta">'+origin+' · '+c.members.length+'人 · '+esc(window.ComboNames.members(c.members,teamData||roster))+'</p>'+note(c)+(c.jp?'<p class="technique-meta" lang="ja">'+esc(c.jp)+'</p>':'')+(c.work?'<p class="technique-meta">'+esc(c.work)+'</p>':'')+'<p class="technique-desc">'+esc(window.ComboNames.description(c,teamData||roster))+'</p><p class="technique-status '+(unresolved.length||bench.length?'unavailable':'available')+'">'+esc(status)+'</p>'+(c.source?'<a class="technique-source" href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">出場資料 ↗</a>':'');
       const kind=window.LabelColors?.moveType(c,teamData||{roster:roster.map(name=>[name,positions[name]])})||c.type;
       const heading='<strong>'+esc(c.name)+'</strong><span class="'+(player?'skill-kind ':'technique-kind ')+esc(kind)+'" data-label-kind="'+esc(kind)+'">'+esc(kind)+'</span>';
       return '<article class="technique-item" data-canon-id="'+esc(c.id)+'">'+(player?'<details class="skill-move"><summary>'+heading+'</summary><div class="skill-move-content">'+body+'</div></details>':'<div class="technique-head">'+heading+'</div>'+body)+'</article>';
@@ -529,7 +529,7 @@
     const strict=isWorldRoster(roster);
     return (items.length?content:'<p class="skill-card-empty">'+(strict?'目前沒有符合條件的原作合體技。':'目前沒有分配到這位球員的原作改編搭配；仍可使用本隊原創合體技。')+'</p>')
       +(incompatible.length?'<p class="reference-note">招式元素缺少合適的同位置搭檔，未列入本隊可用技：'+esc(incompatible.map(c=>c.name).join('、'))+'。</p>':'')
-      +(uncovered.length?'<p class="reference-note">'+esc(uncovered.join('、'))+'：'+(strict?'目前未查得本人於動畫／電影使用、且現有隊員能完整組成的合體技。':'目前未查得本人於動畫／電影使用的合規一般合體技；仍可參與本隊模擬與原創搭配。'+(roster.includes('圓堂晴')?'圓堂晴的遊戲合體另有標示。':''))+'</p>':'');
+      +(uncovered.length?'<p class="reference-note">'+esc(window.ComboNames.members(uncovered,teamData||roster,'、'))+'：'+(strict?'目前未查得本人於動畫／電影使用、且現有隊員能完整組成的合體技。':'目前未查得本人於動畫／電影使用的合規一般合體技；仍可參與本隊模擬與原創搭配。'+(roster.includes('圓堂晴')?'圓堂晴的遊戲合體另有標示。':''))+'</p>':'');
   }
   window.CanonCombos=Object.freeze({all:Object.freeze(all),positions,forTeam,resolve,playable,worldPlayable,worldPlanACombos,isWorldRoster,endouCombos,aphrodiCombos,reviseAll,note,render});
 })();

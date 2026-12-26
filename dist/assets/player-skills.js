@@ -40,8 +40,8 @@
   }
   function comboRow(move,teamData){
     const kind=window.LabelColors?.moveType(move,teamData)||move.type;
-    const cast=move.members.map(name=>'<span class="skill-cast-member">'+esc(name)+'</span>').join('<span class="skill-cast-plus" aria-hidden="true">＋</span>');
-    return '<li class="skill-combo" data-move-id="'+esc(move.id||move.name)+'"><details class="skill-move"><summary><span class="skill-combo-label"><strong>'+esc(move.name)+'</strong><span class="skill-cast-tag" aria-label="參與選手">'+cast+'</span></span><span class="skill-kind '+esc(kind)+'" data-label-kind="'+esc(kind)+'">'+esc(kind)+'</span></summary><div class="skill-move-content">'+(move.group?'<small>'+esc(move.group)+'</small>':'')+(window.CanonCombos?.note(move)||'')+(move.jp?'<small lang="ja">'+esc(move.jp)+' · '+esc(move.work||'')+'</small>':'')+(move.desc?'<small>'+esc(move.desc)+'</small>':'')+'</div></details></li>';
+    const cast=move.members.map(name=>'<span class="skill-cast-member">'+esc(window.ComboNames.shortName(name,teamData))+'</span>').join('<span class="skill-cast-plus" aria-hidden="true">＋</span>');
+    return '<li class="skill-combo" data-move-id="'+esc(move.id||move.name)+'"><details class="skill-move"><summary><span class="skill-combo-label"><strong>'+esc(move.name)+'</strong><span class="skill-cast-tag" aria-label="參與選手">'+cast+'</span></span><span class="skill-kind '+esc(kind)+'" data-label-kind="'+esc(kind)+'">'+esc(kind)+'</span></summary><div class="skill-move-content">'+(move.group?'<small>'+esc(move.group)+'</small>':'')+(window.CanonCombos?.note(move)||'')+(move.jp?'<small lang="ja">'+esc(move.jp)+' · '+esc(move.work||'')+'</small>':'')+(move.desc?'<small>'+esc(window.ComboNames.description(move,teamData))+'</small>':'')+'</div></details></li>';
   }
   function comboGroups(combos,teamData){
     const groups=new Map();

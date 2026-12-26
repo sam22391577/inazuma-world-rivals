@@ -26,7 +26,7 @@
 
   function moveCards(moves,emptyText,showMembers=false,team,playerName){
     if(!moves.length)return `<p class="player-directory-empty">${esc(emptyText)}</p>`;
-    return `<div class="player-directory-moves">${moves.map(move=>{const kind=window.LabelColors?.moveType(move,team,playerName)||move.type;return `<article class="player-directory-move"><header><strong>${esc(move.name)}</strong><span data-label-kind="${esc(kind)}">${esc(kind)}</span></header>${showMembers?`<p class="player-directory-members">${esc(move.members.join('＋'))}</p>`:''}<p>${esc(move.desc)}</p></article>`}).join('')}</div>`;
+    return `<div class="player-directory-moves">${moves.map(move=>{const kind=window.LabelColors?.moveType(move,team,playerName)||move.type;return `<article class="player-directory-move"><header><strong>${esc(move.name)}</strong><span data-label-kind="${esc(kind)}">${esc(kind)}</span></header>${showMembers?`<p class="player-directory-members">${esc(window.ComboNames.members(move.members,team))}</p>`:''}<p>${esc(showMembers?window.ComboNames.description(move,team):move.desc)}</p></article>`}).join('')}</div>`;
   }
 
   function abilityPanel(player){
