@@ -34,30 +34,23 @@ const expected={
   '御門春馬':['FW','山',[88,78,72,61,81,76],88,1],
   '逸見久仁彥':['FW','火',[82,80,72,58,78,74],82,0],
   '飛鳥寺朔也':['MF','風',[70,79,76,81,77,69],81,0],
-  '洞澤秀二':['MF','火',[64,73,76,65,73,66],76,0],
-  '五木勝正':['MF','林',[70,78,69,71,75,56],78,0],
   '佐佐鬼嚴':['MF','林',[72,75,78,73,68,74],78,0],
   '龍崎皇兒':['DF','風',[59,75,71,88,83,71],88,0],
-  '大瀧殿男':['DF','山',[57,54,61,84,59,60],84,0],
   '蒲田太留彥':['DF','山',[54,62,66,81,68,66],81,0],
-  '成田賢也':['DF','林',[59,68,73,79,71,75],79,0],
   '雅野麗一':['GK','林',[42,49,65,88,69,70],88,1],
   '瀧總介':['FW','山',[84,83,67,53,80,59],84,1],
-  '河宮幸多':['FW','火',[77,70,65,53,75,59],77,0],
   '瀧快彥':['FW','山',[78,81,77,55,80,72],81,0],
   '清水柳人':['MF','風',[67,82,77,65,76,68],82,1],
   '和泉奏秋':['MF','風',[72,75,80,62,72,70],80,1],
   '跳澤真波':['MF','火',[66,75,72,63,77,56],77,0],
   '大磯川太郎':['DF','林',[56,54,65,82,62,60],82,0],
-  '石川神兵':['DF','林',[55,61,65,77,67,63],77,0],
   '山裂虎太郎':['DF','火',[54,70,64,79,83,65],83,0],
-  '湖沼枠':['DF','林',[53,63,66,75,77,61],77,0],
   '硬山強':['GK','山',[43,48,62,83,65,64],83,1]
 };
 assert.equal(TEAM_DATA,undefined,'unselected catalog must not load team data');
 assert.equal(team.showAttributes,false,'position labels are identical to the Japan directory');
-assert.equal(roster.length,48);
-assert.equal(new Set(roster.map(p=>p.name)).size,48);
+assert.equal(roster.length,41);
+assert.equal(new Set(roster.map(p=>p.name)).size,41);
 const portraitIds=new Set();
 for(const player of roster){
   const [role,attribute,ratings,exclusive,moveCount]=expected[player.name];
@@ -75,7 +68,7 @@ for(const player of roster){
   assert.ok(record.file.endsWith(record.officialId+'.png'));
   portraitIds.add(record.officialId);
 }
-assert.equal(portraitIds.size,48);
+assert.equal(portraitIds.size,41);
 assert.equal(team.combos.length,7);
 assert.equal(team.combos[0].name,'黑色黎明');
 assert.equal(team.combos[0].members.join('＋'),'瞬木隼人＋劍城京介');
@@ -84,9 +77,9 @@ assert.ok(!/靈魂|化身|極限合體|Mixi Max|可能面臨的挑戰/.test(JSON
 
 const root=app.get('#unselectedRoot');
 assert.ok(root.innerHTML.includes('未入選球員'));
-assert.ok(root.innerHTML.includes('全部 48'));
-assert.ok(root.innerHTML.includes('48 人'));
-for(const label of ['前鋒 13','中場 18','後衛 16','守門員 6'])assert.ok(root.innerHTML.includes(label));
+assert.ok(root.innerHTML.includes('全部 41'));
+assert.ok(root.innerHTML.includes('41 人'));
+for(const label of ['前鋒 12','中場 16','後衛 12','守門員 6'])assert.ok(root.innerHTML.includes(label));
 for(const p of roster)assert.ok(root.innerHTML.includes(p.name));
 assert.ok(!root.innerHTML.includes('屬性'),'cards do not display attributes');
 const overlay=root.querySelector('[data-player-directory-overlay]');
@@ -144,7 +137,7 @@ for(const page of ['index.html','match.html']){
   assert.ok(!html.includes('unselected-players.js'));
 }
 // Explicitly exclude the nine reserve-only players and the existing roster members.
-for(const name of ['增荒門輝','中邑未散','霞野迅太','華村薰','大杉太','鬼怒川我貫','遊海瑞','五色潤','川內廣明','白龍','雪村豹牙']){
+for(const name of ['增荒門輝','中邑未散','霞野迅太','華村薰','大杉太','鬼怒川我貫','遊海瑞','五色潤','川內廣明','白龍','雪村豹牙','大瀧殿男','成田賢也','五木勝正','洞澤秀二','河宮幸多','石川神兵','湖沼枠']){
   assert.ok(!roster.some(p=>p.name===name),'excluded: '+name);
 }
 for(const [name,title,members] of [
@@ -161,4 +154,11 @@ for(const [name,title,members] of [
 const live=boot('index.html').sandbox.TEAM_DATA;
 const existing=new Set(Object.values(live).flatMap(t=>t.playerProfiles.map(p=>p.fullName)));
 assert.ok(roster.every(p=>!existing.has(p.fullName)),'unselected players are not already in either existing team');
-console.log('48 unselected profiles, confirmed 31 new player scores, 31 individual moves, 7 combinations, 48 distinct official portrait IDs; 9 reserve-only players excluded; current teams left intact.');
+for(const n of ['跳澤真波','大磯川太郎','山裂虎太郎']){
+  assert.ok(roster.some(p=>p.name===n)&&team.combos.some(c=>c.members.includes(n)),n+' retained for combination move');
+}
+for(const n of ['大瀧殿男','成田賢也','五木勝正','洞澤秀二','河宮幸多','石川神兵','湖沼枠']){
+  assert.ok(!team.combos.some(c=>c.members.includes(n)),n+' has no combination move');
+  assert.equal(PlayerPortraits.get(n),undefined);
+}
+console.log('41 unselected profiles; 7 non-featured players with no combination move removed; 31 individual moves and all 7 combinations retained; 41 distinct portrait IDs.');

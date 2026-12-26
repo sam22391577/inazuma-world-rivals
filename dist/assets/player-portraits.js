@@ -80,39 +80,11 @@
     "officialId": "1/k/_/v/_viwy602l6m"
   },
   {
-    "label": "大瀧殿男",
-    "officialName": "大瀧 殿男",
-    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/o/9/o9tr1fsmijk.png",
-    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Mz92igg%3D%3D",
-    "officialId": "1/k/o/9/o9tr1fsmijk"
-  },
-  {
-    "label": "成田賢也",
-    "officialName": "成田 賢也",
-    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/m/c/mcunbcagnpk.png",
-    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Lz92igg%3D%3D",
-    "officialId": "1/k/m/c/mcunbcagnpk"
-  },
-  {
-    "label": "五木勝正",
-    "officialName": "五木 勝正",
-    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/9/0/90ls2jmag8m.png",
-    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Kz92igg%3D%3D",
-    "officialId": "1/k/9/0/90ls2jmag8m"
-  },
-  {
     "label": "飛鳥寺朔也",
     "officialName": "飛鳥寺 朔也",
     "file": "https://dxi4wb638ujep.cloudfront.net/1/k/d/b/dbgzl-tsvc8.png",
     "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Jz92igg%3D%3D",
     "officialId": "1/k/d/b/dbgzl-tsvc8"
-  },
-  {
-    "label": "洞澤秀二",
-    "officialName": "洞沢 秀二",
-    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/s/z/sz34ib1o4vu.png",
-    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzs3Iz92igg%3D%3D",
-    "officialId": "1/k/s/z/sz34ib1o4vu"
   },
   {
     "label": "蒲田太留彥",
@@ -150,25 +122,11 @@
     "officialId": "1/k/p/t/ptuenrphfoe"
   },
   {
-    "label": "石川神兵",
-    "officialName": "石川 神兵",
-    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/-/f/-fl_gupbybs.png",
-    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Mz92igg%3D%3D",
-    "officialId": "1/k/-/f/-fl_gupbybs"
-  },
-  {
     "label": "山裂虎太郎",
     "officialName": "山裂 虎太郎",
     "file": "https://dxi4wb638ujep.cloudfront.net/1/k/8/k/8kijon733ds.png",
     "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Lz92igg%3D%3D",
     "officialId": "1/k/8/k/8kijon733ds"
-  },
-  {
-    "label": "湖沼枠",
-    "officialName": "湖沼 枠",
-    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/n/m/nmtcjydnaue.png",
-    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_Pzc3Kz92igg%3D%3D",
-    "officialId": "1/k/n/m/nmtcjydnaue"
   },
   {
     "label": "清水柳人",
@@ -197,13 +155,6 @@
     "file": "https://dxi4wb638ujep.cloudfront.net/1/k/3/h/3huibjiupd8.png",
     "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzczPz92igg%3D%3D",
     "officialId": "1/k/3/h/3huibjiupd8"
-  },
-  {
-    "label": "河宮幸多",
-    "officialName": "河宮 幸多",
-    "file": "https://dxi4wb638ujep.cloudfront.net/1/k/g/j/gjld2ceueuu.png",
-    "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPy8_PzczOz92igg%3D%3D",
-    "officialId": "1/k/g/j/gjld2ceueuu"
   },
   {
     "label": "御門春馬",
