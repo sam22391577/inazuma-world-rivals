@@ -83,7 +83,9 @@
   function restoreSaved(savedSide){
     const data=TEAM_DATA[savedSide?.teamKey],form=data?.formations[savedSide?.fi];if(!data||!form||!Array.isArray(savedSide.lines))return null;
     const aliases=data.nameAliases||{},mapped=savedSide.lines.map(row=>row.map(name=>aliases[name]||name));
-    const lines=LineupTools.reconcile(mapped,data.roster,form);if(!lines)return null;
+    // A retired formation's saved rows cannot share the new preset's slot order.
+    const changedLayout=Array.isArray(form.previousLines)&&(mapped.length!==form.lines.length||mapped.some((row,index)=>row.length!==form.lines[index]?.length));
+    const lines=LineupTools.reconcile(changedLayout?form.lines:mapped,data.roster,form);if(!lines)return null;
     const renamed=aliases[savedSide.selected]||savedSide.selected,selected=LineupTools.currentName(renamed,data.roster);
     return {teamKey:savedSide.teamKey,fi:savedSide.fi,lines,selected:data.roster.some(row=>row[0]===selected)?selected:null};
   }
