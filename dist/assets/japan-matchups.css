@@ -1,0 +1,96 @@
+/* Responsive extension to the existing team overview card. */
+.japan-matchup {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  min-width: 0;
+  margin-top: 4px;
+  border: 1px solid rgba(195,154,255,.38);
+  border-radius: 13px;
+  background: rgba(195,154,255,.045);
+}
+.japan-matchup[hidden] { display: none !important; }
+.japan-matchup-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.japan-matchup-summary::-webkit-details-marker { display: none; }
+.japan-matchup-summary::marker { content: ""; }
+.japan-matchup-summary:focus-visible { outline: 3px solid rgba(195,154,255,.5); outline-offset: 2px; }
+.japan-matchup-heading { display: grid; gap: 5px; min-width: 0; }
+.japan-matchup-heading > strong { color: var(--violet); font-size: 15px; font-weight: 850; }
+.japan-matchup-core { color: var(--muted); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.japan-matchup-chevron {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  margin: 0 4px 4px 0;
+  border-right: 2px solid var(--violet);
+  border-bottom: 2px solid var(--violet);
+  transform: rotate(45deg);
+}
+.japan-matchup[open] .japan-matchup-chevron { margin-top: 7px; transform: rotate(225deg); }
+.japan-matchup[open] .japan-matchup-summary { border-radius: 12px 12px 0 0; border-bottom: 1px solid var(--line); }
+.japan-matchup-content { display: grid; gap: 12px; padding: 14px 16px 16px; }
+.japan-matchup-grid { display: grid; gap: 10px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.japan-matchup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px;
+  background: rgba(13,9,19,.32);
+}
+.japan-matchup-card h4, .japan-matchup-breakthrough h4 { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+.japan-matchup-description { display: grid; gap: 7px; }
+.japan-matchup-description p, .japan-matchup-breakthrough p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+.japan-matchup-cast { margin-top: auto; display: grid; gap: 6px; }
+.japan-matchup-cast-label { color: var(--muted); font-size: 11px; font-weight: 750; }
+.japan-matchup-players { display: flex; flex-wrap: wrap; gap: 6px; }
+.japan-matchup-player {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid rgba(195,154,255,.4);
+  border-radius: 999px;
+  background: rgba(195,154,255,.07);
+  color: var(--violet);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+button.japan-matchup-player { cursor: pointer; }
+button.japan-matchup-player:hover, button.japan-matchup-player:focus-visible { border-color: var(--violet); background: var(--violet2); color: var(--text); }
+.japan-matchup-breakthrough {
+  border-left: 3px solid #86c6a0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: rgba(93,188,133,.07);
+  display: grid;
+  gap: 5px;
+}
+.japan-matchup-breakthrough h4 { color: #a1e4b9; }
+@media (max-width: 1050px) {
+  .japan-matchup-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 800px) {
+  .japan-matchup { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 640px) {
+  .japan-matchup-summary { padding: 12px; }
+  .japan-matchup-content { padding: 11px 12px 12px; }
+  .japan-matchup-card { padding: 12px; }
+  .japan-matchup-player { min-height: 44px; padding-inline: 11px; }
+}

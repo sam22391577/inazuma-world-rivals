@@ -27,12 +27,13 @@
   <link rel="stylesheet" href="./assets/player-directory.css?v=11">
   <link rel="stylesheet" href="./assets/interface-refresh.css?v=4">
   <link rel="stylesheet" href="./assets/label-colors.css?v=1">
+  <link rel="stylesheet" href="./assets/japan-matchups.css?v=1">
 </head>
 <body>
   <main class="app">
     <nav class="site-nav" aria-label="網站頁面"><a class="active" href="./index.html" aria-current="page">隊伍資料</a><a href="./match.html">對戰模擬</a><a href="./unselected.html">未入選球員</a></nav>
     <header class="topbar"><div><div class="eyebrow"><span class="dot"></span>Team Command</div><h1 id="pageTitle">世界賽隊伍｜戰術模擬器</h1><p class="subtitle" id="pageSubtitle">選擇隊伍後，查看陣型、球員與招式</p></div></header>
-    <section class="team-overview" aria-label="隊伍介紹與切換"><article class="team-summary"><label class="team-picker" for="teamSelect"><span>選擇隊伍</span><select id="teamSelect"></select></label><h2 class="active-team-name" id="activeTeamName" aria-live="polite">閃電日本</h2><div class="team-profile" id="teamProfile"></div><section aria-labelledby="teamIntroTitle"><h3 class="team-copy-title" id="teamIntroTitle">隊伍介紹</h3><p class="team-intro" id="teamIntro"></p></section><div class="team-traits" id="teamTraits" hidden><section class="team-trait strength" id="teamStrengthBlock" aria-labelledby="teamStrengthTitle"><h3 class="team-copy-title" id="teamStrengthTitle">隊伍強項</h3><p id="teamStrength"></p></section><section class="team-trait weakness" id="teamWeaknessBlock" aria-labelledby="teamWeaknessTitle"><h3 class="team-copy-title" id="teamWeaknessTitle">隊伍弱點</h3><p id="teamWeakness"></p></section></div></article></section>
+    <section class="team-overview" aria-label="隊伍介紹與切換"><article class="team-summary"><label class="team-picker" for="teamSelect"><span>選擇隊伍</span><select id="teamSelect"></select></label><h2 class="active-team-name" id="activeTeamName" aria-live="polite">閃電日本</h2><div class="team-profile" id="teamProfile"></div><section aria-labelledby="teamIntroTitle"><h3 class="team-copy-title" id="teamIntroTitle">隊伍介紹</h3><p class="team-intro" id="teamIntro"></p></section><div class="team-traits" id="teamTraits" hidden><section class="team-trait strength" id="teamStrengthBlock" aria-labelledby="teamStrengthTitle"><h3 class="team-copy-title" id="teamStrengthTitle">隊伍強項</h3><p id="teamStrength"></p></section><section class="team-trait weakness" id="teamWeaknessBlock" aria-labelledby="teamWeaknessTitle"><h3 class="team-copy-title" id="teamWeaknessTitle">隊伍弱點</h3><p id="teamWeakness"></p></section></div><details class="japan-matchup" id="japanMatchup" hidden></details></article></section>
     <nav class="workspace-switcher" role="tablist" aria-label="隊伍資料分類">
       <button class="workspace-tab" type="button" role="tab" data-view="formation" aria-selected="true" aria-controls="formationPanel">陣型</button>
       <button class="workspace-tab" type="button" role="tab" data-view="players" aria-selected="false" aria-controls="playersPanel">球員</button>
@@ -74,6 +75,7 @@
   <script src="./assets/team-identity.js?v=1"></script>
   <script src="./assets/player-skills.js?v=21"></script>
   <script src="./assets/player-directory.js?v=16"></script>
-  <script src="./assets/team-app.js?v=21"></script>
+  <script src="./assets/japan-matchups.js?v=1"></script>
+  <script src="./assets/team-app.js?v=22"></script>
 </body>
 </html>

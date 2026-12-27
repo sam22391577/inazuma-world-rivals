@@ -103,6 +103,7 @@
     $('#teamStrengthBlock').hidden=!strength;
     $('#teamWeaknessBlock').hidden=!weakness;
     $('#teamTraits').hidden=!(strength||weakness);
+    window.JapanMatchups.render($('#japanMatchup'),teamKey,definition('world'));
     const root=$('#playersPanelRoot');
     PlayerDirectory.mount(root,data,{heading:teamLabel()+'球員',description:`共 ${data.playerProfiles?.length||0} 名，依位置篩選後點擊查看能力與必殺技。`,countLabel:`${data.playerProfiles?.length||0} 人`,headingId:'teamPlayerDirectoryHeading',scope:'team-directory',open:true,embedded:true});
   }
@@ -270,6 +271,11 @@
   },true);
   document.addEventListener('click',event=>{
     if(event.composedPath().some(node=>node.matches?.('[data-player-directory-overlay]')))return;
+    const matchupPlayer=event.target.closest('[data-japan-matchup-player]');
+    if(matchupPlayer){
+      PlayerDirectory.openProfile(definition('world'),matchupPlayer.dataset.japanMatchupPlayer,matchupPlayer);
+      return;
+    }
     const player=event.target.closest('[data-lineup-team="team"][data-player]');if(player){selectPlayer(player.dataset.player);return}
     const formation=event.target.closest('[data-form]');if(formation){setFormation(Number(formation.dataset.form));return}
     const combo=event.target.closest('[data-combo]');if(combo){applyCombo(Number(combo.dataset.combo));return}
