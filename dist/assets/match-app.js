@@ -45,7 +45,7 @@
     const orientation=state.flipped?(side==='a'?'b':'a'):side;
     $('#'+side+'Lines').innerHTML=LineupTools.positions(team.lines,orientation,form.slots).map(p=>player(p.name,side,p)).join('');
     $('#'+side+'Lines').setAttribute('aria-label',teamName(side)+'場上11人');
-    $('#'+side+'TeamTitle').textContent=teamName(side);$('#'+side+'Name').textContent=form.name+'陣型';$('#'+side+'Shape').textContent=form.shape;renderBrief(side,data);
+    $('#'+side+'TeamTitle').textContent=teamName(side);$('#'+side+'Name').textContent=form.name.endsWith('陣')?form.name:form.name+'陣型';$('#'+side+'Shape').textContent=form.shape;renderBrief(side,data);
     $('#'+side+'TeamSelect').value=team.teamKey;
     $('#'+side+'FormationNote').textContent=form.note||'';$('#'+side+'FormationNote').hidden=!form.note;
     $('#'+side+'Tabs').innerHTML=data.formations.map((f,i)=>'<button type="button" class="pill '+(i===team.fi?'active':'')+'" data-'+side+'="'+i+'">'+esc(f.name)+'</button>').join('');

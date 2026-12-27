@@ -226,7 +226,7 @@
     document.querySelectorAll('[data-move-view]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.moveView===state.moveView)));
     document.querySelectorAll('[data-move-panel]').forEach(panel=>panel.hidden=panel.dataset.movePanel!==state.moveView);
     $('#mForm').textContent=(formation.category?formation.category+'｜':'')+formation.name+' '+formation.shape;
-    $('#formName').textContent=formation.name+'陣型';$('#shape').textContent=formation.shape;
+    $('#formName').textContent=formation.name.endsWith('陣')?formation.name:formation.name+'陣型';$('#shape').textContent=formation.shape;
     const formationFacts=[['打法',formation.style||formation.note],['強項',formation.strengths],['弱點',formation.weaknesses]].filter(([,value])=>value);
     const formationNotes=[$('#formationNote'),$('#formationNoteMobile')];
     if(formationFacts.length){
