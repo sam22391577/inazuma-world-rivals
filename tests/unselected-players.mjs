@@ -45,12 +45,23 @@ const expected={
   '跳澤真波':['MF','火',[66,75,72,63,77,56],77,0],
   '大磯川太郎':['DF','林',[56,54,65,82,62,60],82,0],
   '山裂虎太郎':['DF','火',[54,70,64,79,83,65],83,0],
-  '硬山強':['GK','山',[43,48,62,83,65,64],83,1]
+  '硬山強':['GK','山',[43,48,62,83,65,64],83,1],
+  '影山輝':["FW","林",[83,79,68,56,80,59],85,1],
+  '倉間典人':["FW","山",[79,74,64,57,77,60],79,1],
+  '濱野海士':["MF","風",[65,79,74,70,76,62],80,1],
+  '速水鶴正':["MF","風",[54,75,70,65,92,56],92,1],
+  '一乃七助':["MF","風",[58,70,80,67,72,76],80,0],
+  '青山俊介':["MF","林",[51,65,77,63,67,74],77,1],
+  '水森龍也':["MF","風",[59,68,71,60,70,56],71,0],
+  '霧野蘭丸':["DF","林",[58,73,76,90,81,75],91,2],
+  '車田剛一':["DF","火",[58,73,66,84,81,63],85,1],
+  '小坂元成':["DF","火",[54,62,63,73,68,57],73,0],
+  '三國太一':["GK","火",[42,48,65,86,61,76],87,4]
 };
 assert.equal(TEAM_DATA,undefined,'unselected catalog must not load team data');
 assert.equal(team.showAttributes,false,'position labels are identical to the Japan directory');
-assert.equal(roster.length,41);
-assert.equal(new Set(roster.map(p=>p.name)).size,41);
+assert.equal(roster.length,52);
+assert.equal(new Set(roster.map(p=>p.name)).size,52);
 const portraitIds=new Set();
 for(const player of roster){
   const [role,attribute,ratings,exclusive,moveCount]=expected[player.name];
@@ -68,18 +79,18 @@ for(const player of roster){
   assert.ok(record.file.endsWith(record.officialId+'.png'));
   portraitIds.add(record.officialId);
 }
-assert.equal(portraitIds.size,41);
+assert.equal(portraitIds.size,52);
 assert.equal(team.combos.length,7);
 assert.equal(team.combos[0].name,'黑色黎明');
 assert.equal(team.combos[0].members.join('＋'),'瞬木隼人＋劍城京介');
-assert.equal(Object.values(team.skillDetails).reduce((n,v)=>n+Object.keys(v).length,0),31);
+assert.equal(Object.values(team.skillDetails).reduce((n,v)=>n+Object.keys(v).length,0),43);
 assert.ok(!/靈魂|化身|極限合體|Mixi Max|可能面臨的挑戰/.test(JSON.stringify(team)));
 
 const root=app.get('#unselectedRoot');
 assert.ok(root.innerHTML.includes('未入選球員'));
-assert.ok(root.innerHTML.includes('全部 41'));
-assert.ok(root.innerHTML.includes('41 人'));
-for(const label of ['前鋒 12','中場 16','後衛 12','守門員 6'])assert.ok(root.innerHTML.includes(label));
+assert.ok(root.innerHTML.includes('全部 52'));
+assert.ok(root.innerHTML.includes('52 人'));
+for(const label of ['前鋒 14','中場 21','後衛 15','守門員 7'])assert.ok(root.innerHTML.includes(label));
 for(const p of roster)assert.ok(root.innerHTML.includes(p.name));
 assert.ok(!root.innerHTML.includes('屬性'),'cards do not display attributes');
 const overlay=root.querySelector('[data-player-directory-overlay]');
@@ -136,6 +147,8 @@ for(const page of ['index.html','match.html']){
   assert.ok(html.includes('href="./unselected.html"'));
   assert.ok(!html.includes('unselected-players.js'));
 }
+// Keep GO Raimon reserve-only players out, including all nine not promoted to the first team.
+for(const name of ['虻山保','向坂悟','森杉久','桃山我聞','星野隆平','梨巢野健太','茂日寬太','石狩雷太','吉良周吾','松風天馬','神童拓人','劍城京介','錦龍馬','天城大地','狩屋正樹']) assert.ok(!roster.some(p=>p.name===name),'excluded: '+name);
 // Explicitly exclude the nine reserve-only players and the existing roster members.
 for(const name of ['增荒門輝','中邑未散','霞野迅太','華村薰','大杉太','鬼怒川我貫','遊海瑞','五色潤','川內廣明','白龍','雪村豹牙','大瀧殿男','成田賢也','五木勝正','洞澤秀二','河宮幸多','石川神兵','湖沼枠']){
   assert.ok(!roster.some(p=>p.name===name),'excluded: '+name);
@@ -161,4 +174,4 @@ for(const n of ['大瀧殿男','成田賢也','五木勝正','洞澤秀二','河
   assert.ok(!team.combos.some(c=>c.members.includes(n)),n+' has no combination move');
   assert.equal(PlayerPortraits.get(n),undefined);
 }
-console.log('41 unselected profiles; 7 non-featured players with no combination move removed; 31 individual moves and all 7 combinations retained; 41 distinct portrait IDs.');
+console.log('52 unselected profiles; 11 GO Raimon first-team players added and reserve-only players excluded; 43 individual moves and all 7 existing combinations retained; 52 distinct portrait IDs.');
