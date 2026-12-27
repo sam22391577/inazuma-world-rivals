@@ -79,10 +79,10 @@ const opponent=boot('opponent.html');
 for(const key of ['rival',...latest])assert.ok(opponent.get('#teamSelect').innerHTML.includes('value="'+key+'"'),'opponent selector '+key);
 for(const key of removed)assert.ok(!opponent.get('#teamSelect').innerHTML.includes('value="'+key+'"'),'opponent selector removes '+key);
 const teamSelect=opponent.get('#teamSelect');teamSelect.value='verona';opponent.dispatch('change',teamSelect,{},teamSelect);
-assert.ok(opponent.get('#pageTitle').textContent.includes('維羅納夜梟'));
+assert.ok(opponent.get('#pageTitle').textContent.includes('銀翼夜梟'));
 assert.equal(opponent.get('#mSquad').textContent,'11 / 11');
 assert.ok(opponent.get('#teamIntro').textContent.includes('黑瀨離開後'));
-assert.ok(opponent.get('#teamIdentity').innerHTML.includes('達里奧・薩爾蒂'));
+assert.ok(opponent.get('#teamIdentity').innerHTML.includes('達里奧・薩拉斯'));
 assert.ok(opponent.get('#lines').classList.contains('custom-layout'),'opponent formations use free-position rendering');
 
 assert.ok(!read('dist/opponent.html').includes('strugglePanel')&&!read('dist/opponent.html').includes('struggleList'),'opponent page removes struggle analysis');

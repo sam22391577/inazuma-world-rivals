@@ -47,12 +47,14 @@
     }
     const formation=saved&&forms[saved.fi];
     const compatibleSave=formation&&saved.formationName===formation.name;
-    const lines=compatibleSave&&LineupTools.reconcile(saved.lines,roster,formation);
+    const aliases=definition(teamKey).nameAliases||{},rename=name=>aliases[name]||name;
+    const savedLines=Array.isArray(saved?.lines)?saved.lines.map(row=>Array.isArray(row)?row.map(rename):row):saved?.lines;
+    const lines=compatibleSave&&LineupTools.reconcile(savedLines,roster,formation);
     if(lines){
-      const selected=LineupTools.currentName(saved.selected,roster);
+      const selected=LineupTools.currentName(rename(saved.selected),roster);
       const filter=saved.filter==='原作'?'original':saved.filter==='ready'?'all':saved.filter;
       state={...state,fi:Number(saved.fi),lines,selected:players[selected]?selected:lines[0][0],
-        highlight:Array.isArray(saved.highlight)?saved.highlight.map(name=>LineupTools.currentName(name,roster)).filter(name=>players[name]):[],
+        highlight:Array.isArray(saved.highlight)?saved.highlight.map(name=>LineupTools.currentName(rename(name),roster)).filter(name=>players[name]):[],
         chosen:saved.chosen||null,tactic:tactics.some(item=>item.name===saved.tactic)?saved.tactic:null,st:saved.st==='combo'?'combo':'solo',
         filter:['all','original','custom','射門','進攻','防守','搶球','守門'].includes(filter)?filter:'all',
         view:['formation','players','moves'].includes(saved.view)?saved.view:'formation',

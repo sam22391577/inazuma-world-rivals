@@ -25,7 +25,7 @@ for(const key of teamKeys){
 }
 
 const markup=app.get('#teamIdentity').innerHTML;
-assert.ok(markup.includes('維羅納夜梟球員介紹'),'the selected opponent directory is rendered');
+assert.ok(markup.includes('銀翼夜梟球員介紹'),'the selected opponent directory is rendered');
 assert.ok(markup.includes('全部 11'),'the complete roster count is rendered');
 assert.ok(markup.includes('data-player-directory-filter="FW"'),'position filters are rendered');
 assert.ok(markup.includes('<details class="player-directory-details">'),'opponent introductions are collapsible');
