@@ -841,6 +841,272 @@
   "file": "https://dxi4wb638ujep.cloudfront.net/1/k/t/4/t459kmfbvcc.png",
   "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOzc7P3aKC",
   "officialId": "1/k/t/4/t459kmfbvcc"
+},
+{
+  "label": "白錫宇",
+  "officialName": "ペク・シウ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/_/7/_7oni-8crj0.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=86",
+  "officialId": "1/k/_/7/_7oni-8crj0"
+},
+{
+  "label": "石敏宇",
+  "officialName": "ソク・ミンウ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/s/d/sdbvyf9cm2s.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=86",
+  "officialId": "1/k/s/d/sdbvyf9cm2s"
+},
+{
+  "label": "李東赫",
+  "officialName": "イ・ドンヒョク",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/f/u/futsxjjkkde.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=86",
+  "officialId": "1/k/f/u/futsxjjkkde"
+},
+{
+  "label": "申來沅",
+  "officialName": "シン・レウォン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/w/w/wwcpkuc__fu.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=86",
+  "officialId": "1/k/w/w/wwcpkuc__fu"
+},
+{
+  "label": "撒旦・高盧",
+  "officialName": "サタン・ゴール",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/e/y/eyjdj13wsze.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=87",
+  "officialId": "1/k/e/y/eyjdj13wsze"
+},
+{
+  "label": "帕祖祖・查珩",
+  "officialName": "パズズ・ザハム",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/q/v/qvazwa4qgwk.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=86",
+  "officialId": "1/k/q/v/qvazwa4qgwk"
+},
+{
+  "label": "多斯特・蓋爾斯",
+  "officialName": "ダスト・ゲイルス",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/j/j/jjab5v_v7ls.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=87",
+  "officialId": "1/k/j/j/jjab5v_v7ls"
+},
+{
+  "label": "阿列克・阿克巴",
+  "officialName": "アレク・アクバー",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/g/c/gcipr_bovdm.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=87",
+  "officialId": "1/k/g/c/gcipr_bovdm"
+},
+{
+  "label": "安德烈亞斯・比博",
+  "officialName": "アンドレアス・ベボ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/1/w/1wcxdbf6kqc.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=87",
+  "officialId": "1/k/1/w/1wcxdbf6kqc"
+},
+{
+  "label": "佩克卡・雷阿姆",
+  "officialName": "ペッカ・レアム",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/n/a/nacrvto1slk.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=87",
+  "officialId": "1/k/n/a/nacrvto1slk"
+},
+{
+  "label": "法爾罕・阿里",
+  "officialName": "ファルコン・アリ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/c/d/cdo_rx7hk28.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=87",
+  "officialId": "1/k/c/d/cdo_rx7hk28"
+},
+{
+  "label": "趙星",
+  "officialName": "チャウ・シン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/t/j/tj82yudfmwk.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=87",
+  "officialId": "1/k/t/j/tj82yudfmwk"
+},
+{
+  "label": "彌英熙",
+  "officialName": "ミン・インチー",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/5/m/5mgbqerv0j8.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=87",
+  "officialId": "1/k/5/m/5mgbqerv0j8"
+},
+{
+  "label": "昆福奇",
+  "officialName": "クン・フーチェ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/q/q/qq1ta_qxpck.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=87",
+  "officialId": "1/k/q/q/qq1ta_qxpck"
+},
+{
+  "label": "路德・凡達姆",
+  "officialName": "ルーサー・ファンダム",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/y/d/ydfy8krhczm.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=85",
+  "officialId": "1/k/y/d/ydfy8krhczm"
+},
+{
+  "label": "貝加莫・雷格爾",
+  "officialName": "ベルガモ・レグルト",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/p/r/pr0tr1nbxqk.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=85",
+  "officialId": "1/k/p/r/pr0tr1nbxqk"
+},
+{
+  "label": "多梅哥・多明古斯",
+  "officialName": "ドメルゴ・ドミンゲス",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/l/8/l8f45xkiec8.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=88",
+  "officialId": "1/k/l/8/l8f45xkiec8"
+},
+{
+  "label": "魯菲諾・阿瓦羅斯",
+  "officialName": "ルフィノ・アバロス",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/0/7/07xsh136gpk.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=88",
+  "officialId": "1/k/0/7/07xsh136gpk"
+},
+{
+  "label": "阿隆索・斐濟安諾",
+  "officialName": "アロンソ・フィビアーノ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/g/p/gpfoqcguqs0.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=85",
+  "officialId": "1/k/g/p/gpfoqcguqs0"
+},
+{
+  "label": "馬克・庫卡",
+  "officialName": "マーク・クルーガー",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/9/z/9z0conpzfm8.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=90",
+  "officialId": "1/k/9/z/9z0conpzfm8"
+},
+{
+  "label": "土門飛鳥",
+  "officialName": "土門 飛鳥",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/d/q/dqp0nyty5gm.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=85",
+  "officialId": "1/k/d/q/dqp0nyty5gm"
+},
+{
+  "label": "寇布拉",
+  "officialName": "コブラ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/9/-/9-gdk4dyskm.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=88",
+  "officialId": "1/k/9/-/9-gdk4dyskm"
+},
+{
+  "label": "比格曼",
+  "officialName": "ビッグマン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/2/7/27wcfwebykc.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=88",
+  "officialId": "1/k/2/7/27wcfwebykc"
+},
+{
+  "label": "馬利克・庫瓦貝爾",
+  "officialName": "マリク・クアベル",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/o/q/oq0jyczkd3c.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=88",
+  "officialId": "1/k/o/q/oq0jyczkd3c"
+},
+{
+  "label": "魯斯・卡西姆",
+  "officialName": "ルース・カシム",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/z/c/zcfc1j_wwe0.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=88",
+  "officialId": "1/k/z/c/zcfc1j_wwe0"
+},
+{
+  "label": "尤里・羅迪納",
+  "officialName": "ユーリ・ロディナ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/d/a/dahxev1b2x8.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=88",
+  "officialId": "1/k/d/a/dahxev1b2x8"
+},
+{
+  "label": "歌藍・費西利亞",
+  "officialName": "ゴラン・ヴェシリア",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/k/k/kkqkly-utrs.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?page=88",
+  "officialId": "1/k/k/k/kkqkly-utrs"
+},
+{
+  "label": "阿爾吐魯",
+  "officialName": "アルトゥール",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/6/g/6g-ri84_l_m.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Pz8_Nz92igg%3D%3D",
+  "officialId": "1/k/6/g/6g-ri84_l_m"
+},
+{
+  "label": "盧西恩",
+  "officialName": "ルシアン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/p/g/pgrzyh5hwqu.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Pz8_Iz92igg%3D%3D",
+  "officialId": "1/k/p/g/pgrzyh5hwqu"
+},
+{
+  "label": "馬基羅",
+  "officialName": "マセロ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/z/i/zipmzlzkq5c.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Pz87Oz92igg%3D%3D",
+  "officialId": "1/k/z/i/zipmzlzkq5c"
+},
+{
+  "label": "佩特羅尼奧・帕蒂",
+  "officialName": "ペトロニオ・パッティ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/m/2/m2byhv3yhqm.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Oz8_Oz92igg%3D%3D",
+  "officialId": "1/k/m/2/m2byhv3yhqm"
+},
+{
+  "label": "馬特奧・多米尼科",
+  "officialName": "マッテオ・ドメニコ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/g/z/gz4hyycquk8.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Oz8_Nz92igg%3D%3D",
+  "officialId": "1/k/g/z/gz4hyycquk8"
+},
+{
+  "label": "魯卡・魯索",
+  "officialName": "ルカ・ルッソ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/3/x/3xjmfnkq55u.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Oz8_Mz92igg%3D%3D",
+  "officialId": "1/k/3/x/3xjmfnkq55u"
+},
+{
+  "label": "皮克羅・莫爾斯科",
+  "officialName": "ピエトロ・モレスコ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/e/4/e4_bcrq8rm8.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Oz8_Kz92igg%3D%3D",
+  "officialId": "1/k/e/4/e4_bcrq8rm8"
+},
+{
+  "label": "加布里埃拉・阿瑪蒂",
+  "officialName": "ガブリエラ・アマティ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/p/9/p9jajfjlpms.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Oz87Oz92igg%3D%3D",
+  "officialId": "1/k/p/9/p9jajfjlpms"
+},
+{
+  "label": "雷克瑞・索斯帕",
+  "officialName": "ラケリト・スプト",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/v/s/vsqvay8t6sc.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Oz87Nz92igg%3D%3D",
+  "officialId": "1/k/v/s/vsqvay8t6sc"
+},
+{
+  "label": "由利加・貝歐魯",
+  "officialName": "ユリカ・ベオル",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/w/u/wudrz8tm3gk.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Nz8_Nz92igg%3D%3D",
+  "officialId": "1/k/w/u/wudrz8tm3gk"
+},
+{
+  "label": "普羅基翁",
+  "officialName": "プロキオン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/5/k/5ky2ilytsm0.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Nz87Oz92igg%3D%3D",
+  "officialId": "1/k/5/k/5ky2ilytsm0"
 }
 ];
     const byName = new Map(records.map(record => [record.label, record]));
