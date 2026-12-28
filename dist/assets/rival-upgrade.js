@@ -210,18 +210,25 @@
     {
       name:'三向挺進',jp:'トライダイブ',type:'進攻',leader:'空宮征',members:['空宮征'],origin:'原作',
       work:'遊戲《閃電十一人 英雄們的勝利之路》第5章',source:'https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/northbright/',
-      desc:'由空宮征指揮隊友分成三個方向同步推進，透過多路跑動擾亂對手的防守部署，利用不同進攻路線之間的相互配合，迅速將足球送往前線。'
+      desc:'空宮征指揮隊友分成中央及左右兩翼三條進攻路線，各組同步向前推進並交替傳球，透過三個方向的相互配合，迅速將足球送往前場。'
     },
     {
       name:'邊線長矛',jp:'サイドラインスピア',type:'進攻',leader:'空宮征',members:['空宮征'],origin:'原作',
       work:'遊戲《閃電十一人 英雄們的勝利之路》第5章',source:'https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/northbright/',
-      desc:'由空宮征指揮球員沿球場兩側高速推進，形成如同兩支長槍般的直線攻勢，牽制對方中路防守，從兩翼突破敵陣，創造後續進攻機會。'
+      desc:'空宮征指揮速度型球員沿球場左右兩側高速衝刺，形成兩支筆直的長矛陣形，利用邊路接應及中央轉移，將進攻快速延伸至禁區附近。'
     },
     {
       name:'闊刃大劍',jp:'ザ・クレイモア',type:'進攻',leader:'空宮征',members:['空宮征'],origin:'原作',
       work:'遊戲《閃電十一人 英雄們的勝利之路》第5章',source:'https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/northbright/',
-      desc:'由空宮征帶領隊友集中力量向球門方向直線推進，以如同揮舞巨大闊劍般的強勢攻勢瓦解對方防線，從正面突破敵陣。'
+      desc:'空宮征率領隊友集中於中央縱向通道，以緊密陣形展開強勢推進，透過短距離傳球及連續突破，形成宛如巨大闊劍般的正面攻勢。'
     },
+    {"name":"驍騎進軍","jp":"騎馬の進軍","type":"進攻","leader":"艾德卡＋錦龍馬","members":["艾德卡","錦龍馬"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第8章・本隊模擬搭配","source":"https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/royal-academy/","desc":"艾德卡率領前場球員排列成騎兵般的楔形陣勢，錦龍馬從中場帶球加速，全隊以整齊而強勁的步伐同步推進，將集體衝擊力集中於前線。"},
+    {"name":"空之指揮棒","jp":"天空のタクト","type":"進攻","leader":"中田＋一之瀨","members":["中田","一之瀨"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第9章・本隊模擬搭配","source":"https://gamecap.jp/inazuma-victory-road/chart9.html","desc":"中田憑藉廣闊的戰術視野指引全隊跑位，一之瀨則即時調整傳球與接應方向。足球沿著多條流暢的空間路線連續傳遞，形成宛如在天空自由翱翔的進攻。"},
+    {"name":"銀河","jp":"ミルキーウェイ","type":"防守","leader":"弗洛伊＋黃名子","members":["弗洛伊","黃名子"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第8章・本隊模擬搭配","source":"https://gamecap.jp/inazuma-victory-road/chart8.html","desc":"弗洛伊依照球場局勢調整各區域的防守重心，黃名子串聯前後防線，使隊友如銀河中的星辰般分布於各個位置，形成相互支援的區域防守體系。"},
+    {"name":"火焰城牆","jp":"炎の城壁","type":"防守","leader":"特雷斯＋洛可可","members":["特雷斯","洛可可"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》・本隊模擬搭配","source":"https://w.atwiki.jp/inazumavr/pages/57.html","desc":"特雷斯率領後衛排列成多層防守陣線，洛可可從球門前指揮各層球員同步補位，凝聚全隊的防守力量，形成宛如烈焰環繞的堅固城牆。"},
+    {"name":"渡渡鳥大暴走","jp":"ドードーの群れ","type":"防守","leader":"不動＋李昊","members":["不動","李昊"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第8章・本隊模擬搭配","source":"https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/royal-academy/","desc":"不動指揮隊友展開不規則的集體壓迫，李昊以敏捷步伐帶動前場球員連續切入各條進攻路線，透過高強度跑動與逼搶壓制敵方的進攻能力。"},
+    {"name":"泰坦之壁","jp":"タイタンの壁","type":"防守","leader":"崔昌秀＋天城","members":["崔昌秀","天城"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第8章・本隊模擬搭配","source":"https://gamecap.jp/inazuma-victory-road/chart8.html","desc":"崔昌秀精確安排中後場球員的站位與補防路線，天城鎮守中央防線，各層球員依序收縮並維持緊密間距，構築如巨人般厚重的防守屏障。"},
+    {"name":"隱形連結","jp":"インビジブルリンク","type":"輔助","leader":"菲迪歐＋克拉里奧","members":["菲迪歐","克拉里奧"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第6章・本隊模擬搭配","source":"https://gamecap.jp/inazuma-victory-road/chart6.html","desc":"菲迪歐透過細膩的跑位與傳球串聯隊友，克拉里奧掌握各名球員的接應節奏，利用默契完成無須明確指令的連攜配合，充分發揮合體必殺技的威力。"},
     {
       name:'逆轉棋盤',type:'進攻',leader:'不動＋崔昌秀',members:['不動','崔昌秀','菲迪歐','一之瀨','弗洛伊'],origin:'原創',
       desc:'崔昌秀先以規律三角短傳建立固定接應格，不動則在防守開始適應時突然顛倒傳球順序。菲迪歐、一之瀨與弗洛伊立即交換內外及前後位置，從原本的回傳線反向切入前場。',

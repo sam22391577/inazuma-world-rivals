@@ -1857,7 +1857,17 @@ window.TEAM_DATA.world.tactics=[
     name:'神之三角洲',jp:'ゴッドトライアングル',type:'進攻',leader:'阿芙洛蒂',members:['阿芙洛蒂'],origin:'原作',
     work:'動畫《GO》',source:'https://inazuma-eleven.fandom.com/wiki/God_Triangle',
     desc:'阿芙洛蒂指揮隊友組成三角陣形，以完整隊形進行盤球推進。當前方路線遭到封鎖時，球員透過回傳及換位重新組成三角陣形，持續調整推進方向，以靈活的集體配合突破對方防線。'
-  }
+  },
+  {"name":"15衝刺","jp":"ブースト15","type":"進攻","leader":"天馬＋風丸","members":["天馬","風丸"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第6章・本隊模擬搭配","source":"https://gamecap.jp/inazuma-victory-road/chart6.html","desc":"全隊在比賽前段控制跑動節奏與體力消耗，直至最後十五分鐘，由天馬與風丸帶動全隊高速前插，透過連續傳球及交錯跑位，將累積的體力轉化為猛烈攻勢。"},
+  {"name":"猛牛之角","jp":"猛牛の角","type":"進攻","leader":"灰崎＋白龍","members":["灰崎","白龍"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》・本隊模擬搭配","source":"https://inazuma.mtwildwood.net/zh-TW/shops/bb-mart/","desc":"灰崎與白龍分別率領兩組球員向左右兩翼高速突進，形成宛如猛牛雙角的進攻陣形，兩條路線逐漸向球門中央交會，集中力量展開攻勢。"},
+  {"name":"奮起之咆哮","jp":"奮起の咆哮","type":"進攻","leader":"圓堂＋豪炎寺","members":["圓堂","豪炎寺"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第8章・本隊模擬搭配","source":"https://gamecap.jp/inazuma-victory-road/chart8.html","desc":"圓堂從後場激發全隊的鬥志，豪炎寺率領前場球員加快進攻節奏。隊友透過積極跑動、強力盤球與連續接應，將高昂的士氣化為射門力量。"},
+  {"name":"孤軍奮鬥","jp":"孤軍奮闘","type":"進攻","leader":"劍城＋雨宮太陽","members":["劍城","雨宮太陽"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》・本隊模擬搭配","source":"https://w.atwiki.jp/inazumavr/pages/57.html","desc":"雨宮太陽負責調度傳球與接應位置，劍城則集中力量展開個人攻勢，藉由連續突破與快速起腳反覆製造得分機會，將個人進攻能力發揮至極致。"},
+  {"name":"品乃陣式","jp":"シナノフォーム","type":"進攻","leader":"神童＋野坂","members":["神童","野坂"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第5章・本隊模擬搭配","source":"https://ja.wikipedia.org/wiki/イナズマイレブン_英雄たちのヴィクトリーロード","desc":"野坂規劃多層次的進攻路線，神童指揮前鋒依序向前推進，各組球員交替發動波狀攻勢，透過層層遞進的陣形與連續接應壓縮進攻距離。"},
+  {"name":"仙境森林","jp":"不思議の森","type":"防守","leader":"鬼道＋一星","members":["鬼道","一星"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第8章・本隊模擬搭配","source":"https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/royal-academy/","desc":"一星持續分析傳球路線與場上站位，鬼道則交替切換區域防守、集中包夾及交叉盯防，使全隊的防守陣形如迷宮般不斷變化。"},
+  {"name":"強者封鎖","jp":"強者封じ","type":"防守","leader":"真名部＋皆帆","members":["真名部","皆帆"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第9章・本隊模擬搭配","source":"https://gamecap.jp/inazuma-victory-road/chart9.html","desc":"真名部計算核心球員的活動範圍，皆帆觀察並模仿其移動節奏，再由隊友進行交替盯防與協力補位，以集體防守彌補個人能力上的差距。"},
+  {"name":"焦點封鎖","jp":"ブロック・ザ・キーマン","type":"防守","leader":"水神矢＋黑瀨","members":["水神矢","黑瀨"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第5章・本隊模擬搭配","source":"https://gamecap.jp/inazuma-victory-road/chart5.html","desc":"水神矢指揮隊友限制指定球員周圍的接應空間，黑瀨從側面切入並封鎖關鍵傳球路線，逐步形成以單一核心球員為中心的多層包圍網。"},
+  {"name":"典範轉移","jp":"パラダイムシフト","type":"攻守兼備","leader":"野坂＋吹雪","members":["野坂","吹雪"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》第9章・本隊模擬搭配","source":"https://ja.wikipedia.org/wiki/イナズマイレブン_英雄たちのヴィクトリーロード","desc":"野坂重新分配全隊的攻守任務，吹雪率先交換前後場站位，帶動具備多位置能力的球員進行輪換，在維持整體陣形的同時調整體力與戰術重心。"},
+  {"name":"綁定協議","jp":"キズナ・プロトコル","type":"輔助","leader":"神童＋基山","members":["神童","基山"],"origin":"原作","simulation":true,"work":"遊戲《閃電十一人 英雄們的勝利之路》・本隊模擬搭配","source":"https://inazuma.mtwildwood.net/zh-TW/chronicle/teams/raimon/","desc":"神童安排隊友的傳球順序與接應節奏，基山串聯中場與前線。全隊藉由連續傳球凝聚彼此的默契，將累積的力量集中於最後的進攻終結。"}
 ];
 const worldOriginalTactics=[
   {
