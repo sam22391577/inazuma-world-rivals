@@ -722,7 +722,126 @@
     "file": "assets/portraits/gamma.png",
     "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPys_Nz8fPz92igg%3D%3D",
     "officialId": "k/5/g/5gofomcbgls"
-  }
+  },
+{
+  "label": "李忠允",
+  "officialName": "リ・チュンユン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/3/a/3a6nfsrtlz8.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPys_P3aKC",
+  "officialId": "1/k/3/a/3a6nfsrtlz8"
+},
+{
+  "label": "裴正浩",
+  "officialName": "ペ・ジョンホ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/-/-/--lq-lgy-fs.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPy8zP3aKC",
+  "officialId": "1/k/-/-/--lq-lgy-fs"
+},
+{
+  "label": "南到賢",
+  "officialName": "ナム・ドヒョン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/v/5/v5zeahzqmm0.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPy87P3aKC",
+  "officialId": "1/k/v/5/v5zeahzqmm0"
+},
+{
+  "label": "科爾・拉爾傑",
+  "officialName": "コール・ラルーゼ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/i/a/iaengkni3_8.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPycfP3aKC",
+  "officialId": "1/k/i/a/iaengkni3_8"
+},
+{
+  "label": "歐加・巴斯芬",
+  "officialName": "オクタ・パースン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/m/y/myfqclurwtc.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPyM7P3aKC",
+  "officialId": "1/k/m/y/myfqclurwtc"
+},
+{
+  "label": "賽義德・阿什拉夫",
+  "officialName": "サイード・アシュラフ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/t/2/t2g03bfqknc.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPxs_P3aKC",
+  "officialId": "1/k/t/2/t2g03bfqknc"
+},
+{
+  "label": "蘇丹・卡拉姆",
+  "officialName": "スルタン・カラム",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/l/v/lvd9yohtnyu.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zPx87P3aKC",
+  "officialId": "1/k/l/v/lvd9yohtnyu"
+},
+{
+  "label": "太姆剛・挾",
+  "officialName": "タムガン・ジャー",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/k/z/kz_twucafd0.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOzs7P3aKC",
+  "officialId": "1/k/k/z/kz_twucafd0"
+},
+{
+  "label": "納帕・拉達姆",
+  "officialName": "ナパ・ラダーム",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/c/_/c__vamvvpom.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOz8zP3aKC",
+  "officialId": "1/k/c/_/c__vamvvpom"
+},
+{
+  "label": "亞姆・布拉訪",
+  "officialName": "ヤム・ポアパン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/t/x/txootzjvebk.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOz83P3aKC",
+  "officialId": "1/k/t/x/txootzjvebk"
+},
+{
+  "label": "由德姆・卡恰依",
+  "officialName": "ウドム・ゲウチャイ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/n/4/n4t7-e8nx7u.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOz87P3aKC",
+  "officialId": "1/k/n/4/n4t7-e8nx7u"
+},
+{
+  "label": "馬克西姆・阿杜洛夫",
+  "officialName": "マクシム・アドロフ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/b/z/bzb5vyovn70.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOzcbP3aKC",
+  "officialId": "1/k/b/z/bzb5vyovn70"
+},
+{
+  "label": "多米特利・瑟比洛夫",
+  "officialName": "ドミトリー・ソビロフ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/1/b/1ba0pzhcsxu.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOzM_P3aKC",
+  "officialId": "1/k/1/b/1ba0pzhcsxu"
+},
+{
+  "label": "羅蘭・拉扎列夫",
+  "officialName": "ロラン・ラザレフ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/v/z/vz-hkvn3qec.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOzcnP3aKC",
+  "officialId": "1/k/v/z/vz-hkvn3qec"
+},
+{
+  "label": "米莎・埃雷明",
+  "officialName": "ミーチャ・エレミン",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/8/_/8_rp0ump3re.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOzczP3aKC",
+  "officialId": "1/k/8/_/8_rp0ump3re"
+},
+{
+  "label": "塞爾蓋・切爾諾夫",
+  "officialName": "セルゲイ・チェルノフ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/n/x/nxaizrqtais.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOzc3P3aKC",
+  "officialId": "1/k/n/x/nxaizrqtais"
+},
+{
+  "label": "阿列克謝・卡爾諾夫",
+  "officialName": "アレクセイ・カルノフ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/t/4/t459kmfbvcc.png",
+  "source": "https://zukan.inazuma.jp/chara_model_view/?q=hN2cl56NnpyLmo2glpvdxaTdnM_Jz8zOzc7P3aKC",
+  "officialId": "1/k/t/4/t459kmfbvcc"
+}
 ];
     const byName = new Map(records.map(record => [record.label, record]));
   const escapeHtml = value => String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
