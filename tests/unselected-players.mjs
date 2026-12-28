@@ -56,12 +56,29 @@ const expected={
   '霧野蘭丸':["DF","林",[58,73,76,90,81,75],91,2],
   '車田剛一':["DF","火",[58,73,66,84,81,63],85,1],
   '小坂元成':["DF","火",[54,62,63,73,68,57],73,0],
-  '三國太一':["GK","火",[42,48,65,86,61,76],87,4]
+  '三國太一':["GK","火",[42,48,65,86,61,76],87,4],
+  "李忠允":["FW","林",[85,84,73,56,94,73],94,1],
+  "裴正浩":["DF","山",[60,66,65,84,76,63],84,1],
+  "南到賢":["GK","火",[43,49,59,81,64,60],81,1],
+  "科爾・拉爾傑":["MF","火",[84,81,80,67,80,80],85,1],
+  "歐加・巴斯芬":["FW","風",[82,77,68,56,80,64],82,1],
+  "賽義德・阿什拉夫":["FW","山",[87,85,73,64,83,77],88,1],
+  "蘇丹・卡拉姆":["GK","火",[44,51,60,83,64,62],83,1],
+  "太姆剛・挾":["FW","林",[86,84,70,60,85,67],87,1],
+  "納帕・拉達姆":["DF","林",[65,76,77,87,83,80],88,0],
+  "亞姆・布拉訪":["DF","火",[67,70,67,84,79,67],85,0],
+  "由德姆・卡恰依":["GK","風",[48,52,60,85,67,65],86,1],
+  "馬克西姆・阿杜洛夫":["FW","林",[88,80,70,58,82,68],89,1],
+  "多米特利・瑟比洛夫":["FW","山",[86,85,76,62,86,79],87,1],
+  "羅蘭・拉扎列夫":["MF","火",[76,85,79,65,81,72],85,1],
+  "米莎・埃雷明":["DF","火",[62,72,79,85,78,82],85,0],
+  "塞爾蓋・切爾諾夫":["DF","風",[61,69,70,85,76,69],85,0],
+  "阿列克謝・卡爾諾夫":["GK","林",[43,53,69,86,68,70],87,1]
 };
 assert.equal(TEAM_DATA,undefined,'unselected catalog must not load team data');
 assert.equal(team.showAttributes,false,'position labels are identical to the Japan directory');
-assert.equal(roster.length,52);
-assert.equal(new Set(roster.map(p=>p.name)).size,52);
+assert.equal(roster.length,69);
+assert.equal(new Set(roster.map(p=>p.name)).size,69);
 const portraitIds=new Set();
 for(const player of roster){
   const [role,attribute,ratings,exclusive,moveCount]=expected[player.name];
@@ -79,18 +96,18 @@ for(const player of roster){
   assert.ok(record.file.endsWith(record.officialId+'.png'));
   portraitIds.add(record.officialId);
 }
-assert.equal(portraitIds.size,52);
-assert.equal(team.combos.length,7);
+assert.equal(portraitIds.size,69);
+assert.equal(team.combos.length,9);
 assert.equal(team.combos[0].name,'黑色黎明');
 assert.equal(team.combos[0].members.join('＋'),'瞬木隼人＋劍城京介');
-assert.equal(Object.values(team.skillDetails).reduce((n,v)=>n+Object.keys(v).length,0),43);
+assert.equal(Object.values(team.skillDetails).reduce((n,v)=>n+Object.keys(v).length,0),56);
 assert.ok(!/靈魂|化身|極限合體|Mixi Max|可能面臨的挑戰/.test(JSON.stringify(team)));
 
 const root=app.get('#unselectedRoot');
 assert.ok(root.innerHTML.includes('未入選球員'));
-assert.ok(root.innerHTML.includes('全部 52'));
-assert.ok(root.innerHTML.includes('52 人'));
-for(const label of ['前鋒 14','中場 21','後衛 15','守門員 7'])assert.ok(root.innerHTML.includes(label));
+assert.ok(root.innerHTML.includes('全部 69'));
+assert.ok(root.innerHTML.includes('69 人'));
+for(const label of ['前鋒 20','中場 23','後衛 20','守門員 11'])assert.ok(root.innerHTML.includes(label));
 for(const p of roster)assert.ok(root.innerHTML.includes(p.name));
 assert.ok(!root.innerHTML.includes('屬性'),'cards do not display attributes');
 const overlay=root.querySelector('[data-player-directory-overlay]');
@@ -127,7 +144,7 @@ assert.equal(overlay.hidden,true);
 const roles=Object.fromEntries(roster.filter(p=>p.secondaryRole).map(p=>[p.name,p.secondaryRole]));
 assert.equal(JSON.stringify(roles),JSON.stringify({'阿魯貝嘉・葛登':'DF','克傑魯馬・悟阿古':'MF','羅丹・加斯古斯':'FW','喜多一番':'MF','真帆路正':'DF'}));
 const comboNames=team.combos.map(c=>c.name).join('／');
-assert.equal(comboNames,'黑色黎明／伊甸嗥鳴／皇帝企鵝2號／旋渦藻海V2／魔幻交叉／大閘殺／死亡三角洲ZZ');
+assert.equal(comboNames,'黑色黎明／伊甸嗥鳴／皇帝企鵝2號／旋渦藻海V2／魔幻交叉／大閘殺／死亡三角洲ZZ／死神鐮刀中斷／迴旋血滴子');
 for (const n of ['琉喀爾・巴藍','剛達雷斯・巴藍']){
   click(root,'[data-player-directory-player]',{playerDirectoryPlayer:n});
   click(overlay,'[data-player-directory-tab]',{playerDirectoryTab:'combo'});
@@ -157,13 +174,29 @@ for(const [name,title,members] of [
   ['飛鳥寺朔也','旋渦藻海V2','蒲田太留彥＋飛鳥寺朔也'],
   ['逸見久仁彥','魔幻交叉','逸見久仁彥＋佐佐鬼嚴'],
   ['山裂虎太郎','大閘殺','大磯川太郎＋山裂虎太郎'],
-  ['貴志部大河','死亡三角洲ZZ','貴志部大河＋和泉奏秋＋跳澤真波']
+  ['貴志部大河','死亡三角洲ZZ','貴志部大河＋和泉奏秋＋跳澤真波'],
+  ['亞姆・布拉訪','死神鐮刀中斷','布拉訪＋拉達姆'],
+  ['納帕・拉達姆','死神鐮刀中斷','布拉訪＋拉達姆'],
+  ['塞爾蓋・切爾諾夫','迴旋血滴子','切爾諾夫＋埃雷明'],
+  ['米莎・埃雷明','迴旋血滴子','切爾諾夫＋埃雷明']
 ]){
   click(root,'[data-player-directory-player]',{playerDirectoryPlayer:name});
   click(overlay,'[data-player-directory-tab]',{playerDirectoryTab:'combo'});
   assert.ok(panel.innerHTML.includes(title)&&panel.innerHTML.includes(members));
   click(overlay,'[data-player-directory-close]');
 }
+assert.equal(team.combos.at(-2).members.join('＋'),'亞姆・布拉訪＋納帕・拉達姆');
+assert.equal(team.combos.at(-1).members.join('＋'),'塞爾蓋・切爾諾夫＋米莎・埃雷明');
+const asianPlayers=[["李忠允",[["迅捷之火","射門"]]],["裴正浩",[["地走火焰","搶球"]]],["南到賢",[["大爆發相撲推手","守門"]]],["科爾・拉爾傑",[["史前巨鯊","射門"]]],["歐加・巴斯芬",[["史前巨鯊","射門"]]],["賽義德・阿什拉夫",[["石油衝刺","射門"]]],["蘇丹・卡拉姆",[["乾旱打擊","守門"]]],["太姆剛・挾",[["象牙衝擊","射門"]]],["納帕・拉達姆",[]],["亞姆・布拉訪",[]],["由德姆・卡恰依",[["殺手肘擊","守門"]]],["馬克西姆・阿杜洛夫",[["黃金狂熱","射門"]]],["多米特利・瑟比洛夫",[["黃金狂熱","射門"]]],["羅蘭・拉扎列夫",[["絲路幻象","進攻"]]],["米莎・埃雷明",[]],["塞爾蓋・切爾諾夫",[]],["阿列克謝・卡爾諾夫",[["扭轉攔截","守門"]]]];
+for(const [name,moves] of asianPlayers){
+  click(root,'[data-player-directory-player]',{playerDirectoryPlayer:name});
+  click(overlay,'[data-player-directory-tab]',{playerDirectoryTab:'personal'});
+  for(const [move,type] of moves){assert.ok(panel.innerHTML.includes(move));assert.ok(panel.innerHTML.includes('data-label-kind="'+type+'"'));}
+  if(!moves.length)assert.ok(panel.innerHTML.includes('目前沒有可顯示的個人必殺技'));
+  click(overlay,'[data-player-directory-close]');
+  assert.ok(!Object.values(team.skillDetails[name]).some(d=>d.includes('遊戲版')));
+}
+assert.ok(!roster.some(p=>p.name==='羅伯・史達克'));
 const live=boot('index.html').sandbox.TEAM_DATA;
 const existing=new Set(Object.values(live).flatMap(t=>t.playerProfiles.map(p=>p.fullName)));
 assert.ok(roster.every(p=>!existing.has(p.fullName)),'unselected players are not already in either existing team');
@@ -174,4 +207,4 @@ for(const n of ['大瀧殿男','成田賢也','五木勝正','洞澤秀二','河
   assert.ok(!team.combos.some(c=>c.members.includes(n)),n+' has no combination move');
   assert.equal(PlayerPortraits.get(n),undefined);
 }
-console.log('52 unselected profiles; 11 GO Raimon first-team players added and reserve-only players excluded; 43 individual moves and all 7 existing combinations retained; 52 distinct portrait IDs.');
+console.log('69 unselected profiles; 17 GO Galaxy Asian qualifier players added, 56 individual moves and 9 combinations; 69 distinct portrait IDs.');
