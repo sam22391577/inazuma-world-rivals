@@ -1107,6 +1107,153 @@
   "file": "https://dxi4wb638ujep.cloudfront.net/1/k/5/k/5ky2ilytsm0.png",
   "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzPx87Nz87Oz92igg%3D%3D",
   "officialId": "1/k/5/k/5ky2ilytsm0"
+},
+{
+  "label": "櫻咲丈二",
+  "officialName": "桜咲 丈二",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/w/n/wneajfdgpae.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Oz8_Nz92igg%3D%3D",
+  "officialId": "1/k/w/n/wneajfdgpae"
+},
+{
+  "label": "木曾路兵太",
+  "officialName": "木曽路 兵太",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/y/s/ysdgncrqkge.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Oz8_Kz92igg%3D%3D",
+  "officialId": "1/k/y/s/ysdgncrqkge"
+},
+{
+  "label": "忍原來夏",
+  "officialName": "忍原 来夏",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/s/d/sdgzebki_m0.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Oz8_Jz92igg%3D%3D",
+  "officialId": "1/k/s/d/sdgzebki_m0"
+},
+{
+  "label": "古道飼龜雄",
+  "officialName": "古道飼 亀雄",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/j/r/jrrsz-cysvc.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Oz8_Iz92igg%3D%3D",
+  "officialId": "1/k/j/r/jrrsz-cysvc"
+},
+{
+  "label": "四川堂我流",
+  "officialName": "四川堂 我流",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/b/l/bl17o6l8izs.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Oz8_Mz92igg%3D%3D",
+  "officialId": "1/k/b/l/bl17o6l8izs"
+},
+{
+  "label": "柳生駿河",
+  "officialName": "柳生 駿河",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/d/e/deyngj3qn1s.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Oz8_Lz92igg%3D%3D",
+  "officialId": "1/k/d/e/deyngj3qn1s"
+},
+{
+  "label": "暖冬屋哉太",
+  "officialName": "暖冬屋 哉太",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/e/b/eb4qmsacpsc.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz8_Kz92igg%3D%3D",
+  "officialId": "1/k/e/b/eb4qmsacpsc"
+},
+{
+  "label": "紫雨雄介",
+  "officialName": "紫雨 雄介",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/k/0/k0bf1p1ucms.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz8_Jz92igg%3D%3D",
+  "officialId": "1/k/k/0/k0bf1p1ucms"
+},
+{
+  "label": "天宮寺嶺",
+  "officialName": "天宮寺 嶺",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/v/c/vcq-ywtux_e.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz8_Iz92igg%3D%3D",
+  "officialId": "1/k/v/c/vcq-ywtux_e"
+},
+{
+  "label": "遠野善彌",
+  "officialName": "遠野 善弥",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/3/s/3soxl00kbz0.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz8_Mz92igg%3D%3D",
+  "officialId": "1/k/3/s/3soxl00kbz0"
+},
+{
+  "label": "赤袖茉莉",
+  "officialName": "赤袖 茉莉",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/1/z/1zjlltmmef0.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz8_Lz92igg%3D%3D",
+  "officialId": "1/k/1/z/1zjlltmmef0"
+},
+{
+  "label": "鬼門悟",
+  "officialName": "鬼門 悟",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/v/x/vxteghsncm8.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz87Nz92igg%3D%3D",
+  "officialId": "1/k/v/x/vxteghsncm8"
+},
+{
+  "label": "嵐大佑",
+  "officialName": "嵐 大佑",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/-/2/-2_ked__afk.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz87Pz92igg%3D%3D",
+  "officialId": "1/k/-/2/-2_ked__afk"
+},
+{
+  "label": "星村菜緒",
+  "officialName": "星村 ナオ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/h/2/h2vmp9qmwas.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz8_Hz92igg%3D%3D",
+  "officialId": "1/k/h/2/h2vmp9qmwas"
+},
+{
+  "label": "月影蓮",
+  "officialName": "月影 蓮",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/g/6/g6_2ilswsqc.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz8_Nz92igg%3D%3D",
+  "officialId": "1/k/g/6/g6_2ilswsqc"
+},
+{
+  "label": "野神有",
+  "officialName": "野神 有",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/q/e/qekhec227ze.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz8_Gz92igg%3D%3D",
+  "officialId": "1/k/q/e/qekhec227ze"
+},
+{
+  "label": "海老原夏生",
+  "officialName": "海老原 夏生",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/e/z/ezc_nek3v_u.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz87Mz92igg%3D%3D",
+  "officialId": "1/k/e/z/ezc_nek3v_u"
+},
+{
+  "label": "春日玲央",
+  "officialName": "春日 玲央",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/n/_/n_j3dllpyqm.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz87Jz92igg%3D%3D",
+  "officialId": "1/k/n/_/n_j3dllpyqm"
+},
+{
+  "label": "安福道哉",
+  "officialName": "安福 みちや",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/t/q/tqqco4-hhk8.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz87Kz92igg%3D%3D",
+  "officialId": "1/k/t/q/tqqco4-hhk8"
+},
+{
+  "label": "梅雨咲多惠",
+  "officialName": "梅雨咲 多恵",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/c/4/c4bjjhybq5u.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz87Lz92igg%3D%3D",
+  "officialId": "1/k/c/4/c4bjjhybq5u"
+},
+{
+  "label": "西古德媽媽",
+  "officialName": "シグドママ",
+  "file": "https://dxi4wb638ujep.cloudfront.net/1/k/p/e/peorz8zf3sm.png",
+  "source": "https://zukan.inazuma.jp/chara_param/?q=hN2ZlpOLmo2gnJeejZ6glpugjIuN3cWk3ZzOzs_Nz87Oz92igg%3D%3D",
+  "officialId": "1/k/p/e/peorz8zf3sm"
 }
 ];
     const byName = new Map(records.map(record => [record.label, record]));
